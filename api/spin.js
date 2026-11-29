@@ -39,6 +39,8 @@ export function controleer(b) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) fout.push('email');
   if (!d.whatsapp) fout.push('whatsapp');
   if (d.kanaal.length < 3 || !/[a-z0-9]/i.test(d.kanaal)) fout.push('kanaal');
+  // Zonder website moet het een Instagram- of Facebook-account zijn
+  if (b.geenSite === true && !(/(instagram\.com|instagr\.am|facebook\.com|fb\.com|fb\.me)\//i.test(d.kanaal) || (/^@?[a-z0-9._]{2,}$/i.test(d.kanaal) && !/^(www|http)/i.test(d.kanaal) && !/\.(com|net|org|cw|nl|co|io|ai|info|biz|shop|store)$/i.test(d.kanaal)))) fout.push('kanaal');
   if (b.curacao !== true) fout.push('curacao');
   if (b.voorwaarden !== true) fout.push('voorwaarden');
   return { d, fout };

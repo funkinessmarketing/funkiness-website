@@ -211,6 +211,19 @@
     var eerste = lijst[0] && document.getElementById(VELDEN[lijst[0]] || VINKJES[lijst[0]]);
     if (eerste) eerste.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+  var geenSite = document.getElementById('bfGeenSite'), kanaalVeld = document.getElementById('bfKanaal');
+  function socialOk(v) {
+    v = v.trim().toLowerCase();
+    if (/(instagram\.com|instagr\.am|facebook\.com|fb\.com|fb\.me)\//.test(v)) return true;
+    return /^@?[a-z0-9._]{2,}$/.test(v) && v.replace(/[._]/g, '').length >= 2 && !/^(www|http)/.test(v) && !/\.(com|net|org|cw|nl|co|io|ai|info|biz|shop|store)$/.test(v);
+  }
+  function wisselKanaal() {
+    var z = geenSite.checked;
+    document.getElementById('bfKanaalLabel').textContent = z ? 'Your business Instagram or Facebook page' : 'Your business website';
+    kanaalVeld.placeholder = z ? '@yourbusiness or facebook.com/yourbusiness' : 'www.yourbusiness.com';
+    document.getElementById('bfKanaalFout').textContent = z ? 'Please add your Instagram @name or Facebook page link.' : 'Please add the link of your website.';
+  }
+  geenSite.addEventListener('change', wisselKanaal);
   function zegIets(tekst) { melding.textContent = tekst; melding.style.display = tekst ? 'block' : 'none'; }
 
   form.addEventListener('submit', function (e) {
@@ -219,7 +232,7 @@
     zegIets('');
     var data = {
       naam: form.naam.value, bedrijf: form.bedrijf.value, email: form.email.value, whatsapp: form.whatsapp.value,
-      kanaal: form.kanaal.value, honeypot: form.honeypot.value,
+      kanaal: form.kanaal.value, geenSite: geenSite.checked, honeypot: form.honeypot.value,
       curacao: document.getElementById('bfCuracao').checked, voorwaarden: document.getElementById('bfVoorwaarden').checked,
       bron: herkomst.bron, campagne: herkomst.campagne,
       test: /[?&]test=1(&|$)/.test(location.search),
@@ -232,7 +245,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) fout.push('email');
     var cijfers = data.whatsapp.replace(/\D/g, '').replace(/^00/, '');
     if (!(/^5999\d{7}$/.test(cijfers) || /^9\d{7}$/.test(cijfers))) fout.push('whatsapp');
-    if (data.kanaal.trim().length < 3) fout.push('kanaal');
+    if (data.kanaal.trim().length < 3 || (data.geenSite && !socialOk(data.kanaal))) fout.push('kanaal');
     if (!data.curacao) fout.push('curacao');
     if (!data.voorwaarden) fout.push('voorwaarden');
     toonFouten(fout);
