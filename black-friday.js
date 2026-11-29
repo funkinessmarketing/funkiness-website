@@ -188,7 +188,10 @@
   // Voor de opening: formulier dicht (de server bewaakt het echt, dit voorkomt dat iemand eerst alles invult)
   var OPEN_OP = Date.UTC(2026, 10, 26, 4, 0, 0); // 26 nov 00:00 Curaçao (UTC-4)
   // Testlink voor Daisy: /black-friday?test=1 opent het formulier al voor de opening
-  var nogDicht = Date.now() < OPEN_OP && !/[?&]test=1(&|$)/.test(location.search);
+  var DICHT_OP = Date.UTC(2026, 10, 30, 4, 0, 0); // 30 nov 00:00 Curaçao (= 29 nov 23:59 voorbij)
+  var testLink = /[?&]test=1(&|$)/.test(location.search);
+  var voorbij = Date.now() >= DICHT_OP && !testLink;
+  var nogDicht = (Date.now() < OPEN_OP && !testLink) || voorbij;
 
   tel('bezoek');
   var form = document.getElementById('bfForm');
@@ -200,8 +203,8 @@
   var melding = document.getElementById('bfMelding');
   var knop = document.getElementById('bfButton');
   if (nogDicht) {
-    knop.disabled = true; knop.textContent = 'OPENS THURSDAY, NOV 26';
-    document.getElementById('bfMelding').textContent = 'The wheel opens on Thursday, November 26. Come back then and spin!';
+    knop.disabled = true; knop.textContent = voorbij ? 'SPIN THE FUN! HAS ENDED' : 'OPENS THURSDAY, NOV 26';
+    document.getElementById('bfMelding').textContent = voorbij ? 'SPIN THE FUN! has ended. Thanks for spinning with us!' : 'The wheel opens on Thursday, November 26. Come back then and spin!';
     document.getElementById('bfMelding').style.display = 'block';
   }
 
