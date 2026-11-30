@@ -42,5 +42,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/black-friday",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
