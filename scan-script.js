@@ -275,6 +275,8 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   document.getElementById('topQuickwin').textContent = rapport.top_quickwin;
   document.getElementById('quickwinText').textContent = rapport.do_today;
   document.getElementById('planText').textContent = rapport.plan_30_days || '';
+  const s27 = document.getElementById('start2027Text');
+  if (s27) { s27.textContent = rapport.start_2027 || ''; document.getElementById('start2027Wrap').style.display = rapport.start_2027 ? 'block' : 'none'; }
   // Eye-opener bovenaan en 'We saw more' met een WhatsApp-uitnodiging voor het gesprek
   document.getElementById('eyeWrap').style.display = rapport.eye_opener ? 'block' : 'none';
   document.getElementById('eyeText').textContent = rapport.eye_opener || '';
