@@ -4439,3 +4439,27 @@ p, li { text-wrap: pretty; }
 
 /* Breedte/hoogte op <img> voorkomt verspringen (CLS); :where houdt specificiteit op 0 zodat bestaande regels winnen */
 :where(img[width][height]) { height: auto; }
+
+/* ===========================================================
+   VOORBEELDMAAND SOCIAL (sinds 2026-12-17): kopjes en lijsten in
+   het blok 'What does social media marketing ... look like'
+   =========================================================== */
+.seo-section--maand h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 28px 0 8px;
+}
+
+.seo-section--maand ul li {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (min-width: 900px) {
+  .seo-section--maand h3 {
+    font-size: 22px;
+  }
+}
