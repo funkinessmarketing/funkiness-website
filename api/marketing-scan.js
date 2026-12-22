@@ -35,12 +35,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ success: false, error: 'Missing required fields.' });
   }
 
+  // Scans zijn alleen voor bedrijven op Curaçao (Daisy, 22-12-2026)
+  if (locatie !== 'curacao') {
+    return res.status(400).json({ success: false, error: 'Our free scans are for businesses on Curaçao.' });
+  }
+
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim()) || bedrijf.length > 200 || naam?.length > 200 || String(social || '').length > 200 || String(site || '').length > 300) {
     return res.status(400).json({ success: false, error: 'Invalid input.' });
   }
 
   // Altijd: telefoonnummer, en website en/of Instagram/Facebook
-  if (!String(telefoon || '').trim() && !String(telefoon_nl || '').trim()) {
+  if (String(telefoon || '').replace(/\D/g, '').length < 10) {
     return res.status(400).json({ success: false, error: 'Please fill in your phone number.' });
   }
   if (!String(site || '').trim() && !String(social || '').trim()) {
@@ -190,7 +195,8 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
         messages: [{ role: 'user', content: `${prompt}\n\nThis call writes only these parts of the report: ${velden.join(', ')}. Fill in every one of them.${extra}` }]
       });
       const toolUse = message.content.find(block => block.type === 'tool_use');
-      return toolUse ? toolUse.input : {};
+      // Alleen bekende onderdelen: een kapotte sleutel ('start_2027>1. ...') liet de controle crashen
+      return toolUse ? Object.fromEntries(Object.entries(toolUse.input).filter(([k]) => velden.includes(k))) : {};
     };
     let ruw = Object.assign({}, ...await Promise.all([schrijf(helftA), schrijf(helftB)]));
     // Ontbrekende onderdelen nog één keer opvragen; een rapport met gaten gaat nooit naar buiten
@@ -289,7 +295,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
 
     // Mails afwachten: Vercel stopt de functie zodra het antwoord terug is
     // Volledige analyse alleen voor Daisy (leadmail en sheet)
-    const volledigeAnalyse = [...(websitePunten?.length ? ['Website-check, alle punten:', ...websitePunten.map(p => '- ' + p)] : []), 'Punten per vraag:', ...scoresPerVraag('marketing', antwoorden, sector).map(p => '- ' + p)];
+    const volledigeAnalyse = [...(websitePunten?.length ? ['Website check, all points:', ...websitePunten.map(p => '- ' + p)] : []), 'Points per question:', ...scoresPerVraag('marketing', antwoorden, sector).map(p => '- ' + p)];
     // Kant-en-klare opvolging voor Daisy: WhatsApp nu, mailconcepten op dag 3 en dag 8 via de sheet
     const volg = opvolging({ type: 'marketing', naam, bedrijf, locatie, sector, antwoorden, websitePunten, ideeen: rapport.campaign_ideas,
       laagsteLabel: lowestLabel, laagsteScore: scores[lowestCat], totaalscore, telefoon, telefoon_nl });
@@ -384,26 +390,24 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
         from: '"FUNkiness! Scan" <sayhello@funkiness.ai>',
         to: 'sayhello@funkiness.ai',
         replyTo: email,
-        subject: `Nieuwe marketing scan: ${bedrijf}, score ${rapport.totaalscore}/100`,
+        subject: `MARKETING STRATEGY SCAN | New lead: ${bedrijf}, score ${rapport.totaalscore}/100`,
         html: `
-          <h2 style="color:#f21b7a">Nieuwe Marketing Strategy Scan</h2>
+          <div style="font-family:sans-serif;background:#3a251b;color:#fff;border-radius:12px;padding:14px 20px;margin-bottom:16px;font-size:22px;font-weight:900;letter-spacing:1px">MARKETING STRATEGY SCAN</div>
+          <h2 style="color:#f21b7a;font-family:sans-serif">New lead</h2>
           ${opvolgingHtml(volg, esc)}
           <table style="border-collapse:collapse;width:100%;font-family:sans-serif">
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Bedrijf</td><td style="padding:8px;border:1px solid #eee">${esc(bedrijf)}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Doel</td><td style="padding:8px;border:1px solid #eee">${esc(context.doel)}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Publiek</td><td style="padding:8px;border:1px solid #eee">${esc(context.publiek)}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Marketing door</td><td style="padding:8px;border:1px solid #eee">${esc(context.wie)}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Uitdaging</td><td style="padding:8px;border:1px solid #eee">${esc(context.uitdaging) || 'niet opgegeven'}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Locatie</td><td style="padding:8px;border:1px solid #eee">${esc(locatieInfo.naam)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Company</td><td style="padding:8px;border:1px solid #eee">${esc(bedrijf)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Goal</td><td style="padding:8px;border:1px solid #eee">${esc(context.doel)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Audience</td><td style="padding:8px;border:1px solid #eee">${esc(context.publiek)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Marketing done by</td><td style="padding:8px;border:1px solid #eee">${esc(context.wie)}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Sector</td><td style="padding:8px;border:1px solid #eee">${esc(sectorNaam)}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Naam</td><td style="padding:8px;border:1px solid #eee">${esc(naam) || 'niet opgegeven'}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Functie</td><td style="padding:8px;border:1px solid #eee">${esc(functie) || 'niet opgegeven'}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Website</td><td style="padding:8px;border:1px solid #eee">${esc(site) || 'niet opgegeven'}${websiteFeit ? ' (website doorgelicht)' : ''}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Name</td><td style="padding:8px;border:1px solid #eee">${esc(naam) || 'not provided'}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Role</td><td style="padding:8px;border:1px solid #eee">${esc(functie) || 'not provided'}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Website</td><td style="padding:8px;border:1px solid #eee">${esc(site) || 'not provided'}${websiteFeit ? ' (website checked)' : ''}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Email</td><td style="padding:8px;border:1px solid #eee"><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Telefoon (CW/BON)</td><td style="padding:8px;border:1px solid #eee">${esc(telefoon) || 'niet opgegeven'}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Telefoon (Aruba)</td><td style="padding:8px;border:1px solid #eee">${esc(telefoon_nl) || 'niet opgegeven'}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Instagram/Facebook</td><td style="padding:8px;border:1px solid #eee">${esc(social) || 'niet opgegeven'}</td></tr>
-            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Totaalscore</td><td style="padding:8px;border:1px solid #eee;font-size:18px;font-weight:bold;color:#f21b7a">${br(rapport.totaalscore)}/100</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Phone</td><td style="padding:8px;border:1px solid #eee">${esc(telefoon) || 'not provided'}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Instagram/Facebook</td><td style="padding:8px;border:1px solid #eee">${esc(social) || 'not provided'}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Total score</td><td style="padding:8px;border:1px solid #eee;font-size:18px;font-weight:bold;color:#f21b7a">${br(rapport.totaalscore)}/100</td></tr>
           </table>
           <div style="font-family:sans-serif">
             <h3 style="color:#f21b7a;margin-top:24px;margin-bottom:8px;border-bottom:2px solid #f21b7a;padding-bottom:4px">Scores</h3>
@@ -425,11 +429,9 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
             <p>${br(rapport.fomo)}</p>
             <h3 style="color:#f21b7a;margin-top:20px">Do today</h3>
             <p>${br(rapport.do_today)}</p>
-            <h3 style="color:#f21b7a">Uitdaging (antwoord)</h3>
-            <p>${br(rapport.challenge_answer) || '-'}</p>
-            <h3 style="color:#f21b7a">3 campagne-ideeën</h3>
+            <h3 style="color:#f21b7a">3 campaign ideas</h3>
             <p>${br(rapport.campaign_ideas)}</p>
-            <h3 style="color:#f21b7a">30-dagenplan</h3>
+            <h3 style="color:#f21b7a">30-day plan</h3>
             <p>${br(rapport.plan_30_days)}</p>
             <h3 style="color:#f21b7a">Start 2027</h3>
             <p>${br(rapport.start_2027)}</p>
@@ -437,7 +439,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
             <p>${br(rapport.cta_dynamic)}</p>
             <h3 style="color:#f21b7a">Eye-opener</h3>
             <p>${br(rapport.eye_opener)}</p>
-            <h3 style="color:#f21b7a">Volledige analyse (alleen voor jou, niet in het klantrapport)</h3>
+            <h3 style="color:#f21b7a">Full analysis (for you only, not in the client report)</h3>
             <p style="background:#fff4f9;padding:12px;border-radius:8px">${volledigeAnalyse.map(esc).join('<br>')}</p>
             ${rapport.bronnen.length ? `<div style="font-size:12px;color:#888;line-height:1.6;margin-top:16px"><strong>Sources</strong><br>${rapport.bronnen.map(b => `[${b.nr}] <a href="${b.url}" style="color:#888">${esc(b.bron)}</a>`).join('<br>')}</div>` : ''}
           </div>
@@ -459,13 +461,13 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
         from: '"FUNkiness! Scan" <sayhello@funkiness.ai>',
         to: 'sayhello@funkiness.ai',
         replyTo: email,
-        subject: `Scan MISLUKT: ${bedrijf}, neem zelf contact op`,
+        subject: `MARKETING STRATEGY SCAN FAILED | ${bedrijf}: contact them yourself`,
         html: `
           <div style="font-family:sans-serif">
-            <h2 style="color:#f21b7a">Marketing Strategy Scan mislukt</h2>
-            <p>De klant kreeg een foutmelding en heeft geen rapport gezien. Contactgegevens:</p>
-            <p>Bedrijf: ${esc(bedrijf)}<br>Naam: ${esc(naam)}<br>Functie: ${esc(functie)}<br>Website: ${esc(site)}<br>Email: ${esc(email)}<br>Telefoon (CW/BON): ${esc(telefoon)}<br>Telefoon (Aruba): ${esc(telefoon_nl)}<br>Instagram/Facebook: ${esc(social)}</p>
-            <p style="color:#888">Fout: ${esc(err.message)}</p>
+            <h2 style="color:#f21b7a">Marketing Strategy Scan failed</h2>
+            <p>The client got an error and saw no report. Contact details:</p>
+            <p>Company: ${esc(bedrijf)}<br>Name: ${esc(naam)}<br>Role: ${esc(functie)}<br>Website: ${esc(site)}<br>Email: ${esc(email)}<br>Phone: ${esc(telefoon)}<br>Instagram/Facebook: ${esc(social)}</p>
+            <p style="color:#888">Error: ${esc(err.message)}</p>
           </div>
         `
       }).catch(e => console.error('Fail email error:', e.message)));
@@ -478,8 +480,8 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
 function rapportAlsTekst(r) {
   const cats = Object.entries(r).filter(([, v]) => v && typeof v === 'object' && 'score' in v);
   return [
-    r.context ? `Context: doel ${r.context.doel} | publiek ${r.context.publiek} | marketing door ${r.context.wie}${r.context.fase ? ` | fase ${r.context.fase}` : ''}${r.context.uitdaging ? ` | uitdaging: ${r.context.uitdaging}` : ''}` : '',
-    `Totaalscore: ${r.totaalscore}/100`,
+    r.context ? `Context: goal ${r.context.doel} | audience ${r.context.publiek} | marketing by ${r.context.wie}${r.context.fase ? ` | stage ${r.context.fase}` : ''}` : '',
+    `Total score: ${r.totaalscore}/100`,
     r.eye_opener ? `Eye-opener: ${r.eye_opener}` : '',
     ...cats.map(([k, v]) => `${k}: ${v.score}/100. ${v.feedback}`),
     `Intro: ${r.intro}`,
@@ -487,13 +489,12 @@ function rapportAlsTekst(r) {
     r.bio_feedback ? `Bio: ${r.bio_feedback}` : '',
     `Quick win: ${r.top_quickwin}`,
     `Teaser wins: ${r.teaser_wins}`,
-    `Feiten: ${r.fomo}`,
+    `Worth knowing: ${r.fomo}`,
     `Do today: ${r.do_today}`,
-    r.challenge_answer ? `Uitdaging: ${r.challenge_answer}` : '',
-    `Campagne-ideeën: ${r.campaign_ideas}`,
-    `30-dagenplan: ${r.plan_30_days}`,
+    `3 campaign ideas: ${r.campaign_ideas}`,
+    `30-day plan: ${r.plan_30_days}`,
     `Start 2027: ${r.start_2027}`,
     `CTA: ${r.cta_dynamic}`,
-    r.bronnen?.length ? `Bronnen: ${r.bronnen.map(b => `[${b.nr}] ${b.bron} ${b.url}`).join(' | ')}` : ''
+    r.bronnen?.length ? `Sources: ${r.bronnen.map(b => `[${b.nr}] ${b.bron} ${b.url}`).join(' | ')}` : ''
   ].filter(Boolean).join('\n\n');
 }

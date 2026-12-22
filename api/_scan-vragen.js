@@ -358,7 +358,7 @@ export function verzonnenGetallen(velden, prompt) {
 // Tweede stap: een strenge controleur legt elke zin naast feiten, antwoorden en website
 // en herschrijft alleen wat er niet uit volgt. Valt terug op het concept als de controle mislukt.
 export async function controleerRapport({ client, model, feitenTekst, antwoordenTekst, websiteInhoud, bio, concept, verdacht = [], categorieRegels = '', fouteCitaten = [] }) {
-  const tekstVelden = Object.fromEntries(Object.entries(concept).filter(([, v]) => typeof v === 'string'));
+  const tekstVelden = Object.fromEntries(Object.entries(concept).filter(([k, v]) => typeof v === 'string' && /^[a-zA-Z0-9_.-]{1,64}$/.test(k)));
   // In drie groepen tegelijk controleren: zelfde regels, een derde van de wachttijd
   const sleutels = Object.keys(tekstVelden);
   const groepen = [0, 1, 2].map(g => sleutels.filter((_, i) => i % 3 === g)).filter(g => g.length);
@@ -891,10 +891,10 @@ export function opvolging({ type = 'marketing', naam, bedrijf, locatie, sector, 
 // Blok bovenaan Daisy's leadmail: WhatsApp in één tik, en wat de sheet daarna doet
 export function opvolgingHtml(volg, esc) {
   return `<div style="font-family:sans-serif;background:#fff4f9;border:2px solid #f21b7a;border-radius:12px;padding:16px 20px;margin-bottom:20px">
-            <strong>Opvolgen, stap 1: stuur nu deze WhatsApp</strong>
+            <strong>Follow-up, step 1: send this WhatsApp now</strong>
             <p style="margin:8px 0 12px">${esc(volg.whatsapp)}</p>
-            ${volg.whatsappLink ? `<a href="${volg.whatsappLink}" style="display:inline-block;background:#25d366;color:white;padding:10px 22px;border-radius:99px;font-weight:700;text-decoration:none">Open in WhatsApp</a>` : '<em>Geen telefoonnummer opgegeven, kopieer de tekst of mail hem.</em>'}
-            <p style="font-size:13px;color:#666;margin:12px 0 0">Stap 2 en 3: op dag 3 en dag 8 staat er vanzelf een mailconcept klaar in Gmail, zolang je in de sheet "Gereageerd" niet hebt aangevinkt.</p>
+            ${volg.whatsappLink ? `<a href="${volg.whatsappLink}" style="display:inline-block;background:#25d366;color:white;padding:10px 22px;border-radius:99px;font-weight:700;text-decoration:none">Open in WhatsApp</a>` : '<em>No phone number, copy the text or email it.</em>'}
+            <p style="font-size:13px;color:#666;margin:12px 0 0">Steps 2 and 3: on day 3 and day 8 an email draft is ready in Gmail automatically, as long as "Gereageerd" is not ticked in the sheet.</p>
           </div>`;
 }
 

@@ -97,16 +97,11 @@ function validateStep(step) {
       const ok = id === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val) : val.length > 0;
       if (!ok) { shake(id); return false; }
     }
-    const cw = document.getElementById('telefoon').value.trim();
-    const nl = document.getElementById('telefoon_nl').value.trim();
-    if (!cw && !nl) { shake('telefoon'); return false; }
+    const cw = document.getElementById('telefoon').value.replace(/\D/g, '');
+    if (cw.length < 7) { shake('telefoon'); return false; }
     const siteIn = document.getElementById('site_url').value.trim();
     const socialIn = document.getElementById('social_profiel').value.trim();
     if (!siteIn && !socialIn) { shake('social_profiel'); return false; }
-    if (!fieldSelections['locatie']) {
-      alert('Please select where your business is based.');
-      return false;
-    }
     for (const [veld, tekst] of [['doel', 'your main goal'], ['publiek', 'who your customers are'], ['wie', 'who does your marketing'], ['fase', 'where your business stands']]) {
       if (!fieldSelections[veld]) {
         alert(`Please select ${tekst}.`);
@@ -201,16 +196,15 @@ async function submitScan() {
   const functie     = document.getElementById('functie').value.trim();
   const email       = document.getElementById('email').value.trim();
   const cw_input    = document.getElementById('telefoon').value.trim();
-  const nl_input    = document.getElementById('telefoon_nl').value.trim();
   const telefoon    = cw_input ? `+599 ${cw_input}` : '';
-  const telefoon_nl = nl_input ? `+297 ${nl_input}` : '';
+  const telefoon_nl = '';
   const social      = document.getElementById('social_profiel')?.value.trim() || '';
   // Social Media Scan: lege Instagram-vraag aanvullen met het profiel uit stap 1 als dat Instagram is
   const igVeld      = document.getElementById('instagram')?.value.trim() || '';
   const instagram   = igVeld || (/^@|instagram\.com/i.test(social) ? social : '');
   const bio         = document.getElementById('bio')?.value.trim() || '';
   const sector      = fieldSelections['sector'];
-  const locatie     = fieldSelections['locatie'];
+  const locatie     = 'curacao'; // scans zijn alleen voor Curaçao (Daisy, 22-12-2026)
   const context     = {
     doel: fieldSelections['doel'], publiek: fieldSelections['publiek'], wie: fieldSelections['wie'], fase: fieldSelections['fase']
   };
