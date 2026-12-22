@@ -25,6 +25,7 @@ export default async function handler(req, res) {
   }
 
   const { bedrijf, sector, email, telefoon, telefoon_nl, naam, functie, social, instagram, bio, locatie, site, antwoorden, context, honeypot } = req.body;
+  const bron = String(req.body.bron || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
   const scores = berekenScores('social', antwoorden);
 
   if (honeypot) {
@@ -67,7 +68,7 @@ export default async function handler(req, res) {
       }).catch(err => console.error('Sheet log error:', err.message))
     : Promise.resolve();
   // Alleen het nieuwe sheetscript antwoordt 'ok-v2'; bij het oude script geen vervolgberichten (die zouden lege rijen geven)
-  const sheetAanvraag = naarSheet({ type: 'social', bedrijf, sector, locatie, naam, functie, email, telefoon: alsTekst(telefoon), telefoon_nl: alsTekst(telefoon_nl), instagram: [instagram, social].filter((v, i, a) => v && a.indexOf(v) === i).join(' | '), website: site })
+  const sheetAanvraag = naarSheet({ type: bron ? 'social (' + bron + ')' : 'social', bedrijf, sector, locatie, naam, functie, email, telefoon: alsTekst(telefoon), telefoon_nl: alsTekst(telefoon_nl), instagram: [instagram, social].filter((v, i, a) => v && a.indexOf(v) === i).join(' | '), website: site })
     .then(r => r?.text?.())
     .then(t => t?.trim() === 'ok-v2')
     .catch(() => false);
@@ -393,6 +394,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
           ${opvolgingHtml(volg, esc)}
           <table style="border-collapse:collapse;width:100%;font-family:sans-serif;margin-bottom:24px">
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Company</td><td style="padding:8px;border:1px solid #eee">${esc(bedrijf)}</td></tr>
+            ${bron ? `<tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Source</td><td style="padding:8px;border:1px solid #eee">${esc(bron)}</td></tr>` : ''}
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Goal</td><td style="padding:8px;border:1px solid #eee">${esc(context.doel)}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Audience</td><td style="padding:8px;border:1px solid #eee">${esc(context.publiek)}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Marketing done by</td><td style="padding:8px;border:1px solid #eee">${esc(context.wie)}</td></tr>

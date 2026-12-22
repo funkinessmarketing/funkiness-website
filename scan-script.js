@@ -4,6 +4,15 @@ const answers = {};
 const fieldSelections = {};
 let scanType = null;
 
+// Advertentiebron (utm_source) onthouden, zodat de sheet ziet welke aanvragen uit een advertentie komen
+const scanBron = (() => {
+  try {
+    const u = new URLSearchParams(location.search).get('utm_source');
+    if (u) sessionStorage.setItem('scanBron', u);
+    return (sessionStorage.getItem('scanBron') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  } catch { return ''; }
+})();
+
 const STEP_HEADERS = {
   social: {
     2: { eyebrow: 'Step 1: Your Channels',  h2: 'Where are you<br><span class="scan-pink">showing up?</span>' },
@@ -235,10 +244,13 @@ async function submitScan() {
     const res = await fetch(apiEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bedrijf, sector, locatie, email, telefoon, telefoon_nl, naam, functie, instagram, social, bio, site, antwoorden, context, honeypot })
+      body: JSON.stringify({ bedrijf, sector, locatie, email, telefoon, telefoon_nl, naam, functie, instagram, social, bio, site, antwoorden, context, honeypot, bron: scanBron })
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.error);
+
+    // Meta-pixel: alleen als de bezoeker cookies heeft toegestaan (anders bestaat fbq niet)
+    if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: scanType + ' scan' });
 
     renderReport(data.rapport, data.bedrijf, data.naam, data.functie, email);
     currentStep = 7;
