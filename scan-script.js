@@ -106,8 +106,9 @@ function validateStep(step) {
       const ok = id === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val) : val.length > 0;
       if (!ok) { shake(id); return false; }
     }
-    const cw = document.getElementById('telefoon').value.replace(/\D/g, '');
-    if (cw.length < 7) { shake('telefoon'); return false; }
+    const cw = document.getElementById('telefoon').value.replace(/\D/g, '').replace(/^0+/, '');
+    const minCijfers = document.getElementById('landcode').value === '+31' ? 9 : 7;
+    if (cw.length < minCijfers) { shake('telefoon'); return false; }
     const siteIn = document.getElementById('site_url').value.trim();
     const socialIn = document.getElementById('social_profiel').value.trim();
     if (!siteIn && !socialIn) { shake('social_profiel'); return false; }
@@ -205,7 +206,9 @@ async function submitScan() {
   const functie     = document.getElementById('functie').value.trim();
   const email       = document.getElementById('email').value.trim();
   const cw_input    = document.getElementById('telefoon').value.trim();
-  const telefoon    = cw_input ? `+599 ${cw_input}` : '';
+  // Curaçao (+599) of Nederland (+31); een 0 vooraan (06...) valt weg zodat WhatsApp-links werken
+  const landcode    = document.getElementById('landcode')?.value || '+599';
+  const telefoon    = cw_input ? `${landcode} ${cw_input.replace(/^0+/, '')}` : '';
   const telefoon_nl = '';
   const social      = document.getElementById('social_profiel')?.value.trim() || '';
   // Social Media Scan: lege Instagram-vraag aanvullen met het profiel uit stap 1 als dat Instagram is
@@ -504,3 +507,8 @@ function printReport() {
 }
 
 showStep(0);
+
+// Voorbeeldnummer past zich aan aan de gekozen landcode
+document.getElementById('landcode')?.addEventListener('change', e => {
+  document.getElementById('telefoon').placeholder = e.target.value === '+31' ? '6 1234 5678' : '9 123 4567';
+});
