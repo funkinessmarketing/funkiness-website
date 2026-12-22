@@ -94,12 +94,15 @@ function validateStep(step) {
     const fields = ['bedrijf', 'naam', 'functie', 'email'];
     for (const id of fields) {
       const val = document.getElementById(id).value.trim();
-      const ok = id === 'email' ? val.includes('@') : val.length > 0;
+      const ok = id === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val) : val.length > 0;
       if (!ok) { shake(id); return false; }
     }
     const cw = document.getElementById('telefoon').value.trim();
     const nl = document.getElementById('telefoon_nl').value.trim();
     if (!cw && !nl) { shake('telefoon'); return false; }
+    const siteIn = document.getElementById('site_url').value.trim();
+    const socialIn = document.getElementById('social_profiel').value.trim();
+    if (!siteIn && !socialIn) { shake('social_profiel'); return false; }
     if (!fieldSelections['locatie']) {
       alert('Please select where your business is based.');
       return false;
@@ -201,7 +204,10 @@ async function submitScan() {
   const nl_input    = document.getElementById('telefoon_nl').value.trim();
   const telefoon    = cw_input ? `+599 ${cw_input}` : '';
   const telefoon_nl = nl_input ? `+297 ${nl_input}` : '';
-  const instagram   = document.getElementById('instagram')?.value.trim() || '';
+  const social      = document.getElementById('social_profiel')?.value.trim() || '';
+  // Social Media Scan: lege Instagram-vraag aanvullen met het profiel uit stap 1 als dat Instagram is
+  const igVeld      = document.getElementById('instagram')?.value.trim() || '';
+  const instagram   = igVeld || (/^@|instagram\.com/i.test(social) ? social : '');
   const bio         = document.getElementById('bio')?.value.trim() || '';
   const sector      = fieldSelections['sector'];
   const locatie     = fieldSelections['locatie'];
@@ -235,7 +241,7 @@ async function submitScan() {
     const res = await fetch(apiEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bedrijf, sector, locatie, email, telefoon, telefoon_nl, naam, functie, instagram, bio, site, antwoorden, context, honeypot })
+      body: JSON.stringify({ bedrijf, sector, locatie, email, telefoon, telefoon_nl, naam, functie, instagram, social, bio, site, antwoorden, context, honeypot })
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.error);
@@ -273,10 +279,6 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   document.getElementById('totalScore').textContent = rapport.totaalscore;
   document.getElementById('whatsWorking').textContent = rapport.whats_working;
   document.getElementById('topQuickwin').textContent = rapport.top_quickwin;
-  document.getElementById('quickwinText').textContent = rapport.do_today;
-  document.getElementById('planText').textContent = rapport.plan_30_days || '';
-  const s27 = document.getElementById('start2027Text');
-  if (s27) { s27.textContent = rapport.start_2027 || ''; document.getElementById('start2027Wrap').style.display = rapport.start_2027 ? 'block' : 'none'; }
   // Eye-opener bovenaan en 'We saw more' met een WhatsApp-uitnodiging voor het gesprek
   document.getElementById('eyeWrap').style.display = rapport.eye_opener ? 'block' : 'none';
   document.getElementById('eyeText').textContent = rapport.eye_opener || '';
@@ -286,17 +288,25 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   const afspraak = rapport.afspraak || { zin: 'We come to you and walk you through all of it, free, at your business.', knop: 'Plan your free visit', wens: "I'd like to plan a visit." };
   document.getElementById('afspraakZin').textContent = afspraak.zin;
   document.getElementById('afspraakKnop').textContent = afspraak.knop;
+  const opCuracao = (afspraak.kort || 'a free visit') === 'a free visit';
+  document.getElementById('bookSub').textContent = 'Book online, at a time that suits you. ' + (opCuracao ? 'We come to you, anywhere on Curaçao, free.' : 'Free online meeting.');
+  document.getElementById('ideasSub').textContent = 'Made for your answers. We walk you through them ' + (opCuracao ? 'at your place' : 'in an online meeting') + ', free.';
   // Booking buttons in the report open Cal.com with name, email and scan result already filled in
   window.funkinessBookPrefill = {
     name: naam,
     email: email,
     notes: `${isSocial ? 'Social Media' : 'Marketing Strategy'} Scan for ${bedrijf}, score ${rapport.totaalscore}/100`
   };
-  document.getElementById('ideasTitle').textContent = isSocial ? '3 post ideas for you' : '3 campaign ideas for you';
-  for (const [wrap, tekst, waarde] of [['challengeWrap', 'challengeText', rapport.challenge_answer], ['ideasWrap', 'ideasText', isSocial ? rapport.post_ideas : rapport.campaign_ideas]]) {
-    document.getElementById(wrap).style.display = waarde ? 'block' : 'none';
-    document.getElementById(tekst).textContent = waarde || '';
-  }
+  document.getElementById('ideasTitle').textContent = `3 ${isSocial ? 'post' : 'campaign'} ideas for ${bedrijf}`;
+  document.getElementById('challengeWrap').style.display = rapport.challenge_answer ? 'block' : 'none';
+  document.getElementById('challengeText').textContent = rapport.challenge_answer || '';
+  // Alleen de namen van de ideeen: het hele idee bespreken we bij het bezoek
+  const namen = String((isSocial ? rapport.post_ideas : rapport.campaign_ideas) || '').split('\n')
+    .map(r => r.match(/^\s*\d\.\s*\[?([^\]:]+?)\]?\s*:/)).filter(Boolean).map(m => m[1].trim()).slice(0, 3);
+  const lijst = document.getElementById('ideasList');
+  lijst.innerHTML = '';
+  for (const n of namen) { const li = document.createElement('li'); li.textContent = n; lijst.appendChild(li); }
+  document.getElementById('ideasWrap').style.display = namen.length ? 'block' : 'none';
   document.getElementById('ctaHook').textContent = rapport.cta_dynamic;
   document.getElementById('reportEmailNote').textContent = `We also sent a copy to ${email}. Don't see it? Check your spam folder.`;
 

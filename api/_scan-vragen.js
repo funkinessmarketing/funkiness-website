@@ -349,7 +349,7 @@ export function verzonnenGetallen(velden, prompt) {
     if (typeof v !== 'string') continue;
     for (const n of v.replace(/\[F\d+\]/g, '').match(/\d[\d.,]*/g) || []) {
       const schoon = n.replace(/[.,]$/, '');
-      if (!inPrompt.has(schoon) && !/^(1|2|3|4|5|20|30)$/.test(schoon)) verdacht.add(schoon);
+      if (!inPrompt.has(schoon) && !/^(1|2|3|4|5|20|30|2027)$/.test(schoon)) verdacht.add(schoon);
     }
   }
   return [...verdacht];
@@ -461,6 +461,8 @@ function vragenVan(type, cat, antwoorden, sector) {
 const feitHoortBij = (type, id, cat) => { const c = FEIT_CAT[type]?.[id]; return Array.isArray(c) ? c.includes(cat) : c === cat; };
 
 // Een onderdeel is pas compleet met drie genummerde stappen, elk op een eigen regel
+// Alleen de namen van de 3 campagne- of postideeen (klant ziet de namen, Daisy het hele idee)
+export const ideeNamen = t => String(t || '').split('\n').map(r => r.match(/^\s*\d\.\s*\[?([^\]:]+?)\]?\s*:/)).filter(Boolean).map(m => m[1].trim()).slice(0, 3);
 export const heeftDrieStappen = t => typeof t === 'string' && /(^|\n)1\. \S[^\n]*\n2\. \S[^\n]*\n3\. \S/.test(t);
 
 // Regel per onderdeel: alleen de eigen vragen en de eigen feiten

@@ -678,7 +678,8 @@
     }
     .scan-fomo-wrap h3 { color: var(--pink); }
     .scan-fomo-wrap p + p { margin-top: 10px; }
-    .scan-cat-feedback, #topQuickwin, #quickwinText, #planText, #start2027Text, #ideasText, #challengeText, #whatsWorking, #reportIntro { white-space: pre-line; }
+    .scan-cat-feedback, #topQuickwin, #challengeText, #whatsWorking, #reportIntro { white-space: pre-line; }
+    .scan-ideas-list { font-weight: 700; padding-left: 22px; margin-bottom: 10px; line-height: 1.7; }
     .scan-plan-wrap { background: white; border-radius: 18px; padding: 20px 24px; margin-bottom: 24px; }
     .scan-plan-wrap h3 { font-family: 'Permanent Marker', cursive; font-weight: 400; color: var(--pink); margin-bottom: 8px; }
     .scan-plan-wrap p { line-height: 1.7; }
@@ -944,8 +945,12 @@
           <input type="text" id="bedrijf" placeholder="e.g. Blue Bay Resort" />
         </div>
         <div class="scan-form-group">
-          <label>Your website <span class="scan-hint">(optional, we'll take a look)</span></label>
+          <label>Your website <span class="scan-hint">(if you have one, we'll take a look)</span></label>
           <input type="text" id="site_url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" />
+        </div>
+        <div class="scan-form-group">
+          <label>Your Instagram or Facebook <span class="scan-hint">(fill in this, your website, or both)</span></label>
+          <input type="text" id="social_profiel" autocomplete="off" placeholder="@yourbusiness or facebook.com/yourbusiness" />
         </div>
         <div class="scan-form-group">
           <label>Where is your business based?</label>
@@ -1024,7 +1029,7 @@
           <input type="email" id="email" placeholder="you@yourbusiness.com" />
         </div>
         <div class="scan-form-group">
-          <label>Your phone number <span class="scan-hint">(fill in at least one)</span></label>
+          <label>Your phone number <span class="scan-hint">(WhatsApp works best, fill in at least one)</span></label>
           <div class="scan-phone-row">
             <span class="scan-phone-prefix">+599</span>
             <input type="tel" id="telefoon" placeholder="9 123 4567" aria-label="Phone number Curaçao or Bonaire" />
@@ -1469,9 +1474,9 @@
         <p class="scan-email-note" id="reportEmailNote"></p>
 
         <div class="scan-book-wrap">
-          <p class="scan-book-hook">Want us to walk you through this report? We come to you, anywhere on Curaçao.</p>
+          <p class="scan-book-hook">Get a head start on&nbsp;2027.</p>
           <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta book-cta-lg" data-book>Book your free session <span>✚</span></a>
-          <p class="scan-book-sub">Pick your time right now. Takes 30 seconds.</p>
+          <p class="scan-book-sub" id="bookSub">Book online, at a time that suits you. We come to you, anywhere on Curaçao, free.</p>
         </div>
 
         <div class="scan-radar-wrap">
@@ -1510,25 +1515,15 @@
 
         <div class="scan-plan-wrap" id="ideasWrap" style="display:none">
           <h3 id="ideasTitle">3 post ideas for&nbsp;you</h3>
-          <p id="ideasText"></p>
+          <ol id="ideasList" class="scan-ideas-list"></ol>
+          <p id="ideasSub">Made for your answers. We walk you through them at your place, free.</p>
+          <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta book-cta-lg" data-book>Book your free session <span>✚</span></a>
         </div>
 
         <div class="scan-fomo-wrap" id="fomoWrap"></div>
 
-        <div class="scan-quickwin-wrap">
-          <h3>Do this&nbsp;today</h3>
-          <p id="quickwinText"></p>
-        </div>
 
-        <div class="scan-plan-wrap">
-          <h3>Your 30-day&nbsp;plan</h3>
-          <p id="planText"></p>
-        </div>
 
-        <div class="scan-plan-wrap" id="start2027Wrap" style="display:none">
-          <h3>Start 2027&nbsp;strong</h3>
-          <p id="start2027Text"></p>
-        </div>
 
         <div class="scan-more-wrap" id="moreWrap" style="display:none">
           <h3>We saw&nbsp;more</h3>

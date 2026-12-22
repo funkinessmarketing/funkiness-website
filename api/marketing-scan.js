@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import nodemailer from 'nodemailer';
 import { randomUUID } from 'crypto';
-import { berekenScores, SECTOREN, LOCATIES, analyseerWebsite, websiteRegel, contextGeldig, contextAlsTekst, feitenVoor, feitenAlsTekst, antwoordenAlsTekst, REGELS_GEEN_VERZINSELS, valutaRegel, faseRegel, feitenBlok, schoonTekst, verzonnenGetallen, controleerRapport, antwoordenSamenvatting, heeftDrieStappen, controleerCitaten, verwijderFouteZinnen, categorieRegel, categorieRegelsVoorControle, bewaakCategorieen, teasers, scoresPerVraag, TIJDZONE, afspraak, opvolging, opvolgingHtml, opvolgingVoorSheet } from './_scan-vragen.js';
+import { berekenScores, SECTOREN, LOCATIES, analyseerWebsite, websiteRegel, contextGeldig, contextAlsTekst, feitenVoor, feitenAlsTekst, antwoordenAlsTekst, REGELS_GEEN_VERZINSELS, valutaRegel, faseRegel, feitenBlok, schoonTekst, verzonnenGetallen, controleerRapport, antwoordenSamenvatting, heeftDrieStappen, ideeNamen, controleerCitaten, verwijderFouteZinnen, categorieRegel, categorieRegelsVoorControle, bewaakCategorieen, teasers, scoresPerVraag, TIJDZONE, afspraak, opvolging, opvolgingHtml, opvolgingVoorSheet } from './_scan-vragen.js';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { bedrijf, sector, email, telefoon, telefoon_nl, naam, functie, locatie, site, antwoorden, context, honeypot } = req.body;
+  const { bedrijf, sector, email, telefoon, telefoon_nl, naam, functie, social, locatie, site, antwoorden, context, honeypot } = req.body;
   const scores = berekenScores('marketing', antwoorden, sector);
 
   if (honeypot) {
@@ -35,8 +35,16 @@ export default async function handler(req, res) {
     return res.status(400).json({ success: false, error: 'Missing required fields.' });
   }
 
-  if (!email.includes('@') || bedrijf.length > 200 || naam?.length > 200) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim()) || bedrijf.length > 200 || naam?.length > 200 || String(social || '').length > 200 || String(site || '').length > 300) {
     return res.status(400).json({ success: false, error: 'Invalid input.' });
+  }
+
+  // Altijd: telefoonnummer, en website en/of Instagram/Facebook
+  if (!String(telefoon || '').trim() && !String(telefoon_nl || '').trim()) {
+    return res.status(400).json({ success: false, error: 'Please fill in your phone number.' });
+  }
+  if (!String(site || '').trim() && !String(social || '').trim()) {
+    return res.status(400).json({ success: false, error: 'Please fill in your website or your Instagram or Facebook.' });
   }
 
   // Sheets leest '+5999...' als formule (#ERROR!), apostrof maakt het tekst
@@ -54,7 +62,7 @@ export default async function handler(req, res) {
       }).catch(err => console.error('Sheet log error:', err.message))
     : Promise.resolve();
   // Alleen het nieuwe sheetscript antwoordt 'ok-v2'; bij het oude script geen vervolgberichten (die zouden lege rijen geven)
-  const sheetAanvraag = naarSheet({ type: 'marketing', bedrijf, sector, locatie, naam, functie, email, telefoon: alsTekst(telefoon), telefoon_nl: alsTekst(telefoon_nl), website: site })
+  const sheetAanvraag = naarSheet({ type: 'marketing', bedrijf, sector, locatie, naam, functie, email, telefoon: alsTekst(telefoon), telefoon_nl: alsTekst(telefoon_nl), instagram: social, website: site })
     .then(r => r?.text?.())
     .then(t => t?.trim() === 'ok-v2')
     .catch(() => false);
@@ -126,6 +134,10 @@ ${faseRegel(context)}- FUNkiness! brand voice: confident, a little cheeky, never
 - Always mention ${bedrijf} by name
 - If their website text is provided, use one concrete detail from it in the intro so it is clear we actually looked. If not, do not mention the website
 
+EXTRA RULES:
+- Never give the same advice twice anywhere in the report. Each part covers something different.
+- FUNkiness! is a new agency. Never suggest experience, past clients, results for others or a track record ("we have helped", "our clients", "we already", "we often see").
+
 Call the submit_scan_report tool. Follow the field descriptions exactly.`;
 
   const reportTool = {
@@ -137,19 +149,19 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
         intro: { type: 'string', description: `3 sharp sentences about ${bedrijf}: what they do (from their website or bio if provided), what their answers show overall, and the biggest gap. Based only on their answers and, if provided, their website.` },
         eye_opener: { type: 'string', description: `The single biggest eye-opener for ${bedrijf}, in 2 short, punchy sentences. Choose in this order: (1) a measured website point from [F91] that contradicts their own answer about their website, quoting both exactly with [F91]; (2) if [F91] says robots.txt blocks OAI-SearchBot, put that next to their answer about showing up in ChatGPT; (3) otherwise their lowest-scoring answer, quoted exactly, next to the FACTS-list fact that relates to it with its [F#]. Never combine two unrelated answers. End with one bold piece of advice. Surprising and positive, never alarming, no promised results.` },
         whats_working: { type: 'string', description: '2 to 3 playful, encouraging sentences about the things they are genuinely doing well, based on their exact answers and, if provided, their website or bio.' },
-        brand_feedback: { type: 'string', description: '4 to 6 sentences about positioning, visual consistency and clarity. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. Then give exactly 3 concrete steps they can do this month, each on its own line as "1. ...", "2. ...", "3. ...", specific to their answers.' + ' ' + categorieRegel('marketing', 'brand', antwoorden, sector, feiten) },
-        audience_feedback: { type: 'string', description: '4 to 6 sentences about their ideal customer, reviews and knowing where customers come from. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. Then give exactly 3 concrete steps they can do this month, each on its own line as "1. ...", "2. ...", "3. ...", specific to their answers.' + ' ' + categorieRegel('marketing', 'audience', antwoorden, sector, feiten) },
-        channels_feedback: { type: 'string', description: 'If you suggest checking ChatGPT, tell them to ask it the question their own customer would ask, and never write that question for them. 4 to 6 sentences about website, Google Business Profile, AI visibility, AI for customer questions, WhatsApp/email and ads. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. Then give exactly 3 concrete steps they can do this month, each on its own line as "1. ...", "2. ...", "3. ...", specific to their answers.' + ' ' + categorieRegel('marketing', 'channels', antwoorden, sector, feiten) },
-        strategy_feedback: { type: 'string', description: '4 to 6 sentences about whether they have a real marketing strategy, budget, tracking, time spent and how they use AI in their marketing. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. Then give exactly 3 concrete steps they can do this month, each on its own line as "1. ...", "2. ...", "3. ...", specific to their answers.' + ' ' + categorieRegel('marketing', 'strategy', antwoorden, sector, feiten) },
-        top_quickwin: { type: 'string', description: `The single best quick win for ${bedrijf}, based on their answers. Explain step by step how to do it: 4 to 6 sentences or numbered steps on their own lines, specific to their answers. Genuinely useful.` },
+        brand_feedback: { type: 'string', description: '4 to 6 sentences about positioning, visual consistency and clarity. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. This is a diagnosis only: no advice, no steps, no tips, no "you should". 3 to 5 sentences in total.' + ' ' + categorieRegel('marketing', 'brand', antwoorden, sector, feiten) },
+        audience_feedback: { type: 'string', description: '4 to 6 sentences about their ideal customer, reviews and knowing where customers come from. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. This is a diagnosis only: no advice, no steps, no tips, no "you should". 3 to 5 sentences in total.' + ' ' + categorieRegel('marketing', 'audience', antwoorden, sector, feiten) },
+        channels_feedback: { type: 'string', description: 'If you suggest checking ChatGPT, tell them to ask it the question their own customer would ask, and never write that question for them. 4 to 6 sentences about website, Google Business Profile, AI visibility, AI for customer questions, WhatsApp/email and ads. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. This is a diagnosis only: no advice, no steps, no tips, no "you should". 3 to 5 sentences in total.' + ' ' + categorieRegel('marketing', 'channels', antwoorden, sector, feiten) },
+        strategy_feedback: { type: 'string', description: '4 to 6 sentences about whether they have a real marketing strategy, budget, tracking, time spent and how they use AI in their marketing. First say what their answers show, using their exact answers. If a fact from the FACTS list relates to this, quote it exactly with its [F#] next to their answer. This is a diagnosis only: no advice, no steps, no tips, no "you should". 3 to 5 sentences in total.' + ' ' + categorieRegel('marketing', 'strategy', antwoorden, sector, feiten) },
+        top_quickwin: { type: 'string', description: `The single best quick win for ${bedrijf}, based on their answers. Explain how to do it in 3 numbered steps on their own lines, specific to their answers. Genuinely useful. It is the fix for the eye-opener topic. No step may cover a topic from the category steps.` },
         teaser_wins: { type: 'string', description: `Name two areas from their answers that FUNkiness! would dig into together in a conversation, without explaining them. Never mention a full report or anything they have not received.` },
-        campaign_ideas: { type: 'string', description: `Exactly 3 marketing campaign ideas for ${bedrijf}, made for their main goal, their audience and who does their marketing. Each on its own line as "1. [campaign name]: [what to do, on which channel] + the first step". Based only on their answers, website and context. No promised results.` },
+        campaign_ideas: { type: 'string', description: `Exactly 3 marketing campaign ideas for ${bedrijf}, made for their main goal, their audience and who does their marketing. Each on its own line as "1. [a short, catchy campaign name, 2 to 5 words, no colon]: [what to do, on which channel] + the first step". Based only on their answers, website and context. No promised results.` },
         challenge_answer: { type: 'string', description: 'If they described their biggest challenge: 2 to 3 sentences that respond directly to it, quoting it literally, with a concrete first move. If they did not describe one, leave an empty string.' },
         start_2027: { type: 'string', description: `A "Start 2027" block for ${bedrijf}: exactly 3 things they can do in the first week of January 2027 to start the new year well in their marketing, each on its own line as "1. ...", "2. ...", "3. ...". Based only on their own answers, their lowest scoring areas and their main goal, realistic for who does their marketing. Different actions than the top quick win, the 20-minute action and the 30-day plan. No trends, statistics or platform news, no invented facts, no promised results.` },
         plan_30_days: { type: 'string', description: `A 30-day plan for ${bedrijf}, focused on their lowest scoring areas and their main goal, realistic for who does their marketing, as four lines: "Week 1: ...", "Week 2: ...", "Week 3: ...", "Week 4: ...". Each week one clear focus with 1 or 2 concrete actions, based on their answers. No promised results.` },
         chosen_facts: { type: 'array', items: { type: 'string', enum: feiten.map(f => f.id) }, description: 'The ids of the 2 or 3 facts from the FACTS list that are most relevant for this business, most relevant first.' },
         do_today: { type: 'string', description: `One ultra-specific action ${bedrijf} can take in 20 minutes. It must be a different action than the top quick win.` },
-        cta_dynamic: { type: 'string', description: `A personal, direct invitation to plan ${afspraak(locatie).kort} with FUNkiness! to go through their ${lowestLabel} together. Not a sales pitch, never a phone call. An open door.` }
+        cta_dynamic: { type: 'string', description: `2 short sentences: a personal, direct invitation to ${bedrijf} to book ${afspraak(locatie).kort} online, at a time that suits them, to get a head start on 2027 by going through their ${lowestLabel} together. Not a sales pitch, never a phone call. Do not say "just say the word" or ask them to reply.` }
       },
       required: ['intro', 'eye_opener', 'whats_working', 'brand_feedback', 'audience_feedback', 'channels_feedback', 'strategy_feedback', 'top_quickwin', 'teaser_wins', 'campaign_ideas', 'challenge_answer', 'plan_30_days', 'start_2027', 'chosen_facts', 'do_today', 'cta_dynamic']
     }
@@ -184,11 +196,13 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
     // Ontbrekende onderdelen nog één keer opvragen; een rapport met gaten gaat nooit naar buiten
     const verplicht = alleVelden.filter(k => k !== 'chosen_facts');
     // Ontbreekt, of een onderdeel zonder drie genummerde stappen: opnieuw
-    const onvolledig = k => typeof ruw[k] !== 'string' || (k.endsWith('_feedback') && k !== 'bio_feedback' && !heeftDrieStappen(schoonTekst(ruw[k])));
+    const onvolledig = k => typeof ruw[k] !== 'string' || false;
     let ontbreekt = verplicht.filter(onvolledig);
     if (ontbreekt.length) {
       console.warn('Ontbrekende velden, opnieuw:', ontbreekt);
       Object.assign(ruw, await schrijf(ontbreekt));
+      ontbreekt = verplicht.filter(onvolledig);
+      if (ontbreekt.length) { console.warn('Nog steeds onvolledig, laatste poging:', ontbreekt); Object.assign(ruw, await schrijf(ontbreekt)); }
       ontbreekt = verplicht.filter(k => typeof ruw[k] !== 'string');
       if (ontbreekt.length) throw new Error('Rapport onvolledig: ' + ontbreekt.join(', '));
     }
@@ -264,7 +278,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
       plan_30_days: out.plan_30_days,
       start_2027: out.start_2027,
       do_today: out.do_today,
-      cta_dynamic: out.cta_dynamic,
+      cta_dynamic: `${bedrijf}, let's go through your ${lowestLabel} together and give you a head start on 2027. Pick a time online that suits you. ${locatie === 'curacao' ? 'We come to your place' : 'We meet online'}, free.`,
       afspraak: afspraak(locatie),
       meer: teasers({ websitePunten, aantalVragen: scoresPerVraag('marketing', antwoorden, sector).length }),
       totaalscore,
@@ -292,6 +306,10 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
             <div style="background:#f21b7a;color:white;border-radius:12px;padding:20px 24px;margin-bottom:24px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;opacity:0.9">Your eye-opener</div>
               <p style="font-size:17px;line-height:1.5;font-weight:700;margin:0">${br(rapport.eye_opener)}</p>
+            </div>
+            <div style="text-align:center;margin-bottom:24px">
+              <a href="https://cal.com/funkiness/marketing-strategy-session?${new URLSearchParams({ name: naam || '', email, notes: `Marketing Strategy Scan for ${bedrijf}, score ${rapport.totaalscore}/100` }).toString().replace(/&/g, '&amp;')}" style="display:inline-block;background:#2bea5c;color:#3a251b;padding:15px 34px;border-radius:99px;font-size:16px;font-weight:800;text-decoration:none">Book your free session →</a>
+              <div style="font-size:13px;color:#777;margin-top:8px">Get a head start on 2027. Book online, at a time that suits you. ${locatie === 'curacao' ? 'We come to you, free.' : 'Free online meeting.'}</div>
             </div>
             <div style="text-align:center;background:#f21b7a;color:white;border-radius:12px;padding:24px;margin-bottom:24px">
               <div style="font-size:48px;font-weight:900;line-height:1">${br(rapport.totaalscore)}</div>
@@ -329,8 +347,9 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
               <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.challenge_answer)}</p>
             </div>` : ''}
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">3 campaign ideas for you</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.campaign_ideas)}</p>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">3 campaign ideas for ${esc(bedrijf)}</div>
+              <ol style="font-size:15px;line-height:1.6;color:#333;margin:0 0 8px;padding-left:20px;font-weight:700">${ideeNamen(rapport.campaign_ideas).map(n => `<li>${esc(n)}</li>`).join('')}</ol>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">Made for your answers. We walk you through them ${locatie === 'curacao' ? 'at your place' : 'in an online meeting'}, free.</p>
             </div>
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">2 more wins we spotted</div>
@@ -340,18 +359,6 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Worth knowing</div>
               <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.fomo)}</p>
             </div>
-            <div style="background:#3a251b;color:white;border-radius:12px;padding:20px 24px;margin-bottom:24px">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Do this today</div>
-              <p style="font-size:15px;line-height:1.6;margin:0;opacity:0.9">${br(rapport.do_today)}</p>
-            </div>
-            <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:24px">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Your 30-day plan</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.plan_30_days)}</p>
-            </div>
-            <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:24px">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Start 2027 strong</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.start_2027)}</p>
-            </div>
             <div style="background:white;border:2px solid #f21b7a;border-radius:12px;padding:20px 24px;margin-bottom:24px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">We saw more</div>
               <ul style="font-size:15px;line-height:1.6;color:#333;margin:0 0 8px;padding-left:20px">${rapport.meer.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
@@ -359,11 +366,11 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
             </div>
             <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:20px">${br(rapport.cta_dynamic)}</p>
             ${rapport.bronnen.length ? `<div style="font-size:12px;color:#888;line-height:1.6;margin-top:16px"><strong>Sources</strong><br>${rapport.bronnen.map(b => `[${b.nr}] <a href="${b.url}" style="color:#888">${esc(b.bron)}</a>`).join('<br>')}</div>` : ''}
-            <div style="text-align:center;margin-bottom:32px">
-              <a href="https://wa.me/59996751737" style="display:inline-block;background:#f21b7a;color:white;padding:14px 32px;border-radius:99px;font-size:15px;font-weight:700;text-decoration:none">
-                Say hello on WhatsApp →
-              </a>
+            <div style="text-align:center;margin-bottom:24px">
+              <a href="https://cal.com/funkiness/marketing-strategy-session?${new URLSearchParams({ name: naam || '', email, notes: `Marketing Strategy Scan for ${bedrijf}, score ${rapport.totaalscore}/100` }).toString().replace(/&/g, '&amp;')}" style="display:inline-block;background:#2bea5c;color:#3a251b;padding:15px 34px;border-radius:99px;font-size:16px;font-weight:800;text-decoration:none">Book your free session →</a>
+              <div style="font-size:13px;color:#777;margin-top:8px">Get a head start on 2027. Book online, at a time that suits you. ${locatie === 'curacao' ? 'We come to you, free.' : 'Free online meeting.'}</div>
             </div>
+            <p style="text-align:center;font-size:14px;color:#444;margin:0 0 32px">Rather chat first? <a href="https://wa.me/59996751737" style="color:#f21b7a;font-weight:700">WhatsApp us</a></p>
             <p style="font-size:13px;color:#aaa;margin-top:24px;text-align:center">FUNkiness! AI, Social Media & Marketing. Curaçao.<br>Questions? Reply to this email or WhatsApp: +5999 675 1737</p>
           </div>
         `
@@ -395,6 +402,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Email</td><td style="padding:8px;border:1px solid #eee"><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Telefoon (CW/BON)</td><td style="padding:8px;border:1px solid #eee">${esc(telefoon) || 'niet opgegeven'}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Telefoon (Aruba)</td><td style="padding:8px;border:1px solid #eee">${esc(telefoon_nl) || 'niet opgegeven'}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Instagram/Facebook</td><td style="padding:8px;border:1px solid #eee">${esc(social) || 'niet opgegeven'}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Totaalscore</td><td style="padding:8px;border:1px solid #eee;font-size:18px;font-weight:bold;color:#f21b7a">${br(rapport.totaalscore)}/100</td></tr>
           </table>
           <div style="font-family:sans-serif">
@@ -456,7 +464,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
           <div style="font-family:sans-serif">
             <h2 style="color:#f21b7a">Marketing Strategy Scan mislukt</h2>
             <p>De klant kreeg een foutmelding en heeft geen rapport gezien. Contactgegevens:</p>
-            <p>Bedrijf: ${esc(bedrijf)}<br>Naam: ${esc(naam)}<br>Functie: ${esc(functie)}<br>Website: ${esc(site)}<br>Email: ${esc(email)}<br>Telefoon (CW/BON): ${esc(telefoon)}<br>Telefoon (Aruba): ${esc(telefoon_nl)}</p>
+            <p>Bedrijf: ${esc(bedrijf)}<br>Naam: ${esc(naam)}<br>Functie: ${esc(functie)}<br>Website: ${esc(site)}<br>Email: ${esc(email)}<br>Telefoon (CW/BON): ${esc(telefoon)}<br>Telefoon (Aruba): ${esc(telefoon_nl)}<br>Instagram/Facebook: ${esc(social)}</p>
             <p style="color:#888">Fout: ${esc(err.message)}</p>
           </div>
         `
