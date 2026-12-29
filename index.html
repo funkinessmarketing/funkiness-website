@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -120,7 +120,7 @@
         <ellipse cx="1090" cy="308" rx="13" ry="9" fill="#f21b7a"/>
       </svg>
       <div class="jeep">
-        <img width="1200" height="800" src="jeep3.webp" alt="FUNkiness branded Jeep in leopard print" class="jeep-img">
+        <img width="1200" height="800" src="jeep3.webp" srcset="jeep3-900.webp 900w, jeep3.webp 1200w" sizes="(min-width: 1100px) min(950px, 72vw), 115vw" fetchpriority="high" alt="FUNkiness branded Jeep in leopard print" class="jeep-img">
         <span class="jeep-wheel jeep-wheel--front" aria-hidden="true"><i style="background-image:url('jeep-wheel-front.webp')"></i></span>
         <span class="jeep-wheel jeep-wheel--rear" aria-hidden="true"><i style="background-image:url('jeep-wheel-rear.webp')"></i></span>
       </div>
@@ -406,6 +406,7 @@
         <a href="/scan">Free Scan</a>
         <a href="/blog">Blog</a>
         <a href="/faq">FAQ</a>
+        <a href="/about">About Daisy</a>
         <a href="/contact">Contact</a>
         <a href="/#newsletter">FUNky Letter</a>
         <a href="/playlist">Feel Good Funk 🎵</a>
@@ -426,16 +427,13 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": [
-        "LocalBusiness",
-        "MarketingAgency"
-      ],
+      "@type": "LocalBusiness",
       "@id": "https://www.funkiness.ai/#organization",
       "name": "FUNkiness!",
       "alternateName": "FUNkiness! AI, Social Media & Marketing",
       "url": "https://www.funkiness.ai",
-      "logo": "https://www.funkiness.ai/funkiness-logo.png",
-      "image": "https://www.funkiness.ai/jeep3.png",
+      "logo": "https://www.funkiness.ai/funkiness-logo.webp",
+      "image": "https://www.funkiness.ai/jeep3.webp",
       "description": "FUNkiness! is a full-service marketing agency on Curaçao specializing in AI integration, social media management, marketing strategy and campaigns. FUNkiness! helps hotels, restaurants, real estate agencies, vacation rental owners and all businesses on Curaçao grow with bold, strategy-led marketing.",
       "slogan": "Boring was never the plan.",
       "address": {
@@ -555,43 +553,6 @@
       "publisher": {
         "@id": "https://www.funkiness.ai/#organization"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What does FUNkiness! do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "FUNkiness! is a full-service marketing agency on Curaçao. We build marketing strategies, integrate AI tools, manage social media and run campaigns for businesses on the island, from hotels and restaurants to real estate agencies, vacation rental owners and banks. No fixed packages, always custom."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which businesses on Curaçao does FUNkiness! work with?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "FUNkiness! works with all types of businesses on Curaçao: hotels, resorts, restaurants, cafés, real estate agencies, vacation rental owners and managers, banks and local businesses of all sizes. Budget is no barrier. Every engagement is built around what the business actually needs."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I get started with FUNkiness!?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Start with the free Marketing Strategy Scan or Social Media Scan at funkiness.ai/scan. It takes 5 minutes and delivers a personalized report on your marketing situation on Curaçao. From there, FUNkiness! schedules a strategic conversation. You pick the spot on Curaçao, they bring the strategy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does FUNkiness! offer AI services for businesses on Curaçao?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. AI integration is one of FUNkiness!'s core services. They identify where AI makes a real difference for a specific business on Curaçao and implement it: automating repetitive tasks, AI-powered content creation, AI customer communication and business intelligence."
-          }
-        }
-      ]
     }
   ]
 }

@@ -14,7 +14,7 @@
   btn.rel = 'noopener';
   btn.innerHTML = '<span class="book-float-plus" aria-hidden="true">✚</span>' +
     '<span class="book-float-text"><strong>' + (nl ? 'Plan je gratis sessie' : 'Book your free session') +
-    '</strong><small>' + (nl ? 'Kies zelf direct een tijd' : 'Pick your time right now') + '</small></span>';
+    '</strong><small>' + (nl ? 'Op Curaçao, kies zelf je tijd' : 'On Curaçao, pick your time') + '</small></span>';
   btn.setAttribute('data-book', '');
   if (!noFloat) document.body.appendChild(btn);
 

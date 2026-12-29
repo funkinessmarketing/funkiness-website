@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Gratis Marketing Scan Curaçao | FUNkiness!</title>
+  <meta name="description" content="Gratis Social Media Scan of Marketing Strategy Scan voor bedrijven op Curaçao, Aruba en Bonaire. In 5 minuten ingevuld, daarna meteen je persoonlijke AI-rapport.">
+  <meta name="keywords" content="gratis marketing scan Curaçao, social media scan Curaçao, marketingstrategie scan Curaçao, AI marketing rapport, FUNkiness, marketingadvies Curaçao">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.funkiness.ai/nl/scan">
+  <link rel="alternate" hreflang="en" href="https://www.funkiness.ai/scan">
+  <link rel="alternate" hreflang="nl" href="https://www.funkiness.ai/nl/scan">
+  <link rel="alternate" hreflang="x-default" href="https://www.funkiness.ai/scan">
+
+  <meta property="og:title" content="Gratis Marketing Scan Curaçao | FUNkiness!">
+  <meta property="og:description" content="Social Media Scan of Marketing Strategy Scan. 5 minuten invullen, meteen je persoonlijke AI-rapport. Gratis voor bedrijven op Curaçao, Aruba en Bonaire.">
+  <meta property="og:image" content="https://www.funkiness.ai/og/scan.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gratis Marketing Scan Curaçao | FUNkiness!">
+  <meta name="twitter:description" content="Social Media Scan of Marketing Strategy Scan. 5 minuten invullen, meteen je persoonlijke AI-rapport. Gratis voor bedrijven op Curaçao, Aruba en Bonaire.">
+  <meta name="twitter:image" content="https://www.funkiness.ai/og/scan.jpg">
+  <meta property="og:url" content="https://www.funkiness.ai/nl/scan">
+  <meta property="og:type" content="website">
+
+  <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=22">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+  <style>
+    /* ============================
+       SCAN PAGE STYLES
+       Scoped to #scanApp to avoid
+       conflicts with style.css
+       ============================ */
+    #scanApp {
+      font-family: "Inter", sans-serif;
+    }
+
+    .scan-progress-wrap {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 5vw;
+      border-bottom: 1px solid rgba(58,37,27,0.08);
+      background: var(--cream);
+    }
+
+    @media (min-width: 600px) {
+      .scan-progress-wrap { padding: 14px 7vw; }
+    }
+
+    .scan-progress-bar {
+      flex: 1;
+      max-width: 320px;
+      height: 6px;
+      background: rgba(58,37,27,0.10);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .scan-progress-fill {
+      height: 100%;
+      background: var(--pink);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    .scan-progress-label {
+      font-size: 13px;
+      color: rgba(58,37,27,0.45);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .scan-step {
+      display: none;
+      padding: 48px 5vw 80px;
+      min-height: calc(100vh - 160px);
+    }
+
+    .scan-step.active { display: block; }
+
+    .scan-step-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .scan-step-inner.center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 280px);
+      gap: 24px;
+    }
+
+    /* Scan typography scoped to #scanApp */
+    #scanApp .scan-eyebrow {
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    #scanApp .scan-h1 {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 20px;
+      letter-spacing: 0;
+    }
+
+    #scanApp .scan-h2 {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 20px;
+      letter-spacing: 0;
+    }
+
+    #scanApp .scan-h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .scan-pink { color: var(--pink); }
+
+    .scan-sub {
+      font-size: 17px;
+      color: rgba(58,37,27,0.62);
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+
+    .scan-hint {
+      color: rgba(58,37,27,0.42);
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    /* Form fields */
+    .scan-form-group { margin-bottom: 28px; }
+
+    .scan-form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .scan-form-group input[type="text"],
+    .scan-form-group input[type="email"],
+    .scan-form-group input[type="tel"],
+    .scan-form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid rgba(58,37,27,0.12);
+      border-radius: 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      background: white;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .scan-form-group input:focus,
+    .scan-form-group textarea:focus { border-color: var(--pink); }
+
+    .scan-form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    .scan-phone-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .scan-phone-prefix {
+      background: var(--cream);
+      border: 2px solid rgba(58,37,27,0.12);
+      border-right: none;
+      border-radius: 14px 0 0 14px;
+      padding: 14px 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      padding-right: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233a251b' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .scan-phone-row input {
+      border-radius: 0 14px 14px 0 !important;
+      flex: 1;
+    }
+
+    /* Option buttons */
+    .scan-options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .scan-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scan-option-btn {
+      padding: 12px 20px;
+      border: 2px solid rgba(58,37,27,0.12);
+      border-radius: 14px;
+      background: white;
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      color: var(--black);
+    }
+
+    .scan-option-btn:hover {
+      border-color: var(--pink);
+      background: rgba(242,27,122,0.05);
+    }
+
+    .scan-option-btn.selected {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: white;
+    }
+
+    .scan-question { margin-bottom: 36px; }
+
+    .scan-pdf-mode .scan-step-inner { background: #f7efe7; padding: 36px 32px; max-width: none; }
+    .scan-pdf-mode .scan-download-wrap, .scan-pdf-mode .scan-cta-wrap, .scan-pdf-mode .scan-email-note { display: none !important; }
+    .scan-question-missing { outline: 2px solid var(--pink); outline-offset: 10px; border-radius: 16px; }
+    .scan-missing-note { font-family: 'Permanent Marker', cursive; color: var(--pink); font-size: 15px; margin: -4px 0 12px; }
+    .scan-q-label {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Next button */
+    .scan-next-note { margin-top: 14px; font-size: 14px; line-height: 1.5; opacity: 0.8; }
+    .scan-next-note a { color: inherit; font-weight: 700; }
+    .scan-btn-next {
+      margin-top: 12px;
+      padding: 16px 32px;
+      background: var(--black);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-family: "Poppins", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scan-btn-next:hover {
+      background: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    /* Loader */
+    .scan-loader {
+      width: 54px;
+      height: 54px;
+      border: 4px solid rgba(242,27,122,0.15);
+      border-top-color: var(--pink);
+      border-radius: 50%;
+      animation: scan-spin 0.8s linear infinite;
+    }
+
+    @keyframes scan-spin { to { transform: rotate(360deg); } }
+
+    @keyframes scan-shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .scan-shake { animation: scan-shake 0.4s ease; }
+
+    .pulse { animation: scan-pulse 0.3s ease; }
+    @keyframes scan-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Report */
+    .scan-intro-text {
+      font-size: 17px;
+      line-height: 1.72;
+      color: rgba(58,37,27,0.72);
+      margin-bottom: 12px;
+      padding: 20px 24px;
+      background: white;
+      border-radius: 18px;
+      border-left: 4px solid var(--pink);
+    }
+
+    .scan-email-note {
+      font-size: 14px;
+      color: rgba(58,37,27,0.38);
+      margin-bottom: 32px;
+      font-weight: 600;
+    }
+
+    .scan-radar-wrap {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .scan-score-badge-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .scan-score-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--pink);
+      color: white;
+      border-radius: 50%;
+      width: 110px;
+      height: 110px;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .scan-score-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .scan-score-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+
+      background: white;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+
+
+
+      width: 80px;
+      text-align: right;
+      color: rgba(58,37,27,0.45);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+      flex: 1;
+      height: 8px;
+      background: rgba(58,37,27,0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+
+
+    .scan-working-wrap {
+      background: var(--black);
+      color: white;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .scan-working-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+
+    .scan-working-wrap p {
+      font-size: 15px;
+      line-height: 1.65;
+      opacity: 0.88;
+    }
+
+    .scan-category-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .scan-cat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 24px;
+    }
+
+    .scan-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .scan-cat-name {
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .scan-cat-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .scan-cat-pill.high { background: #d4f0d4; color: #1a6b1a; }
+    .scan-cat-pill.mid  { background: #fff3cd; color: #856404; }
+    .scan-cat-pill.low  { background: #fde8f0; color: var(--pink); }
+
+    .scan-cat-bar {
+      height: 6px;
+      background: rgba(58,37,27,0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .scan-cat-bar-fill {
+      height: 100%;
+      background: var(--pink);
+      border-radius: 99px;
+      transition: width 1s ease;
+    }
+
+    .scan-cat-feedback {
+      font-size: 14px;
+      color: rgba(58,37,27,0.62);
+      line-height: 1.6;
+    }
+
+    .scan-bio-wrap {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--black);
+      display: none;
+    }
+
+    .scan-kansen-wrap {
+      background: white;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .scan-teaser-wins {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--cream);
+      border-radius: 14px;
+      font-size: 14px;
+      color: rgba(58,37,27,0.58);
+      line-height: 1.65;
+      border-left: 3px solid var(--pink);
+    }
+
+    .scan-fomo-wrap {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border-top: 3px solid var(--pink);
+    }
+
+    .scan-fomo-wrap p { font-size: 15px; line-height: 1.65; color: rgba(58,37,27,0.68); }
+
+    .scan-quickwin-wrap {
+      background: var(--pink);
+      color: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .scan-quickwin-wrap h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 10px;
+    }
+
+    .scan-quickwin-wrap p {
+      font-size: 16px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .scan-download-wrap {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .scan-btn-download {
+      padding: 14px 28px;
+      background: white;
+      color: var(--black);
+      border: 2px solid rgba(58,37,27,0.15);
+      border-radius: 999px;
+      font-family: "Poppins", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scan-btn-download:hover {
+      border-color: var(--black);
+      background: var(--black);
+      color: white;
+    }
+
+    .scan-cta-wrap {
+      text-align: center;
+      padding: 36px 0;
+      border-top: 1px solid rgba(58,37,27,0.08);
+      margin-top: 8px;
+    }
+
+    .scan-cta-hook {
+      font-family: "Poppins", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 20px;
+      line-height: 1.35;
+    }
+
+    .scan-btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 36px;
+      background: var(--pink);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-family: "Poppins", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 12px 32px rgba(242,27,122,0.32);
+    }
+
+    .scan-btn-cta:hover {
+      background: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .scan-type-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .scan-type-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .scan-type-card {
+      padding: 22px 20px;
+      border: 2px solid rgba(58,37,27,0.12);
+      border-radius: 18px;
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      font-family: "Inter", sans-serif;
+      color: var(--black);
+      width: 100%;
+    }
+
+    .scan-type-card:hover {
+      border-color: var(--pink);
+      background: rgba(242,27,122,0.04);
+    }
+
+    .scan-type-card.selected {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: white;
+    }
+
+    .scan-type-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--pink);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .scan-type-card.selected .scan-type-label { color: rgba(255,255,255,0.75); }
+
+    .scan-type-card strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .scan-type-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0.65;
+      margin: 0;
+    }
+
+    .scan-type-card.selected p { opacity: 0.85; }
+    /* Huisstijl: alle roze tekst in Permanent Marker */
+    #scanApp .scan-eyebrow, .scan-pink, .scan-working-label, .scan-cat-pill.low, .scan-type-label, .scan-fomo-wrap h3 {
+      font-family: 'Permanent Marker', cursive; font-weight: 400; letter-spacing: 0.5px;
+    }
+    .scan-fomo-wrap h3 { color: var(--pink); }
+    .scan-fomo-wrap p + p { margin-top: 10px; }
+    .scan-cat-feedback, #topQuickwin, #challengeText, #whatsWorking, #reportIntro { white-space: pre-line; }
+    .scan-ideas-list { font-weight: 700; padding-left: 22px; margin-bottom: 10px; line-height: 1.7; }
+    .scan-plan-wrap { background: white; border-radius: 18px; padding: 20px 24px; margin-bottom: 24px; }
+    .scan-plan-wrap h3 { font-family: 'Permanent Marker', cursive; font-weight: 400; color: var(--pink); margin-bottom: 8px; }
+    .scan-plan-wrap p { line-height: 1.7; }
+    .scan-bronnen { font-size: 12px; line-height: 1.6; color: rgba(58,37,27,0.6); margin: 0 0 24px; }
+    .scan-bronnen a { color: inherit; }
+    .scan-eye-wrap { background: var(--pink); color: white; border-radius: 18px; padding: 22px 24px; margin: 0 0 24px; }
+    .scan-eye-label { font-family: 'Permanent Marker', cursive; font-size: 18px; margin-bottom: 8px; }
+    #eyeText { font-size: 17px; line-height: 1.55; font-weight: 700; white-space: pre-line; }
+    .scan-more-wrap { background: white; border: 2px solid var(--pink); border-radius: 18px; padding: 22px 24px; margin-bottom: 24px; }
+    .scan-more-wrap h3 { font-family: 'Permanent Marker', cursive; font-weight: 400; color: var(--pink); margin-bottom: 10px; }
+    .scan-more-wrap ul { padding-left: 20px; margin-bottom: 12px; line-height: 1.6; }
+    .scan-more-wrap li + li { margin-top: 6px; }
+    .scan-more-wrap p { margin-bottom: 16px; }
+    .scan-pdf-mode .scan-more-wrap .scan-btn-cta,
+    .scan-pdf-mode .scan-more-wrap .book-cta,
+    .scan-pdf-mode .scan-book-wrap { display: none !important; }
+
+    .scan-book-wrap {
+      background: var(--black);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin: 8px 0 32px;
+    }
+    .scan-book-hook {
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .scan-book-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 12px;
+    }
+    .scan-btn-wa { margin-top: 12px; }
+    #afspraakKnop { display: inline; width: auto; height: auto; background: none; border-radius: 0; color: inherit; font-size: inherit; }
+    @media (min-width: 700px) {
+      .scan-book-wrap { padding: 32px 34px; }
+      .scan-book-hook { font-size: 21px; }
+      .scan-btn-wa { margin-top: 0; margin-left: 12px; }
+    }
+    /* FUNky Letter opt-in */
+    .scan-funky {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 14px;
+      align-items: start;
+      margin: 28px 0 18px;
+      padding: 20px 20px 20px 18px;
+      background: white;
+      border: 2px solid var(--pink);
+      border-radius: 26px 18px 30px 16px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .scan-funky:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(242,27,122,0.15); }
+    .scan-funky input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .scan-funky-box {
+      width: 30px; height: 30px; border-radius: 9px;
+      border: 2px solid var(--black); background: var(--cream);
+      display: grid; place-items: center; margin-top: 2px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .scan-funky-box::after { content: "✚"; color: white; font-size: 16px; transform: scale(0) rotate(-90deg); transition: transform 0.2s; }
+    .scan-funky input:checked + .scan-funky-box { background: var(--pink); border-color: var(--pink); }
+    .scan-funky input:checked + .scan-funky-box::after { transform: scale(1) rotate(0); }
+    .scan-funky input:focus-visible + .scan-funky-box { outline: 3px solid var(--pink); outline-offset: 3px; }
+    .scan-funky-kicker { display: block; font-family: 'Permanent Marker', cursive; color: var(--pink); font-size: 16px; margin-bottom: 2px; }
+    .scan-funky-text strong { display: block; font-family: "Poppins", sans-serif; font-weight: 900; font-size: 17px; line-height: 1.25; }
+    .scan-funky-sub { display: block; font-size: 14px; line-height: 1.5; color: rgba(58,37,27,0.7); margin-top: 6px; }
+    /* Vormgeving scan (sinds 2026-10-23): koppen in Poppins, alleen het roze woord in Permanent Marker */
+    #scanApp .scan-h1,
+    #scanApp .scan-h2 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    #scanApp .scan-h1 { font-size: clamp(36px, 5vw, 64px); margin-bottom: 22px; }
+    #scanApp .scan-h2 { font-size: clamp(30px, 4vw, 48px); }
+    #scanApp .scan-h1 .scan-pink,
+    #scanApp .scan-h2 .scan-pink { font-weight: 400; letter-spacing: 0; }
+
+    .scan-step--intro { padding-top: 32px; }
+    .scan-intro-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .scan-intro-visual { display: none; }
+    @media (min-width: 900px) {
+      .scan-intro-grid { grid-template-columns: 1.15fr 0.85fr; gap: 64px; }
+      .scan-intro-visual { display: block; }
+    }
+    .scan-intro-visual img {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      margin-left: auto;
+      border-radius: 58% 42% 48% 52% / 44% 56% 44% 56%;
+      transform: rotate(2deg);
+      box-shadow: 0 0 60px rgba(242,27,122,0.3);
+    }
+    .scan-intro-copy .scan-sub { max-width: 560px; margin-bottom: 24px; }
+    .scan-perks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+    .scan-perks li {
+      position: relative;
+      padding-left: 24px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--black);
+    }
+    .scan-perks li::before {
+      content: "✚";
+      position: absolute;
+      left: 0;
+      color: var(--pink);
+    }
+    .scan-pick {
+      max-width: 1100px;
+      margin: 56px auto 16px;
+      font-family: 'Permanent Marker', cursive;
+      color: var(--pink);
+      font-size: 24px;
+    }
+    .scan-type-grid--big { max-width: 1100px; margin: 0 auto; gap: 18px; }
+    .scan-type-grid--big .scan-type-card {
+      position: relative;
+      padding: 30px 28px 28px;
+      border: none;
+      border-radius: 26px;
+      color: white;
+      box-shadow: 0 18px 40px rgba(58,37,27,0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .scan-type-card--bruin { background: var(--black); }
+    .scan-type-card--roze { background: var(--pink); }
+    .scan-type-grid--big .scan-type-card:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      box-shadow: 0 24px 50px rgba(58,37,27,0.22);
+    }
+    .scan-type-card--bruin:hover { background: var(--black); }
+    .scan-type-card--roze:hover { background: var(--pink); }
+    .scan-type-grid--big .scan-type-label { color: var(--pink); font-size: 15px; margin-bottom: 10px; }
+    .scan-type-card--roze .scan-type-label { color: var(--black); }
+    .scan-type-grid--big .scan-type-card strong { font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; margin-bottom: 10px; }
+    .scan-type-grid--big .scan-type-card p { font-size: 15px; opacity: 0.85; margin-bottom: 22px; }
+    .scan-type-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: white;
+      color: var(--black);
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/nl/" class="logo"><img width="500" height="257" src="../funkiness-logo.webp" alt="FUNkiness! Marketingbureau Curaçao" class="logo-img"></a>
+    <nav class="menu">
+      <a href="/nl/what-we-do">Wat We Doen</a>
+      <span>✚</span>
+      <a href="/nl/scan" style="color:var(--pink);">Gratis Scan</a>
+      <span>✚</span>
+      <a href="/nl/blog">Blog</a>
+      <span>✚</span>
+      <a href="/nl/faq">FAQ</a>
+      <span>✚</span>
+      <a href="/nl/contact">Contact</a>
+      <div class="lang-switch">
+        <a href="/scan" aria-label="English" hreflang="en">🇬🇧</a>
+        <a href="/nl/scan" class="lang-active" aria-label="Nederlands" hreflang="nl">🇳🇱</a>
+      </div>
+      <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta" data-book>Plan gratis sessie <span>✚</span></a>
+    </nav>
+    <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta-mobile" data-book>Gratis sessie</a>
+    <button class="menu-toggle" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu openen">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+    <div class="lang-switch">
+      <a href="/scan" aria-label="English" hreflang="en">🇬🇧</a>
+      <a href="/nl/scan" class="lang-active" aria-label="Nederlands" hreflang="nl">🇳🇱</a>
+    </div>
+    <a href="/nl/" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
+    <a href="/nl/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">Wat We Doen</a>
+    <a href="/nl/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
+    <a href="/nl/blog" onclick="document.getElementById('mobileMenu').classList.remove('open')">Blog</a>
+    <a href="/nl/faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
+    <a href="/nl/contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+    <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta mobile-book" data-book>Plan je gratis sessie <span>✚</span></a>
+  </div>
+
+  <div id="scanApp">
+
+    <div class="scan-progress-wrap" id="scanProgressWrap">
+      <div class="scan-progress-bar">
+        <div class="scan-progress-fill" id="progressFill"></div>
+      </div>
+      <span class="scan-progress-label" id="progressLabel">Jouw gegevens</span>
+    </div>
+
+    
+    <section class="scan-step active scan-step--intro" data-step="0">
+      <div class="scan-intro-grid">
+        <div class="scan-intro-copy">
+          <span class="scan-eyebrow">Gratis Scan</span>
+          <h1 class="scan-h1">Gratis AI &amp; Marketing Scan voor bedrijven op <span class="scan-pink">Curaçao, Aruba en Bonaire.</span></h1>
+          <p class="scan-sub">Twee gratis scans voor bedrijven op Curaçao, Aruba en Bonaire. Kies welke je nodig hebt, vul hem in en je persoonlijke rapport staat meteen voor je klaar.</p>
+          <ul class="scan-perks">
+            <li>Kost je 5 minuten</li>
+            <li>Persoonlijk AI-rapport</li>
+            <li>Gratis, zonder verkooppraatje</li>
+          </ul>
+        </div>
+        <div class="scan-intro-visual">
+          <img width="900" height="600" src="../ai-marketing-scan-lifestyle.webp" alt="De AI &amp; Marketing Scan van FUNkiness! op een telefoon" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+
+      <p class="scan-pick">Kies je scan</p>
+      <div class="scan-type-grid scan-type-grid--big">
+        <button class="scan-type-card scan-type-card--bruin" data-scan-type="social">
+          <span class="scan-type-label">Social Media</span>
+          <strong>Social Media Scan</strong>
+          <p>Ontdek hoe sterk je op social staat. Instagram, TikTok, Facebook en hoe je WhatsApp inzet.</p>
+          <span class="scan-type-go">Start deze scan <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="scan-type-card scan-type-card--roze" data-scan-type="marketing">
+          <span class="scan-type-label">Marketingstrategie</span>
+          <strong>Marketing Strategy Scan</strong>
+          <p>Zie hoe je marketing er als geheel voor staat. Merk, doelgroep, kanalen en uitvoering.</p>
+          <span class="scan-type-go">Start deze scan <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="1">
+      <div class="scan-step-inner">
+        <span class="scan-eyebrow" id="step1Eyebrow">Gratis Scan</span>
+        <h2 class="scan-h2">Vertel ons over<br><span class="scan-pink">jouw bedrijf.</span></h2>
+
+        <div class="scan-form-group">
+          <label>Bedrijfsnaam</label>
+          <input type="text" id="bedrijf" placeholder="bijv. Blue Bay Resort" />
+        </div>
+        <div class="scan-form-group">
+          <label>Jouw eiland</label>
+          <div class="scan-options-grid" data-field="locatie">
+            <button class="scan-option-btn" data-value="curacao">Curaçao</button>
+            <button class="scan-option-btn" data-value="aruba">Aruba</button>
+            <button class="scan-option-btn" data-value="bonaire">Bonaire</button>
+          </div>
+        </div>
+        <div class="scan-form-group">
+          <label>Je website <span class="scan-hint">(heb je er een, dan kijken we even mee)</span></label>
+          <input type="text" id="site_url" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.com" />
+        </div>
+        <div class="scan-form-group">
+          <label>Je Instagram of Facebook <span class="scan-hint">(vul deze in, je website, of allebei)</span></label>
+          <input type="text" id="social_profiel" autocomplete="off" placeholder="@jouwbedrijf of facebook.com/jouwbedrijf" />
+        </div>
+        <div class="scan-form-group">
+          <label>Je branche</label>
+          <div class="scan-options-grid" data-field="sector">
+            <button class="scan-option-btn" data-value="hotel">Hotel / Resort</button>
+            <button class="scan-option-btn" data-value="restaurant">Restaurant / Café</button>
+            <button class="scan-option-btn" data-value="makelaar">Makelaardij</button>
+            <button class="scan-option-btn" data-value="airbnb">Vakantieverhuur</button>
+            <button class="scan-option-btn" data-value="retail">Winkel / Retail</button>
+            <button class="scan-option-btn" data-value="finance">Bank / Financieel</button>
+            <button class="scan-option-btn" data-value="marketing">Marketing / Bureau</button>
+            <button class="scan-option-btn" data-value="tours">Tours &amp; Activiteiten</button>
+            <button class="scan-option-btn" data-value="beauty">Beauty &amp; Wellness</button>
+            <button class="scan-option-btn" data-value="woning">Huis &amp; Onderhoud</button>
+            <button class="scan-option-btn" data-value="diensten">Zakelijke dienstverlening</button>
+            <button class="scan-option-btn" data-value="anders">Anders</button>
+          </div>
+        </div>
+        <div class="scan-form-group">
+          <label>Je belangrijkste doel voor de komende 6 maanden</label>
+          <div class="scan-options-grid" data-field="doel">
+            <button class="scan-option-btn" data-value="More customers or bookings">Meer klanten of boekingen</button>
+            <button class="scan-option-btn" data-value="Better customers or higher prices">Betere klanten of hogere prijzen</button>
+            <button class="scan-option-btn" data-value="Fill quiet periods">Rustige periodes vullen</button>
+            <button class="scan-option-btn" data-value="More brand awareness">Meer naamsbekendheid</button>
+            <button class="scan-option-btn" data-value="Grow in a new market">Groeien in een nieuwe markt</button>
+          </div>
+        </div>
+        <div class="scan-form-group">
+          <label>Wie zijn je klanten?</label>
+          <div class="scan-options-grid" data-field="publiek">
+            <button class="scan-option-btn" data-value="Mostly locals">Vooral locals</button>
+            <button class="scan-option-btn" data-value="Mostly tourists and visitors">Vooral toeristen en bezoekers</button>
+            <button class="scan-option-btn" data-value="Locals and tourists">Locals en toeristen</button>
+            <button class="scan-option-btn" data-value="Other businesses (B2B)">Andere bedrijven (B2B)</button>
+            <button class="scan-option-btn" data-value="Both businesses and private customers">Zowel bedrijven als particulieren</button>
+          </div>
+        </div>
+        <div class="scan-form-group">
+          <label>Wie doet nu je marketing?</label>
+          <div class="scan-options-grid" data-field="wie">
+            <button class="scan-option-btn" data-value="I do it myself">Dat doe ik zelf</button>
+            <button class="scan-option-btn" data-value="Someone on my team">Iemand uit mijn team</button>
+            <button class="scan-option-btn" data-value="An agency or freelancer">Een bureau of freelancer</button>
+            <button class="scan-option-btn" data-value="Nobody really">Eigenlijk niemand</button>
+          </div>
+        </div>
+        <div class="scan-form-group">
+          <label>Waar staat je bedrijf nu?</label>
+          <div class="scan-options-grid" data-field="fase">
+            <button class="scan-option-btn" data-value="Just starting, no customers yet">Net begonnen, nog geen klanten</button>
+            <button class="scan-option-btn" data-value="First customers, under 1 year">Eerste klanten, korter dan 1 jaar bezig</button>
+            <button class="scan-option-btn" data-value="Up and running, 1 to 5 years">Lekker op gang, 1 tot 5 jaar</button>
+            <button class="scan-option-btn" data-value="Established, 5+ years">Gevestigd, 5 jaar of langer</button>
+          </div>
+        </div>
+        <div class="scan-form-group">
+          <label>Je naam</label>
+          <input type="text" id="naam" placeholder="bijv. Sarah" />
+        </div>
+        <div class="scan-form-group">
+          <label>Je functie</label>
+          <input type="text" id="functie" placeholder="bijv. Marketingmanager" />
+        </div>
+        <div class="scan-form-group">
+          <label>Je e-mailadres <span class="scan-hint">(hier komt je rapport binnen)</span></label>
+          <input type="email" id="email" placeholder="jij@jouwbedrijf.com" />
+        </div>
+        <div class="scan-form-group">
+          <label>Je telefoonnummer <span class="scan-hint">(WhatsApp werkt het fijnst)</span></label>
+          <div class="scan-phone-row">
+            <select id="landcode" class="scan-phone-prefix" aria-label="Landcode">
+              <option value="+599" selected>🇨🇼 🇧🇶 +599</option>
+              <option value="+297">🇦🇼 +297</option>
+              <option value="+31">🇳🇱 +31</option>
+            </select>
+            <input type="tel" id="telefoon" inputmode="tel" autocomplete="tel-national" placeholder="9 123 4567" aria-label="Telefoonnummer" required />
+          </div>
+        </div>
+        
+        <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
+          <input type="text" name="website" id="honeypot" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button class="scan-btn-next" onclick="nextStep()">Kom maar op <span>→</span></button>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="2">
+      <div class="scan-step-inner">
+        <span class="scan-eyebrow">Stap 1</span>
+        <h2 class="scan-h2">Laden...</h2>
+
+        
+        <div class="scan-qs" data-scan-type="social">
+          <div class="scan-question" data-category="platforms" data-key="main_platform">
+            <p class="scan-q-label">Wat is je belangrijkste social media-platform?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Instagram">Instagram</button>
+              <button class="scan-option-btn" data-value="Facebook">Facebook</button>
+              <button class="scan-option-btn" data-value="TikTok">TikTok</button>
+              <button class="scan-option-btn" data-value="LinkedIn">LinkedIn</button>
+              <button class="scan-option-btn" data-value="YouTube">YouTube</button>
+              <button class="scan-option-btn" data-value="WhatsApp Business">WhatsApp Business</button>
+              <button class="scan-option-btn" data-value="Not really active">Niet echt actief</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="context" data-key="other_channels" data-multi="true">
+            <p class="scan-q-label">Waar ben je nog meer actief? <span class="scan-hint">(kies alles wat klopt)</span></p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Instagram">Instagram</button>
+              <button class="scan-option-btn" data-value="Facebook">Facebook</button>
+              <button class="scan-option-btn" data-value="TikTok">TikTok</button>
+              <button class="scan-option-btn" data-value="LinkedIn">LinkedIn</button>
+              <button class="scan-option-btn" data-value="YouTube">YouTube</button>
+              <button class="scan-option-btn" data-value="WhatsApp Business">WhatsApp Business</button>
+              <button class="scan-option-btn" data-value="None">Nergens anders</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="platforms" data-key="posting_freq">
+            <p class="scan-q-label">Hoe vaak post je op je belangrijkste platform?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Rarely or never">Zelden of nooit</button>
+              <button class="scan-option-btn" data-value="1-2x per week">1-2x per week</button>
+              <button class="scan-option-btn" data-value="3-4x per week">3-4x per week</button>
+              <button class="scan-option-btn" data-value="Daily">Dagelijks of vaker</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="platforms" data-key="growth">
+            <p class="scan-q-label">Groeit je aantal volgers?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Not tracked">Dat houd ik niet bij</button>
+              <button class="scan-option-btn" data-value="Shrinking">Het wordt minder</button>
+              <button class="scan-option-btn" data-value="About the same">Ongeveer gelijk</button>
+              <button class="scan-option-btn" data-value="Growing slowly">Groeit langzaam</button>
+              <button class="scan-option-btn" data-value="Growing fast">Groeit hard</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="scan-qs" data-scan-type="marketing" style="display:none">
+          <div class="scan-question" data-category="brand" data-key="positioning">
+            <p class="scan-q-label">Kun je helder omschrijven wat jouw bedrijf anders maakt?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Not at all">Helemaal niet</button>
+              <button class="scan-option-btn" data-value="In my head, not written down">In mijn hoofd, niet op papier</button>
+              <button class="scan-option-btn" data-value="Yes, a positioning statement">Ja, het staat op papier</button>
+              <button class="scan-option-btn" data-value="Yes, used consistently everywhere">Ja, en we gebruiken het overal</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="brand" data-key="visual_consistency">
+            <p class="scan-q-label">Hoe herkenbaar is je huisstijl (logo, kleuren, lettertypes) op al je kanalen?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Very inconsistent">Overal anders</button>
+              <button class="scan-option-btn" data-value="Somewhat consistent">Een beetje hetzelfde</button>
+              <button class="scan-option-btn" data-value="Mostly consistent">Grotendeels hetzelfde</button>
+              <button class="scan-option-btn" data-value="Fully consistent everywhere">Overal precies hetzelfde</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="brand" data-key="clarity">
+            <p class="scan-q-label">Als iemand je bedrijf vindt, hoe snel is dan duidelijk wat je doet en voor wie?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Not clear at all">Helemaal niet duidelijk</button>
+              <button class="scan-option-btn" data-value="Somewhat clear">Een beetje duidelijk</button>
+              <button class="scan-option-btn" data-value="Pretty clear">Best duidelijk</button>
+              <button class="scan-option-btn" data-value="Crystal clear, immediately">Meteen glashelder</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="scan-btn-next" onclick="nextStep()">Volgende <span>→</span></button>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="3">
+      <div class="scan-step-inner">
+        <span class="scan-eyebrow">Stap 3</span>
+        <h2 class="scan-h2">Laden...</h2>
+
+        
+        <div class="scan-qs" data-scan-type="social">
+          <div class="scan-form-group">
+            <label>Je accountnaam op Instagram of TikTok <span class="scan-hint">(niet verplicht, wel slim)</span></label>
+            <input type="text" id="instagram" placeholder="@jouwbedrijf" />
+          </div>
+          <div class="scan-form-group">
+            <label>Plak hier je huidige bio <span class="scan-hint">(Instagram, TikTok of Facebook)</span></label>
+            <textarea id="bio" placeholder="Kopieer je bio precies zoals die op je profiel staat..."></textarea>
+          </div>
+          <div class="scan-question" data-category="instagram" data-key="short_video">
+            <p class="scan-q-label">Post je korte video's? (Reels, TikTok, Shorts)</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Never">Nooit</button>
+              <button class="scan-option-btn" data-value="Sometimes">Soms</button>
+              <button class="scan-option-btn" data-value="Regularly">Ja, regelmatig</button>
+              <button class="scan-option-btn" data-value="It is our main format">Dat is waar we vol op inzetten</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="instagram" data-key="stories">
+            <p class="scan-q-label">Hoe vaak plaats je Stories?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Never">Nooit</button>
+              <button class="scan-option-btn" data-value="Sometimes">Soms</button>
+              <button class="scan-option-btn" data-value="Weekly">Een paar keer per week</button>
+              <button class="scan-option-btn" data-value="Daily">Dagelijks</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="instagram" data-key="profile_cta">
+            <p class="scan-q-label">Waar stuurt je profiel mensen naartoe?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Nowhere">Nergens heen, er staat geen link of knop</button>
+              <button class="scan-option-btn" data-value="Website">Naar onze website</button>
+              <button class="scan-option-btn" data-value="WhatsApp or booking">Naar WhatsApp of een boekingspagina</button>
+              <button class="scan-option-btn" data-value="Clear CTA plus WhatsApp or booking">Een duidelijke oproep plus een WhatsApp- of boekingslink</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="scan-qs" data-scan-type="marketing" style="display:none">
+          <div class="scan-question" data-category="audience" data-key="ideal_customer">
+            <p class="scan-q-label">Hoe goed kun je je ideale klant omschrijven?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="I serve anyone who needs me">Iedereen die me nodig heeft is welkom</button>
+              <button class="scan-option-btn" data-value="I have a rough idea">Ik heb een globaal idee</button>
+              <button class="scan-option-btn" data-value="I have a clear customer description">Ik heb een duidelijke klantomschrijving</button>
+              <button class="scan-option-btn" data-value="Detailed profiles backed by data">Uitgewerkte profielen op basis van data</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="audience" data-key="reviews">
+            <p class="scan-q-label">Vraag je klanten om online reviews? (Google, TripAdvisor, Booking)</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No reviews yet">We hebben nog geen reviews</button>
+              <button class="scan-option-btn" data-value="Have reviews but never ask">We hebben reviews, maar vragen er nooit om</button>
+              <button class="scan-option-btn" data-value="Ask now and then">We vragen er af en toe om</button>
+              <button class="scan-option-btn" data-value="Ask after every sale or service">We vragen het na elke verkoop of dienst</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="audience" data-key="customer_source">
+            <p class="scan-q-label">Weet je waar je klanten vandaan komen?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No idea">Geen idee</button>
+              <button class="scan-option-btn" data-value="A rough sense">Zo ongeveer</button>
+              <button class="scan-option-btn" data-value="I track most sources">Van de meeste weet ik het</button>
+              <button class="scan-option-btn" data-value="Track all sources and use the data">Ik meet alles en gebruik die data</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="scan-btn-next" onclick="nextStep()">Volgende <span>→</span></button>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="4">
+      <div class="scan-step-inner">
+        <span class="scan-eyebrow">Stap 4</span>
+        <h2 class="scan-h2">Laden...</h2>
+
+        
+        <div class="scan-qs" data-scan-type="social">
+          <div class="scan-question" data-category="engagement" data-key="engagement_rate">
+            <p class="scan-q-label">Wat is je gemiddelde engagement rate? (likes + reacties / volgers)</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="I have no idea">Geen idee</button>
+              <button class="scan-option-btn" data-value="Under 1%">Minder dan 1%</button>
+              <button class="scan-option-btn" data-value="1-3%">1 tot 3%</button>
+              <button class="scan-option-btn" data-value="3-6%">3 tot 6%</button>
+              <button class="scan-option-btn" data-value="Above 6%">Meer dan 6%</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="engagement" data-key="reply_speed">
+            <p class="scan-q-label">Hoe snel reageer je op reacties en DM's?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Never">Ik reageer eigenlijk niet</button>
+              <button class="scan-option-btn" data-value="Eventually">Uiteindelijk wel</button>
+              <button class="scan-option-btn" data-value="Within 24 hours">Binnen 24 uur</button>
+              <button class="scan-option-btn" data-value="Within 1 hour">Binnen 1 uur</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="engagement" data-key="social_results">
+            <p class="scan-q-label">Weet je hoeveel klanten of aanvragen social media je oplevert?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No idea">Geen idee</button>
+              <button class="scan-option-btn" data-value="A rough sense">Zo ongeveer</button>
+              <button class="scan-option-btn" data-value="We track it roughly">We houden het globaal bij</button>
+              <button class="scan-option-btn" data-value="We track it exactly">We houden het precies bij</button>
+            </div>
+          </div>
+          
+        </div>
+
+        
+        <div class="scan-qs" data-scan-type="marketing" style="display:none">
+          <div class="scan-question" data-category="channels" data-key="website">
+            <p class="scan-q-label">Heb je een actuele website die ook op mobiel goed werkt?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No website">Geen website</button>
+              <button class="scan-option-btn" data-value="Outdated or not mobile-friendly">Ja, maar verouderd of niet mobielvriendelijk</button>
+              <button class="scan-option-btn" data-value="Basic, reasonably current">Eenvoudige website, redelijk actueel</button>
+              <button class="scan-option-btn" data-value="Optimized and regularly updated">Ja, geoptimaliseerd en regelmatig bijgewerkt</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="channels" data-key="google_profile">
+            <p class="scan-q-label">Is je Google-bedrijfsprofiel actief?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="I do not have one">Die heb ik niet</button>
+              <button class="scan-option-btn" data-value="Set up but not managed">Wel aangemaakt, niet bijgehouden</button>
+              <button class="scan-option-btn" data-value="Completely filled in">Helemaal ingevuld (diensten, foto's, openingstijden)</button>
+              <button class="scan-option-btn" data-value="Updated every week">Ingevuld en elke week bijgewerkt</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="channels" data-key="ai_visibility">
+            <p class="scan-q-label">Als iemand ChatGPT vraagt naar een bedrijf zoals dat van jou bij jou in de buurt, kom je dan naar voren?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Never checked">Nooit gecheckt</button>
+              <button class="scan-option-btn" data-value="No">Nee</button>
+              <button class="scan-option-btn" data-value="Sometimes">Soms</button>
+              <button class="scan-option-btn" data-value="Yes, every time">Ja, elke keer</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="channels" data-key="social_presence">
+            <p class="scan-q-label">Hoe actief is je bedrijf op social media?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Not active">Niet actief</button>
+              <button class="scan-option-btn" data-value="Occasionally">Af en toe</button>
+              <button class="scan-option-btn" data-value="Weekly">Wekelijks</button>
+              <button class="scan-option-btn" data-value="Several times a week">Meerdere keren per week</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-sectors="hotel,airbnb,tours" data-category="channels" data-key="direct_bookings">
+            <p class="scan-q-label">Hoeveel van je boekingen komen direct binnen, in plaats van via platforms als Booking.com, Airbnb of Expedia?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="I do not know">Weet ik niet</button>
+              <button class="scan-option-btn" data-value="Almost all via platforms">Bijna alles via platforms</button>
+              <button class="scan-option-btn" data-value="Mostly via platforms">Vooral via platforms</button>
+              <button class="scan-option-btn" data-value="About half direct">Ongeveer de helft direct</button>
+              <button class="scan-option-btn" data-value="Mostly direct">Vooral direct</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="channels" data-key="ai_customers">
+            <p class="scan-q-label">Gebruik je AI om vragen van klanten te beantwoorden? <span class="scan-hint">(WhatsApp, chat op je website of e-mail)</span></p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No">Nee</button>
+              <button class="scan-option-btn" data-value="Thinking about it">We denken erover na</button>
+              <button class="scan-option-btn" data-value="For some questions">Voor sommige vragen</button>
+              <button class="scan-option-btn" data-value="Yes set up and checked regularly">Ja, ingericht en regelmatig gecheckt</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="channels" data-key="whatsapp_email">
+            <p class="scan-q-label">Hoe vaak stuur je bestaande klanten een bericht via WhatsApp of e-mail?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Never">Nooit</button>
+              <button class="scan-option-btn" data-value="Only when they contact us">Alleen als zij contact opnemen</button>
+              <button class="scan-option-btn" data-value="Now and then">Zo nu en dan</button>
+              <button class="scan-option-btn" data-value="At least once a month">Minstens één keer per maand</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="channels" data-key="paid_ads">
+            <p class="scan-q-label">Adverteer je?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No">Nee</button>
+              <button class="scan-option-btn" data-value="Tried without a plan">Geprobeerd, zonder duidelijk plan</button>
+              <button class="scan-option-btn" data-value="Yes with some targeting">Ja, redelijk gericht</button>
+              <button class="scan-option-btn" data-value="Yes with tracking and optimization">Ja, we meten en sturen bij</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="scan-btn-next" onclick="nextStep()">Volgende <span>→</span></button>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="5">
+      <div class="scan-step-inner">
+        <span class="scan-eyebrow">Stap 5</span>
+        <h2 class="scan-h2">Laden...</h2>
+
+        
+        <div class="scan-qs" data-scan-type="social">
+          <div class="scan-question" data-category="content" data-key="content_type">
+            <p class="scan-q-label">Wat voor content post je vooral?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Stock photos or reposts">Stockfoto's of reposts</button>
+              <button class="scan-option-btn" data-value="Own photos only">Alleen onze eigen foto's</button>
+              <button class="scan-option-btn" data-value="Mix of photos and video">Mix van foto's en video</button>
+              <button class="scan-option-btn" data-value="Professional video-first">Professioneel, vooral video</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="content" data-key="content_plan">
+            <p class="scan-q-label">Werk je met een contentplan?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No plan">Helemaal geen plan</button>
+              <button class="scan-option-btn" data-value="Post when inspired">Ik post als ik zin heb</button>
+              <button class="scan-option-btn" data-value="Loose schedule">Losse planning</button>
+              <button class="scan-option-btn" data-value="Full content calendar">Volledige contentkalender</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="content" data-key="customer_content">
+            <p class="scan-q-label">Posten klanten over je of taggen ze je?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Never">Nooit</button>
+              <button class="scan-option-btn" data-value="Rarely">Zelden</button>
+              <button class="scan-option-btn" data-value="Sometimes">Soms</button>
+              <button class="scan-option-btn" data-value="Often and we share it">Vaak, en we delen het</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="scan-qs" data-scan-type="marketing" style="display:none">
+          <div class="scan-question" data-category="strategy" data-key="marketing_strategy">
+            <p class="scan-q-label">Heb je een echte marketingstrategie? <span class="scan-hint">(duidelijke doelen, voor wie, welke kanalen, en alles wat je doet volgt daaruit)</span></p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No we do what feels right">Nee, we doen wat goed voelt</button>
+              <button class="scan-option-btn" data-value="Some ideas nothing clear yet">Wat ideeën, nog niets concreets</button>
+              <button class="scan-option-btn" data-value="Yes but we rarely follow it">Ja, maar we volgen hem zelden</button>
+              <button class="scan-option-btn" data-value="Yes and all our marketing follows from it">Ja, en al onze marketing volgt eruit</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="strategy" data-key="budget">
+            <p class="scan-q-label">Heb je een vast marketingbudget?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="No budget">Geen budget</button>
+              <button class="scan-option-btn" data-value="Flexible depends on the month">Flexibel, verschilt per maand</button>
+              <button class="scan-option-btn" data-value="Yes a rough budget">Ja, een globaal budget</button>
+              <button class="scan-option-btn" data-value="Clear budget with channel allocation">Duidelijk budget, verdeeld per kanaal</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="strategy" data-key="tracking">
+            <p class="scan-q-label">Houd je je marketingresultaten bij?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Not at all">Helemaal niet</button>
+              <button class="scan-option-btn" data-value="Occasionally check social numbers">Af en toe kijk ik naar de social-cijfers</button>
+              <button class="scan-option-btn" data-value="Track some KPIs regularly">Een paar KPI's, regelmatig</button>
+              <button class="scan-option-btn" data-value="Track all metrics and optimize">Alles, en we sturen bij op data</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="strategy" data-key="marketing_time">
+            <p class="scan-q-label">Hoe vaak ben je echt met je marketing bezig?</p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Rarely or never">Zelden of nooit</button>
+              <button class="scan-option-btn" data-value="When I have time">Als ik tijd heb</button>
+              <button class="scan-option-btn" data-value="Planned at least weekly">Ingepland, minstens wekelijks</button>
+              <button class="scan-option-btn" data-value="Daily its structured">Dagelijks, met structuur</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+          <div class="scan-question" data-category="strategy" data-key="ai_use">
+            <p class="scan-q-label">Hoe gebruik je AI in je marketing? <span class="scan-hint">(zoals ChatGPT, Claude of Canva AI)</span></p>
+            <div class="scan-options-list">
+              <button class="scan-option-btn" data-value="Not at all">Helemaal niet</button>
+              <button class="scan-option-btn" data-value="Tried it a few times">Een paar keer geprobeerd</button>
+              <button class="scan-option-btn" data-value="Regularly for some tasks">Regelmatig, voor sommige taken</button>
+              <button class="scan-option-btn" data-value="Built into how we work every week">Vast onderdeel van ons werk, elke week</button>
+              <button class="scan-option-btn" data-value="Not sure">Weet ik niet</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="scan-funky" for="funkyLetter">
+          <input type="checkbox" id="funkyLetter" />
+          <span class="scan-funky-box" aria-hidden="true"></span>
+          <span class="scan-funky-text">
+            <span class="scan-funky-kicker">Je rapport is ronde één.</span>
+            <strong>Ja, stuur me ook de FUNky Letter vol tips</strong>
+            <span class="scan-funky-sub">Het marketing- en AI-nieuws dat telt voor bedrijven op Curaçao, Aruba en Bonaire, met één tip die je dezelfde dag gebruikt. Saai is verboden. Afmelden kan altijd, met één antwoord.</span>
+          </span>
+        </label>
+        <button class="scan-btn-next" onclick="submitScan()">Geef mij mijn rapport <span>→</span></button>
+        <p class="scan-next-note">Je rapport verschijnt meteen hierna op je scherm. Je zit nergens aan vast, het is hoe dan ook van jou. Eerst een vraag? <a href="https://wa.me/59996751737" target="_blank" rel="noopener">App ons ↗</a></p>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="6" id="loadingStep">
+      <div class="scan-step-inner center">
+        <div class="scan-loader"></div>
+        <h2 class="scan-h2">We scannen <span class="scan-pink" id="loadingName">je socials</span>...</h2>
+        <p class="scan-sub">Riemen vast. We draaien nergens omheen.<br>Elke zin wordt gecheckt en daarna vertaald, dus geef het heel even.</p>
+      </div>
+    </section>
+
+    
+    <section class="scan-step" data-step="7" id="reportStep">
+      <div class="scan-step-inner">
+        <span class="scan-eyebrow" id="reportEyebrow">Jouw scan</span>
+        <h2 class="scan-h2" id="reportTitle">Jouw socials.<br><span class="scan-pink">Open en bloot.</span></h2>
+        <p class="scan-intro-text" id="reportIntro"></p>
+        <div class="scan-eye-wrap" id="eyeWrap" style="display:none">
+          <p class="scan-eye-label">Jouw eye-opener</p>
+          <p id="eyeText"></p>
+        </div>
+        <p class="scan-email-note" id="reportEmailNote"></p>
+
+        <div class="scan-book-wrap">
+          <p class="scan-book-hook">Begin 2027 met een voorsprong.</p>
+          <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta book-cta-lg" data-book>Plan je gratis sessie <span>✚</span></a>
+          <p class="scan-book-sub" id="bookSub">Kies online een moment dat jou uitkomt. We komen naar je toe, waar je ook zit op Curaçao, gratis.</p>
+        </div>
+
+        <div class="scan-radar-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+
+        <div class="scan-score-badge-wrap">
+          <div class="scan-score-badge">
+            <span class="scan-score-num" id="totalScore">0</span>
+            <span class="scan-score-label">Totaalscore</span>
+          </div>
+        </div>
+
+        <div class="scan-working-wrap">
+          <p class="scan-working-label">Hier knal je al</p>
+          <p id="whatsWorking"></p>
+        </div>
+
+        <div class="scan-category-cards" id="categoryCards"></div>
+
+        <div class="scan-bio-wrap" id="bioWrap">
+          <h3 class="scan-h3">Je bio</h3>
+          <p id="bioFeedback"></p>
+        </div>
+
+        <div class="scan-kansen-wrap">
+          <h3 class="scan-h3">Jouw snelste winst</h3>
+          <p id="topQuickwin"></p>
+          <div class="scan-teaser-wins" id="teaserWins"></div>
+        </div>
+
+        <div class="scan-plan-wrap" id="challengeWrap" style="display:none">
+          <h3>Jouw uitdaging</h3>
+          <p id="challengeText"></p>
+        </div>
+
+        <div class="scan-plan-wrap" id="ideasWrap" style="display:none">
+          <h3 id="ideasTitle">3 postideeën voor jou</h3>
+          <ol id="ideasList" class="scan-ideas-list"></ol>
+          <p id="ideasSub">Gemaakt op basis van jouw antwoorden. We lopen ze met je door bij jou op de zaak, gratis.</p>
+          <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta book-cta-lg" data-book>Plan je gratis sessie <span>✚</span></a>
+        </div>
+
+        <div class="scan-fomo-wrap" id="fomoWrap"></div>
+
+
+
+
+        <div class="scan-more-wrap" id="moreWrap" style="display:none">
+          <h3>We zagen meer</h3>
+          <ul id="moreList"></ul>
+          <p><span id="afspraakZin">We komen naar je toe en lopen alles met je door, gratis, bij jou op de zaak.</span> WhatsApp <strong>+599 9 675 1737</strong> of mail <strong>sayhello@funkiness.ai</strong>.</p>
+          <a id="btnMore" href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta book-cta-lg" data-book><span id="afspraakKnop">Plan je gratis bezoek</span> <span>✚</span></a>
+        </div>
+
+        <div class="scan-bronnen" id="bronnenWrap"></div>
+
+        <div class="scan-download-wrap">
+          <button class="scan-btn-download" onclick="downloadReport()">Download je rapport <span>↓</span></button>
+        </div>
+
+        <div class="scan-cta-wrap">
+          <p class="scan-cta-hook" id="ctaHook"></p>
+          <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta book-cta-lg" data-book>Plan je gratis sessie <span>✚</span></a>
+          <a id="btnWhatsApp" href="https://wa.me/59996751737" class="scan-btn-cta scan-btn-wa" target="_blank" rel="noopener">Of stuur ons een WhatsApp <span>→</span></a>
+          <p style="margin-top:14px;font-size:15px;opacity:0.75;">Liever praten dan typen? Stuur ons een spraakbericht.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <a href="/nl/" class="footer-logo">FUNkiness!</a>
+      <p class="footer-tagline">AI, social media &amp; marketing. Gevestigd op Curaçao.</p>
+      <a href="mailto:sayhello@funkiness.ai" class="footer-email">sayhello@funkiness.ai</a>
+      <a href="https://wa.me/59996751737" class="footer-whatsapp">WhatsApp +599 9 675 1737</a>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/funkiness.ai" target="_blank" rel="me noopener" aria-label="FUNkiness! op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61590810481188" target="_blank" rel="me noopener" aria-label="FUNkiness! op Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21.9v-7.6h2.6l.4-3h-3V9.4c0-.9.3-1.5 1.5-1.5h1.6V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6h3.1z"/></svg></a>
+        <a href="https://www.tiktok.com/@funkiness.ai" target="_blank" rel="me noopener" aria-label="FUNkiness! op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.1 6.1 0 1 0 5.3 6.1V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-nav-title">Navigatie</p>
+      <nav class="footer-nav">
+        <a href="/nl/">Home</a>
+        <a href="/nl/what-we-do">Wat We Doen</a>
+        <a href="/nl/scan">Gratis Scan</a>
+        <a href="/nl/blog">Blog</a>
+        <a href="/nl/faq">FAQ</a>
+        <a href="/nl/about">Over Daisy</a>
+        <a href="/nl/contact">Contact</a>
+        <a href="/nl/#newsletter">FUNky Letter</a>
+        <a href="/nl/playlist">Feel Good Funk 🎵</a>
+      </nav>
+    </div>
+    <div class="footer-leopard" aria-hidden="true">
+      <video src="/panter-zwaai.mp4" poster="/panter-zwaai.jpg" autoplay muted loop playsinline></video>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 FUNkiness! Curaçao · <a href="/nl/privacy-policy" style="color:inherit;">Privacybeleid</a> · <a href="/nl/cookie-policy" style="color:inherit;">Cookiebeleid</a></p>
+    <p class="footer-legal">Ingeschreven op Curaçao, actief op de ABC-eilanden (Aruba, Bonaire en Curaçao) · Kamer van Koophandel nr. 176072</p>
+    <p>Boring was never the plan.</p>
+  </div>
+
+  <script src="../scan-script.js?v=20261231"></script>
+<script src="/effects.js"></script>
+<script src="/book.js"></script>
+<script src="../cookie-consent.js"></script>
+</body>
+</html>

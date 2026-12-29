@@ -820,11 +820,38 @@ export function teasers({ instagramFeit, websitePunten, aantalVragen }) {
   return lijst;
 }
 
-// Afspraakvorm: op Curaçao komt FUNkiness! langs, elders een online afspraak
+// Afspraken plannen kan alleen op Curaçao. Aruba en Bonaire: alles online, met een offerteaanvraag (Daisy, 29-12-2026)
 export function afspraak(locatie) {
   return locatie === 'curacao'
-    ? { kort: 'a free visit', zin: 'We come to you and walk you through all of it, free, at your business.', knop: 'Plan your free visit', wens: "I'd like to plan a visit." }
-    : { kort: 'a free online meeting', zin: 'We walk you through all of it in a free online meeting.', knop: 'Plan your free meeting', wens: "I'd like to plan an online meeting." };
+    ? { bezoek: true, kort: 'a free visit', zin: 'We come to you and walk you through all of it, free, at your business.', knop: 'Plan your free visit', wens: "I'd like to plan a visit.",
+        ideeen: 'We walk you through them at your place, free.', sub: 'Get a head start on 2027. Book online, at a time that suits you. We come to you, free.',
+        app: 'Plan it via WhatsApp', vraag: 'Days and times that suit me: ', cta: 'Pick a time online that suits you. We come to your place, free.' }
+    : { bezoek: false, kort: 'a quote', zin: "For Aruba and Bonaire we do everything online. Tell us what you need and we'll send you a quote.", knop: 'Get a quote', wens: "I'd like a quote.",
+        ideeen: "Pick your favorite and we'll make it together, online.", sub: 'Get a head start on 2027. Tell us what you need, big budget or small.',
+        app: 'Send us a WhatsApp', vraag: 'This is what I need: ', cta: "Tell us what you need and we'll send you a quote." };
+}
+
+// Knop in de klantmail: boeken op Curaçao (groen), offerte aanvragen op Aruba en Bonaire (roze)
+export function mailKnop(locatie, gegevens) {
+  const stijl = (achter, tekst) => `display:inline-block;background:${achter};color:${tekst};padding:15px 34px;border-radius:99px;font-size:16px;font-weight:800;text-decoration:none`;
+  return afspraak(locatie).bezoek
+    ? `<a href="https://cal.com/funkiness/marketing-strategy-session?${new URLSearchParams(gegevens).toString().replace(/&/g, '&amp;')}" style="${stijl('#2bea5c', '#3a251b')}">Book your free session →</a>`
+    : `<a href="https://www.funkiness.ai/contact?quote=scan#formContent" style="${stijl('#f21b7a', '#ffffff')}">Get a quote →</a>`;
+}
+
+// De twee laagst scorende antwoorden, voor de opvolging (Engels hier, Nederlands in _scan-nl.js)
+export function laagsteAntwoorden(type, antwoorden, sector) {
+  return Object.entries(VRAGEN[type])
+    .filter(([k, v]) => antwoorden[k] !== undefined && (!v.sectoren || v.sectoren.includes(sector)))
+    .map(([k, v]) => ({ key: k, vraag: VRAAGTEKST[k], antwoord: antwoorden[k], score: v.scores[antwoorden[k]] }))
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 2);
+}
+
+// Klikbare WhatsApp-link naar de klant, tekst al ingevuld
+export function whatsappNaar(telefoon, tekst) {
+  const nummer = String(telefoon || '').replace(/\D/g, '');
+  return nummer.length >= 7 ? `https://wa.me/${nummer}?text=${encodeURIComponent(tekst)}` : '';
 }
 
 // Opvolgberichten voor Daisy bij elke scan: WhatsApp (dag 0) en twee mails (dag 3 en dag 8).
@@ -844,20 +871,20 @@ export function opvolging({ type = 'marketing', naam, bedrijf, locatie, sector, 
     : websitePunten.slice(3).map((p, i) => i === 0
         ? `Our website check found something that isn't in your report: ${p}.`
         : `There's another point from our website check that didn't make the report: ${p}.`);
-  const laagste = Object.entries(VRAGEN[type])
-    .filter(([k, v]) => antwoorden[k] !== undefined && (!v.sectoren || v.sectoren.includes(sector)))
-    .map(([k, v]) => ({ vraag: VRAAGTEKST[k], antwoord: antwoorden[k], score: v.scores[antwoorden[k]] }))
-    .sort((a, b) => a.score - b.score)
-    .slice(0, 2);
+  const laagste = laagsteAntwoorden(type, antwoorden, sector);
   const haken = [
     ...metingen.slice(0, 2),
     ...laagste.map(q => `You answered "${q.antwoord}" to "${q.vraag}", one of your lowest scores in the scan. That's where I'd start.`)
   ];
   const idee = ideeen.match(/^\s*1\.\s*([^:\n]{3,80}):/m)?.[1]?.trim();
-  const uitnodiging = `I'd love to come by ${bedrijf} for a free visit and walk you through the rest.`;
+  // Op Curaçao komt Daisy langs; Aruba en Bonaire krijgen geen afspraak, wel een offerte
+  const opCuracao = locatie === 'curacao';
+  const uitnodiging = opCuracao
+    ? `I'd love to come by ${bedrijf} for a free visit and walk you through the rest.`
+    : `Tell me what you need for ${bedrijf} and I'll send you a quote. We do everything online.`;
   const afsluiting = 'Daisy\nFUNkiness! AI, Social Media & Marketing, Curaçao\nWhatsApp: +599 9 675 1737';
 
-  const whatsapp = `${hoi}! Daisy from FUNkiness! here. Your ${scanNaam} for ${bedrijf} just landed, love that you did it. ${haken[0]} ${uitnodiging} Which day works for you this week?`;
+  const whatsapp = `${hoi}! Daisy from FUNkiness! here. Your ${scanNaam} for ${bedrijf} just landed, love that you did it. ${haken[0]} ${uitnodiging}${opCuracao ? ' Which day works for you this week?' : ' What would you start with?'}`;
 
   const dag3 = {
     onderwerp: `${bedrijf}: one more thing from your scan`,
@@ -866,7 +893,7 @@ export function opvolging({ type = 'marketing', naam, bedrijf, locatie, sector, 
       `Quick one. Your scan gave ${bedrijf} ${totaalscore}/100, and there's more behind that number than fit in the report.`,
       haken[1] || haken[0],
       idee ? `Of the 3 ${ideeSoort} in your report, "${idee}" is the one I can't wait to build with you.` : '',
-      `${uitnodiging} Just reply with a day and time that suits you, or send me a WhatsApp.`,
+      `${uitnodiging} ${opCuracao ? 'Just reply with a day and time that suits you, or send me a WhatsApp.' : 'Just reply to this email or send me a WhatsApp.'}`,
       afsluiting
     ].filter(Boolean).join('\n\n')
   };
@@ -876,16 +903,12 @@ export function opvolging({ type = 'marketing', naam, bedrijf, locatie, sector, 
     tekst: [
       `${hoi},`,
       `Last nudge from me, promise. Your lowest area in the scan was ${laagsteLabel} (${laagsteScore}/100), so that's where I'd dig in first with ${bedrijf}.`,
-      `Whenever you're ready, reply to this email or send me a WhatsApp and we'll plan your free visit.`,
+      `Whenever you're ready, reply to this email or send me a WhatsApp and ${opCuracao ? "we'll plan your free visit" : "I'll send you a quote"}.`,
       `Boring was never the plan,\n${afsluiting}`
     ].join('\n\n')
   };
 
-  // Klikbare WhatsApp-link naar de klant, tekst al ingevuld
-  const nummer = String((locatie === 'aruba' ? (telefoon_nl || telefoon) : (telefoon || telefoon_nl)) || '').replace(/\D/g, '');
-  const whatsappLink = nummer.length >= 7 ? `https://wa.me/${nummer}?text=${encodeURIComponent(whatsapp)}` : '';
-
-  return { whatsapp, whatsappLink, dag3, dag8 };
+  return { whatsapp, whatsappLink: whatsappNaar(telefoon || telefoon_nl, whatsapp), dag3, dag8 };
 }
 
 // Blok bovenaan Daisy's leadmail: WhatsApp in één tik, en wat de sheet daarna doet

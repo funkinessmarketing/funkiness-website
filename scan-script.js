@@ -4,6 +4,10 @@ const answers = {};
 const fieldSelections = {};
 let scanType = null;
 
+// Taal van de pagina: /scan is Engels, /nl/scan is Nederlands
+const NL = document.documentElement.lang === 'nl';
+const L = (en, nl) => NL ? nl : en;
+
 // Advertentiebron (utm_source) onthouden, zodat de sheet ziet welke aanvragen uit een advertentie komen
 const scanBron = (() => {
   try {
@@ -15,16 +19,16 @@ const scanBron = (() => {
 
 const STEP_HEADERS = {
   social: {
-    2: { eyebrow: 'Step 1: Your Channels',  h2: 'Where are you<br><span class="scan-pink">showing up?</span>' },
-    3: { eyebrow: 'Step 2: Video & Profile', h2: 'Let\'s look at<br><span class="scan-pink">your profile.</span>' },
-    4: { eyebrow: 'Step 3: Engagement',      h2: 'Are people actually<br><span class="scan-pink">interacting?</span>' },
-    5: { eyebrow: 'Step 4: Content',         h2: 'What does your<br><span class="scan-pink">content look like?</span>' },
+    2: { eyebrow: L('Step 1: Your Channels', 'Stap 1: Je kanalen'),  h2: L('Where are you<br><span class="scan-pink">showing up?</span>', 'Waar laat jij<br><span class="scan-pink">je zien?</span>') },
+    3: { eyebrow: L('Step 2: Video & Profile', 'Stap 2: Video & Profiel'), h2: L('Let\'s look at<br><span class="scan-pink">your profile.</span>', 'We duiken in<br><span class="scan-pink">je profiel.</span>') },
+    4: { eyebrow: L('Step 3: Engagement', 'Stap 3: Interactie'),      h2: L('Are people actually<br><span class="scan-pink">interacting?</span>', 'Gebeurt er ook<br><span class="scan-pink">echt iets?</span>') },
+    5: { eyebrow: L('Step 4: Content', 'Stap 4: Content'),         h2: L('What does your<br><span class="scan-pink">content look like?</span>', 'Hoe ziet jouw<br><span class="scan-pink">content eruit?</span>') },
   },
   marketing: {
-    2: { eyebrow: 'Step 1: Brand & Positioning',  h2: 'What makes you<br><span class="scan-pink">different?</span>' },
-    3: { eyebrow: 'Step 2: Audience & Market',    h2: 'Who are you<br><span class="scan-pink">talking to?</span>' },
-    4: { eyebrow: 'Step 3: Channels & Reach',     h2: 'How do people<br><span class="scan-pink">find you?</span>' },
-    5: { eyebrow: 'Step 4: Strategy & Execution', h2: 'Do you have<br><span class="scan-pink">a real plan?</span>' },
+    2: { eyebrow: L('Step 1: Brand & Positioning', 'Stap 1: Merk & Positionering'),  h2: L('What makes you<br><span class="scan-pink">different?</span>', 'Wat maakt jou<br><span class="scan-pink">anders?</span>') },
+    3: { eyebrow: L('Step 2: Audience & Market', 'Stap 2: Doelgroep & Markt'),    h2: L('Who are you<br><span class="scan-pink">talking to?</span>', 'Tegen wie<br><span class="scan-pink">praat je?</span>') },
+    4: { eyebrow: L('Step 3: Channels & Reach', 'Stap 3: Kanalen & Bereik'),     h2: L('How do people<br><span class="scan-pink">find you?</span>', 'Hoe vinden<br><span class="scan-pink">mensen jou?</span>') },
+    5: { eyebrow: L('Step 4: Strategy & Execution', 'Stap 4: Strategie & Uitvoering'), h2: L('Do you have<br><span class="scan-pink">a real plan?</span>', 'Heb je een<br><span class="scan-pink">echt plan?</span>') },
   }
 };
 
@@ -76,9 +80,9 @@ function updateProgress(step) {
   const visibleStep = step; // step 1 = info, 2-5 = questions
   const pct = visibleStep >= 5 ? 100 : Math.round((visibleStep / 5) * 100);
   fill.style.width = pct + '%';
-  if (visibleStep === 1) label.textContent = 'Your details';
-  else if (visibleStep >= 2 && visibleStep <= 5) label.textContent = `Question ${visibleStep - 1} of 4`;
-  else label.textContent = 'Done!';
+  if (visibleStep === 1) label.textContent = L('Your details', 'Jouw gegevens');
+  else if (visibleStep >= 2 && visibleStep <= 5) label.textContent = L(`Question ${visibleStep - 1} of 4`, `Vraag ${visibleStep - 1} van 4`);
+  else label.textContent = L('Done!', 'Klaar!');
 }
 
 function nextStep() {
@@ -112,14 +116,14 @@ function validateStep(step) {
     const siteIn = document.getElementById('site_url').value.trim();
     const socialIn = document.getElementById('social_profiel').value.trim();
     if (!siteIn && !socialIn) { shake('social_profiel'); return false; }
-    for (const [veld, tekst] of [['doel', 'your main goal'], ['publiek', 'who your customers are'], ['wie', 'who does your marketing'], ['fase', 'where your business stands']]) {
+    for (const [veld, tekst] of [['locatie', L('your island', 'je eiland')], ['doel', L('your main goal', 'je belangrijkste doel')], ['publiek', L('who your customers are', 'wie je klanten zijn')], ['wie', L('who does your marketing', 'wie je marketing doet')], ['fase', L('where your business stands', 'waar je bedrijf nu staat')]]) {
       if (!fieldSelections[veld]) {
-        alert(`Please select ${tekst}.`);
+        alert(L(`Please select ${tekst}.`, `Kies nog even ${tekst}.`));
         return false;
       }
     }
     if (!fieldSelections['sector']) {
-      alert('Please select your sector.');
+      alert(L('Please select your sector.', 'Kies nog even je branche.'));
       return false;
     }
     return true;
@@ -135,7 +139,7 @@ function validateStep(step) {
       q.scrollIntoView({ behavior: 'smooth', block: 'center' });
       q.classList.add('scan-question-missing');
       if (!q.querySelector('.scan-missing-note')) {
-        q.querySelector('.scan-q-label').insertAdjacentHTML('afterend', '<p class="scan-missing-note">Pick one answer to continue</p>');
+        q.querySelector('.scan-q-label').insertAdjacentHTML('afterend', `<p class="scan-missing-note">${L('Pick one answer to continue', 'Kies een antwoord om verder te gaan')}</p>`);
       }
       q.querySelectorAll('.scan-option-btn').forEach(b => b.classList.add('pulse'));
       setTimeout(() => q.querySelectorAll('.scan-option-btn').forEach(b => b.classList.remove('pulse')), 600);
@@ -174,6 +178,11 @@ document.addEventListener('click', (e) => {
     group.querySelectorAll('.scan-option-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
     fieldSelections[group.dataset.field] = btn.dataset.value;
+    // Afspraak plannen kan alleen op Curaçao: boekknoppen in het menu verdwijnen voor Aruba en Bonaire
+    if (group.dataset.field === 'locatie') document.body.classList.toggle('geen-bezoek', btn.dataset.value !== 'curacao');
+    // Landcode volgt het eiland, behalve als iemand zelf +31 koos
+    const code = document.getElementById('landcode');
+    if (group.dataset.field === 'locatie' && code && code.value !== '+31') code.value = btn.dataset.value === 'aruba' ? '+297' : '+599';
   } else if (question && question.dataset.multi) {
     // Meerdere antwoorden: aan/uit zetten, 'None' sluit de rest uit
     const isNone = btn.dataset.value === 'None';
@@ -206,7 +215,7 @@ async function submitScan() {
   const functie     = document.getElementById('functie').value.trim();
   const email       = document.getElementById('email').value.trim();
   const cw_input    = document.getElementById('telefoon').value.trim();
-  // Curaçao (+599) of Nederland (+31); een 0 vooraan (06...) valt weg zodat WhatsApp-links werken
+  // Curaçao en Bonaire (+599), Aruba (+297) of een Nederlands nummer (+31); een 0 vooraan (06...) valt weg zodat WhatsApp-links werken
   const landcode    = document.getElementById('landcode')?.value || '+599';
   const telefoon    = cw_input ? `${landcode} ${cw_input.replace(/^0+/, '')}` : '';
   const telefoon_nl = '';
@@ -216,7 +225,7 @@ async function submitScan() {
   const instagram   = igVeld || (/^@|instagram\.com/i.test(social) ? social : '');
   const bio         = document.getElementById('bio')?.value.trim() || '';
   const sector      = fieldSelections['sector'];
-  const locatie     = 'curacao'; // scans zijn alleen voor Curaçao (Daisy, 22-12-2026)
+  const locatie     = fieldSelections['locatie']; // curacao, aruba of bonaire (Daisy, 29-12-2026: online is voor de ABC-eilanden)
   const context     = {
     doel: fieldSelections['doel'], publiek: fieldSelections['publiek'], wie: fieldSelections['wie'], fase: fieldSelections['fase']
   };
@@ -239,7 +248,7 @@ async function submitScan() {
     fetch('/api/newsletter', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, taal: 'en', bron: 'scan-' + scanType, honeypot })
+      body: JSON.stringify({ email, taal: L('en', 'nl'), bron: 'scan-' + scanType, honeypot })
     }).catch(() => {});
   }
 
@@ -247,7 +256,7 @@ async function submitScan() {
     const res = await fetch(apiEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bedrijf, sector, locatie, email, telefoon, telefoon_nl, naam, functie, instagram, social, bio, site, antwoorden, context, honeypot, bron: scanBron })
+      body: JSON.stringify({ bedrijf, sector, locatie, email, telefoon, telefoon_nl, naam, functie, instagram, social, bio, site, antwoorden, context, honeypot, bron: scanBron, taal: L('en', 'nl') })
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.error);
@@ -259,7 +268,7 @@ async function submitScan() {
     currentStep = 7;
     showStep(7);
   } catch {
-    alert('Something went wrong. Please try again.');
+    alert(L('Something went wrong. Please try again.', 'Er ging iets mis. Probeer het nog een keer.'));
     currentStep = 5;
     showStep(5);
   }
@@ -277,12 +286,12 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   const isSocial = scanType === 'social';
 
   document.getElementById('reportEyebrow').textContent = isSocial
-    ? 'Your Social Media Scan'
-    : 'Your Marketing Strategy Scan';
+    ? L('Your Social Media Scan', 'Jouw Social Media Scan')
+    : L('Your Marketing Strategy Scan', 'Jouw Marketing Strategy Scan');
 
   document.getElementById('reportTitle').innerHTML = isSocial
-    ? `${escHtml(bedrijf)}'s socials.<br><span class="scan-pink">Exposed.</span>`
-    : `${escHtml(bedrijf)}'s marketing.<br><span class="scan-pink">Exposed.</span>`;
+    ? L(`${escHtml(bedrijf)}'s socials.<br><span class="scan-pink">Exposed.</span>`, `De socials van ${escHtml(bedrijf)}.<br><span class="scan-pink">Open en bloot.</span>`)
+    : L(`${escHtml(bedrijf)}'s marketing.<br><span class="scan-pink">Exposed.</span>`, `De marketing van ${escHtml(bedrijf)}.<br><span class="scan-pink">Open en bloot.</span>`);
 
   document.getElementById('reportIntro').textContent = rapport.intro;
   document.getElementById('totalScore').textContent = rapport.totaalscore;
@@ -297,16 +306,24 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   const afspraak = rapport.afspraak || { zin: 'We come to you and walk you through all of it, free, at your business.', knop: 'Plan your free visit', wens: "I'd like to plan a visit." };
   document.getElementById('afspraakZin').textContent = afspraak.zin;
   document.getElementById('afspraakKnop').textContent = afspraak.knop;
-  const opCuracao = (afspraak.kort || 'a free visit') === 'a free visit';
-  document.getElementById('bookSub').textContent = 'Book online, at a time that suits you. ' + (opCuracao ? 'We come to you, anywhere on Curaçao, free.' : 'Free online meeting.');
-  document.getElementById('ideasSub').textContent = 'Made for your answers. We walk you through them ' + (opCuracao ? 'at your place' : 'in an online meeting') + ', free.';
+  const opCuracao = afspraak.bezoek !== false;
+  document.getElementById('bookSub').textContent = opCuracao ? L('Book online, at a time that suits you. We come to you, anywhere on Curaçao, free.', 'Kies online een moment dat jou uitkomt. We komen naar je toe, waar je ook zit op Curaçao, gratis.') : afspraak.sub.replace(/^[^.]*\.\s*/, ''); // eerste zin staat al als kop erboven
+  document.getElementById('ideasSub').textContent = L('Made for your answers. ', 'Gemaakt op basis van jouw antwoorden. ') + (afspraak.ideeen || L('We walk you through them at your place, free.', 'We lopen ze met je door bij jou op de zaak, gratis.'));
+  // Aruba en Bonaire: geen afspraak plannen, wel een offerte aanvragen
+  if (!opCuracao) document.querySelectorAll('.scan-step[data-step="7"] [data-book]').forEach(knop => {
+    const offerte = document.createElement('a');
+    offerte.href = L('/contact', '/nl/contact') + '?quote=scan#formContent';
+    offerte.className = 'scan-btn-cta';
+    offerte.textContent = L('Get a quote', 'Vraag een offerte aan') + ' →';
+    knop.replaceWith(offerte);
+  });
   // Booking buttons in the report open Cal.com with name, email and scan result already filled in
   window.funkinessBookPrefill = {
     name: naam,
     email: email,
     notes: `${isSocial ? 'Social Media' : 'Marketing Strategy'} Scan for ${bedrijf}, score ${rapport.totaalscore}/100`
   };
-  document.getElementById('ideasTitle').textContent = `3 ${isSocial ? 'post' : 'campaign'} ideas for ${bedrijf}`;
+  document.getElementById('ideasTitle').textContent = L(`3 ${isSocial ? 'post' : 'campaign'} ideas for ${bedrijf}`, `3 ${isSocial ? 'postideeën' : 'campagne-ideeën'} voor ${bedrijf}`);
   document.getElementById('challengeWrap').style.display = rapport.challenge_answer ? 'block' : 'none';
   document.getElementById('challengeText').textContent = rapport.challenge_answer || '';
   // Alleen de namen van de ideeen: het hele idee bespreken we bij het bezoek
@@ -317,16 +334,18 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   for (const n of namen) { const li = document.createElement('li'); li.textContent = n; lijst.appendChild(li); }
   document.getElementById('ideasWrap').style.display = namen.length ? 'block' : 'none';
   document.getElementById('ctaHook').textContent = rapport.cta_dynamic;
-  document.getElementById('reportEmailNote').textContent = `We also sent a copy to ${email}. Don't see it? Check your spam folder.`;
+  document.getElementById('reportEmailNote').textContent = L(`We also sent a copy to ${email}. Don't see it? Check your spam folder.`, `Er staat ook een kopie in je mail (${email}). Zie je hem niet? Kijk even bij je spam.`)
+    + (NL && rapport.vertaling_mislukt ? ' Het vertalen lukte deze keer niet, dus je krijgt je rapport in het Engels.' : '');
 
   const waMsg = encodeURIComponent(
-    `Hi FUNkiness! I just completed the ${isSocial ? 'Social Media' : 'Marketing Strategy'} Scan.\n\nName: ${naam}\nJob title: ${functie}\nBusiness: ${bedrijf}\nScore: ${rapport.totaalscore}/100\n\nCan you come by and walk me through it?`
+    L(`Hi FUNkiness! I just completed the ${isSocial ? 'Social Media' : 'Marketing Strategy'} Scan.\n\nName: ${naam}\nJob title: ${functie}\nBusiness: ${bedrijf}\nScore: ${rapport.totaalscore}/100\n\n${opCuracao ? 'Can you come by and walk me through it?' : "I'd like a quote. This is what I need: "}`,
+      `Hoi FUNkiness! Ik heb net de ${isSocial ? 'Social Media' : 'Marketing Strategy'} Scan gedaan.\n\nNaam: ${naam}\nFunctie: ${functie}\nBedrijf: ${bedrijf}\nScore: ${rapport.totaalscore}/100\n\n${opCuracao ? 'Kunnen jullie langskomen en hem met me doorlopen?' : 'Ik wil graag een offerte. Dit heb ik nodig: '}`)
   );
   document.getElementById('btnWhatsApp').href = `https://wa.me/59996751737?text=${waMsg}`;
 
   const radarLabels = isSocial
-    ? ['Platforms', 'Video & Profile', 'Engagement', 'Content']
-    : ['Brand', 'Audience', 'Channels', 'Strategy'];
+    ? L(['Platforms', 'Video & Profile', 'Engagement', 'Content'], ['Platforms', 'Video & Profiel', 'Interactie', 'Content'])
+    : L(['Brand', 'Audience', 'Channels', 'Strategy'], ['Merk', 'Doelgroep', 'Kanalen', 'Strategie']);
 
   const radarData = isSocial
     ? [rapport.platforms.score, rapport.instagram.score, rapport.engagement.score, rapport.content.score]
@@ -364,16 +383,16 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
 
   const categories = isSocial
     ? [
-        { label: 'Platforms & Reach', data: rapport.platforms },
-        { label: 'Video & Profile',   data: rapport.instagram },
-        { label: 'Engagement',        data: rapport.engagement },
+        { label: L('Platforms & Reach', 'Platforms & Bereik'), data: rapport.platforms },
+        { label: L('Video & Profile', 'Video & Profiel'),   data: rapport.instagram },
+        { label: L('Engagement', 'Interactie'),        data: rapport.engagement },
         { label: 'Content',           data: rapport.content }
       ]
     : [
-        { label: 'Brand & Positioning',  data: rapport.brand },
-        { label: 'Audience & Market',    data: rapport.audience },
-        { label: 'Channels & Reach',     data: rapport.channels },
-        { label: 'Strategy & Execution', data: rapport.strategy }
+        { label: L('Brand & Positioning', 'Merk & Positionering'),  data: rapport.brand },
+        { label: L('Audience & Market', 'Doelgroep & Markt'),    data: rapport.audience },
+        { label: L('Channels & Reach', 'Kanalen & Bereik'),     data: rapport.channels },
+        { label: L('Strategy & Execution', 'Strategie & Uitvoering'), data: rapport.strategy }
       ];
 
   document.getElementById('categoryCards').innerHTML = categories.map(({ label, data }) => {
@@ -402,13 +421,13 @@ function renderReport(rapport, bedrijf, naam, functie, email) {
   document.getElementById('teaserWins').textContent = rapport.teaser_wins;
 
   document.getElementById('fomoWrap').innerHTML = `
-    <h3>Worth knowing</h3>
+    <h3>${L('Worth knowing', 'Goed om te weten')}</h3>
     ${(rapport.feiten || []).map(w => `<p>${escHtml(w.tekst)} <sup>[${w.nr}]</sup></p>`).join('')}`;
 
   // Bronnen van alle feiten in het rapport, zodat alles herleidbaar is
   const bronnen = rapport.bronnen || [];
   document.getElementById('bronnenWrap').innerHTML = bronnen.length
-    ? '<strong>Sources</strong><br>' + bronnen.map(b => `[${b.nr}] <a href="${escHtml(b.url)}" target="_blank" rel="noopener">${escHtml(b.bron)}</a>`).join('<br>')
+    ? `<strong>${L('Sources', 'Bronnen')}</strong><br>` + bronnen.map(b => `[${b.nr}] <a href="${escHtml(b.url)}" target="_blank" rel="noopener">${escHtml(b.bron)}</a>`).join('<br>')
     : '';
 }
 
@@ -417,7 +436,7 @@ async function downloadReport() {
   const btn = document.querySelector('.scan-btn-download');
   const label = btn.innerHTML;
   btn.disabled = true;
-  btn.textContent = 'Preparing your PDF...';
+  btn.textContent = L('Preparing your PDF...', 'Je pdf wordt gemaakt...');
   try {
     if (!window.html2pdf) throw new Error('html2pdf niet geladen');
     // Het echte rapport omzetten (html2pdf kopieert de grafiek zelf); knoppen tijdelijk verbergen
@@ -461,7 +480,7 @@ function printReport() {
   printWindow.document.write(`<!DOCTYPE html>
 <html><head>
   <meta charset="UTF-8"/>
-  <title>FUNkiness! Scan Report</title>
+  <title>${L('FUNkiness! Scan Report', 'FUNkiness! Scanrapport')}</title>
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"><\/script>
   <style>

@@ -1,7 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import nodemailer from 'nodemailer';
 import { randomUUID } from 'crypto';
-import { berekenScores, SECTOREN, LOCATIES, analyseerWebsite, websiteRegel, contextGeldig, contextAlsTekst, feitenVoor, feitenAlsTekst, antwoordenAlsTekst, REGELS_GEEN_VERZINSELS, valutaRegel, faseRegel, feitenBlok, schoonTekst, verzonnenGetallen, controleerRapport, antwoordenSamenvatting, heeftDrieStappen, ideeNamen, controleerCitaten, verwijderFouteZinnen, categorieRegel, categorieRegelsVoorControle, bewaakCategorieen, teasers, scoresPerVraag, TIJDZONE, afspraak, opvolging, opvolgingHtml, opvolgingVoorSheet } from './_scan-vragen.js';
+import { berekenScores, SECTOREN, LOCATIES, mailKnop, analyseerWebsite, websiteRegel, contextGeldig, contextAlsTekst, feitenVoor, feitenAlsTekst, antwoordenAlsTekst, REGELS_GEEN_VERZINSELS, valutaRegel, faseRegel, feitenBlok, schoonTekst, verzonnenGetallen, controleerRapport, antwoordenSamenvatting, heeftDrieStappen, ideeNamen, controleerCitaten, verwijderFouteZinnen, categorieRegel, categorieRegelsVoorControle, bewaakCategorieen, teasers, scoresPerVraag, TIJDZONE, afspraak, opvolging, opvolgingHtml, opvolgingVoorSheet } from './_scan-vragen.js';
+import { vertaalRapport, opvolgingNl, mailInTaal } from './_scan-nl.js';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -36,9 +37,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ success: false, error: 'Missing required fields.' });
   }
 
-  // Scans zijn alleen voor bedrijven op Curaçao (Daisy, 22-12-2026)
-  if (locatie !== 'curacao') {
-    return res.status(400).json({ success: false, error: 'Our free scans are for businesses on Curaçao.' });
+  // Online aanbod is voor Curaçao, Aruba en Bonaire (Daisy, 29-12-2026)
+  if (!['curacao', 'aruba', 'bonaire'].includes(locatie)) {
+    return res.status(400).json({ success: false, error: 'Our free scans are for businesses on Curaçao, Aruba and Bonaire.' });
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim()) || bedrijf.length > 200 || naam?.length > 200 || String(social || '').length > 200 || String(site || '').length > 300) {
@@ -167,7 +168,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
         plan_30_days: { type: 'string', description: `A 30-day plan for ${bedrijf}, focused on their lowest scoring areas and their main goal, realistic for who does their marketing, as four lines: "Week 1: ...", "Week 2: ...", "Week 3: ...", "Week 4: ...". Each week one clear focus with 1 or 2 concrete actions, based on their answers. No promised results.` },
         chosen_facts: { type: 'array', items: { type: 'string', enum: feiten.map(f => f.id) }, description: 'The ids of the 2 or 3 facts from the FACTS list that are most relevant for this business, most relevant first.' },
         do_today: { type: 'string', description: `One ultra-specific action ${bedrijf} can take in 20 minutes. It must be a different action than the top quick win.` },
-        cta_dynamic: { type: 'string', description: `2 short sentences: a personal, direct invitation to ${bedrijf} to book ${afspraak(locatie).kort} online, at a time that suits them, to get a head start on 2027 by going through their ${lowestLabel} together. Not a sales pitch, never a phone call. Do not say "just say the word" or ask them to reply.` }
+        cta_dynamic: { type: 'string', description: `2 short sentences: a personal, direct invitation to ${bedrijf} to ${afspraak(locatie).bezoek ? 'book a free visit online, at a time that suits them,' : 'request a quote (never a meeting, call or visit)'} to get a head start on 2027 by going through their ${lowestLabel} together. Not a sales pitch, never a phone call. Do not say "just say the word" or ask them to reply.` }
       },
       required: ['intro', 'eye_opener', 'whats_working', 'brand_feedback', 'audience_feedback', 'channels_feedback', 'strategy_feedback', 'top_quickwin', 'teaser_wins', 'campaign_ideas', 'challenge_answer', 'plan_30_days', 'start_2027', 'chosen_facts', 'do_today', 'cta_dynamic']
     }
@@ -285,7 +286,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
       plan_30_days: out.plan_30_days,
       start_2027: out.start_2027,
       do_today: out.do_today,
-      cta_dynamic: `${bedrijf}, let's go through your ${lowestLabel} together and give you a head start on 2027. Pick a time online that suits you. ${locatie === 'curacao' ? 'We come to your place' : 'We meet online'}, free.`,
+      cta_dynamic: `${bedrijf}, let's go through your ${lowestLabel} together and give you a head start on 2027. ${afspraak(locatie).cta}`,
       afspraak: afspraak(locatie),
       meer: teasers({ websitePunten, aantalVragen: scoresPerVraag('marketing', antwoorden, sector).length }),
       totaalscore,
@@ -297,90 +298,94 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
     // Mails afwachten: Vercel stopt de functie zodra het antwoord terug is
     // Volledige analyse alleen voor Daisy (leadmail en sheet)
     const volledigeAnalyse = [...(websitePunten?.length ? ['Website check, all points:', ...websitePunten.map(p => '- ' + p)] : []), 'Points per question:', ...scoresPerVraag('marketing', antwoorden, sector).map(p => '- ' + p)];
-    // Kant-en-klare opvolging voor Daisy: WhatsApp nu, mailconcepten op dag 3 en dag 8 via de sheet
-    const volg = opvolging({ type: 'marketing', naam, bedrijf, locatie, sector, antwoorden, websitePunten, ideeen: rapport.campaign_ideas,
+    // Nederlandse scan: klantrapport en opvolgberichten zijn Nederlands; leadmail en rapport in de sheet blijven Engels
+    const klantRapport = req.body.taal === 'nl'
+      ? await vertaalRapport({ client, type: 'marketing', rapport, feiten, antwoorden, context, bedrijf, laagsteLabel: lowestLabel, websitePunten, aantalVragen: scoresPerVraag('marketing', antwoorden, sector).length, ideeNamen })
+      : rapport;
+    // Kant-en-klare opvolging voor Daisy: WhatsApp nu, mailconcepten op dag 3 en dag 8 via de sheet, in de taal van de scan
+    const volg = (req.body.taal === 'nl' ? opvolgingNl : opvolging)({ type: 'marketing', naam, bedrijf, locatie, sector, antwoorden, websitePunten, ideeen: klantRapport.campaign_ideas,
       laagsteLabel: lowestLabel, laagsteScore: scores[lowestCat], totaalscore, telefoon, telefoon_nl });
     const mails = [];
     if (process.env.TITAN_PASSWORD) {
       mails.push(mailer.sendMail({
         from: '"FUNkiness!" <sayhello@funkiness.ai>',
         to: email,
-        subject: `Your Marketing Strategy Scan is ready, ${naam}!`,
-        html: `
+        subject: klantRapport.taal === 'nl' ? `Je Marketing Strategy Scan staat klaar, ${naam}!` : `Your Marketing Strategy Scan is ready, ${naam}!`,
+        html: mailInTaal(`
           <div style="font-family:'Helvetica Neue',sans-serif;max-width:560px;margin:0 auto;background:#f7efe7;padding:40px 32px;border-radius:16px">
             <h1 style="font-size:26px;color:#3a251b;margin-bottom:8px">Hey ${esc(naam)},</h1>
-            <p style="font-size:16px;color:#444;line-height:1.6;margin-bottom:24px">${br(rapport.intro)}</p>
+            <p style="font-size:16px;color:#444;line-height:1.6;margin-bottom:24px">${br(klantRapport.intro)}</p>
             <div style="background:#f21b7a;color:white;border-radius:12px;padding:20px 24px;margin-bottom:24px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;opacity:0.9">Your eye-opener</div>
-              <p style="font-size:17px;line-height:1.5;font-weight:700;margin:0">${br(rapport.eye_opener)}</p>
+              <p style="font-size:17px;line-height:1.5;font-weight:700;margin:0">${br(klantRapport.eye_opener)}</p>
             </div>
             <div style="text-align:center;margin-bottom:24px">
-              <a href="https://cal.com/funkiness/marketing-strategy-session?${new URLSearchParams({ name: naam || '', email, notes: `Marketing Strategy Scan for ${bedrijf}, score ${rapport.totaalscore}/100` }).toString().replace(/&/g, '&amp;')}" style="display:inline-block;background:#2bea5c;color:#3a251b;padding:15px 34px;border-radius:99px;font-size:16px;font-weight:800;text-decoration:none">Book your free session →</a>
-              <div style="font-size:13px;color:#777;margin-top:8px">Get a head start on 2027. Book online, at a time that suits you. ${locatie === 'curacao' ? 'We come to you, free.' : 'Free online meeting.'}</div>
+              ${mailKnop(locatie, { name: naam || '', email, notes: `Marketing Strategy Scan for ${bedrijf}, score ${klantRapport.totaalscore}/100` })}
+              <div style="font-size:13px;color:#777;margin-top:8px">${afspraak(locatie).sub}</div>
             </div>
             <div style="text-align:center;background:#f21b7a;color:white;border-radius:12px;padding:24px;margin-bottom:24px">
-              <div style="font-size:48px;font-weight:900;line-height:1">${br(rapport.totaalscore)}</div>
+              <div style="font-size:48px;font-weight:900;line-height:1">${br(klantRapport.totaalscore)}</div>
               <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:0.9">Overall Score / 100</div>
             </div>
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">What's working</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.whats_working)}</p>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(klantRapport.whats_working)}</p>
             </div>
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:12px">Your scores, by category</div>
               <div style="margin-bottom:14px">
-                <div style="font-size:14px;font-weight:700;color:#3a251b">Brand &amp; Positioning, ${br(rapport.brand.score)}/100</div>
-                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(rapport.brand.feedback)}</p>
+                <div style="font-size:14px;font-weight:700;color:#3a251b">Brand &amp; Positioning, ${br(klantRapport.brand.score)}/100</div>
+                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(klantRapport.brand.feedback)}</p>
               </div>
               <div style="margin-bottom:14px">
-                <div style="font-size:14px;font-weight:700;color:#3a251b">Audience &amp; Market, ${br(rapport.audience.score)}/100</div>
-                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(rapport.audience.feedback)}</p>
+                <div style="font-size:14px;font-weight:700;color:#3a251b">Audience &amp; Market, ${br(klantRapport.audience.score)}/100</div>
+                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(klantRapport.audience.feedback)}</p>
               </div>
               <div style="margin-bottom:14px">
-                <div style="font-size:14px;font-weight:700;color:#3a251b">Channels &amp; Reach, ${br(rapport.channels.score)}/100</div>
-                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(rapport.channels.feedback)}</p>
+                <div style="font-size:14px;font-weight:700;color:#3a251b">Channels &amp; Reach, ${br(klantRapport.channels.score)}/100</div>
+                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(klantRapport.channels.feedback)}</p>
               </div>
               <div>
-                <div style="font-size:14px;font-weight:700;color:#3a251b">Strategy &amp; Execution, ${br(rapport.strategy.score)}/100</div>
-                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(rapport.strategy.feedback)}</p>
+                <div style="font-size:14px;font-weight:700;color:#3a251b">Strategy &amp; Execution, ${br(klantRapport.strategy.score)}/100</div>
+                <p style="font-size:14px;line-height:1.6;color:#444;margin:2px 0 0">${br(klantRapport.strategy.feedback)}</p>
               </div>
             </div>
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Your #1 Quick Win</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.top_quickwin)}</p>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(klantRapport.top_quickwin)}</p>
             </div>
-            ${rapport.challenge_answer ? `<div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
+            ${klantRapport.challenge_answer ? `<div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Your challenge</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.challenge_answer)}</p>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(klantRapport.challenge_answer)}</p>
             </div>` : ''}
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">3 campaign ideas for ${esc(bedrijf)}</div>
-              <ol style="font-size:15px;line-height:1.6;color:#333;margin:0 0 8px;padding-left:20px;font-weight:700">${ideeNamen(rapport.campaign_ideas).map(n => `<li>${esc(n)}</li>`).join('')}</ol>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">Made for your answers. We walk you through them ${locatie === 'curacao' ? 'at your place' : 'in an online meeting'}, free.</p>
+              <ol style="font-size:15px;line-height:1.6;color:#333;margin:0 0 8px;padding-left:20px;font-weight:700">${ideeNamen(klantRapport.campaign_ideas).map(n => `<li>${esc(n)}</li>`).join('')}</ol>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">Made for your answers. ${afspraak(locatie).ideeen}</p>
             </div>
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">2 more wins we spotted</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.teaser_wins)}</p>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(klantRapport.teaser_wins)}</p>
             </div>
             <div style="background:white;border-radius:12px;padding:20px 24px;margin-bottom:16px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">Worth knowing</div>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(rapport.fomo)}</p>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${br(klantRapport.fomo)}</p>
             </div>
             <div style="background:white;border:2px solid #f21b7a;border-radius:12px;padding:20px 24px;margin-bottom:24px">
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#f21b7a;margin-bottom:8px">We saw more</div>
-              <ul style="font-size:15px;line-height:1.6;color:#333;margin:0 0 8px;padding-left:20px">${rapport.meer.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
-              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${afspraak(locatie).zin} Plan it via WhatsApp <a href="https://wa.me/59996751737?text=${encodeURIComponent(`Hi FUNkiness! I did the scan for ${bedrijf} (score ${rapport.totaalscore}/100). ${afspraak(locatie).wens} Days and times that suit me: `)}" style="color:#f21b7a;font-weight:700">+599 9 675 1737</a> or reply to this email.</p>
+              <ul style="font-size:15px;line-height:1.6;color:#333;margin:0 0 8px;padding-left:20px">${klantRapport.meer.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+              <p style="font-size:15px;line-height:1.6;color:#333;margin:0">${afspraak(locatie).zin} ${afspraak(locatie).app} <a href="https://wa.me/59996751737?text=${encodeURIComponent(`Hi FUNkiness! I did the scan for ${bedrijf} (score ${klantRapport.totaalscore}/100). ${afspraak(locatie).wens} ${afspraak(locatie).vraag}`)}" style="color:#f21b7a;font-weight:700">+599 9 675 1737</a> or reply to this email.</p>
             </div>
-            <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:20px">${br(rapport.cta_dynamic)}</p>
-            ${rapport.bronnen.length ? `<div style="font-size:12px;color:#888;line-height:1.6;margin-top:16px"><strong>Sources</strong><br>${rapport.bronnen.map(b => `[${b.nr}] <a href="${b.url}" style="color:#888">${esc(b.bron)}</a>`).join('<br>')}</div>` : ''}
+            <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:20px">${br(klantRapport.cta_dynamic)}</p>
+            ${klantRapport.bronnen.length ? `<div style="font-size:12px;color:#888;line-height:1.6;margin-top:16px"><strong>Sources</strong><br>${klantRapport.bronnen.map(b => `[${b.nr}] <a href="${b.url}" style="color:#888">${esc(b.bron)}</a>`).join('<br>')}</div>` : ''}
             <div style="text-align:center;margin-bottom:24px">
-              <a href="https://cal.com/funkiness/marketing-strategy-session?${new URLSearchParams({ name: naam || '', email, notes: `Marketing Strategy Scan for ${bedrijf}, score ${rapport.totaalscore}/100` }).toString().replace(/&/g, '&amp;')}" style="display:inline-block;background:#2bea5c;color:#3a251b;padding:15px 34px;border-radius:99px;font-size:16px;font-weight:800;text-decoration:none">Book your free session →</a>
-              <div style="font-size:13px;color:#777;margin-top:8px">Get a head start on 2027. Book online, at a time that suits you. ${locatie === 'curacao' ? 'We come to you, free.' : 'Free online meeting.'}</div>
+              ${mailKnop(locatie, { name: naam || '', email, notes: `Marketing Strategy Scan for ${bedrijf}, score ${klantRapport.totaalscore}/100` })}
+              <div style="font-size:13px;color:#777;margin-top:8px">${afspraak(locatie).sub}</div>
             </div>
             <p style="text-align:center;font-size:14px;color:#444;margin:0 0 32px">Rather chat first? <a href="https://wa.me/59996751737" style="color:#f21b7a;font-weight:700">WhatsApp us</a></p>
             <p style="font-size:13px;color:#aaa;margin-top:24px;text-align:center">FUNkiness! AI, Social Media & Marketing. Curaçao.<br>Questions? Reply to this email or WhatsApp: +5999 675 1737</p>
           </div>
-        `
+        `, klantRapport.taal)
       }).catch(err => console.error('User email error:', err.message)));
     }
 
@@ -399,6 +404,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
           <table style="border-collapse:collapse;width:100%;font-family:sans-serif">
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Company</td><td style="padding:8px;border:1px solid #eee">${esc(bedrijf)}</td></tr>
             ${bron ? `<tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Source</td><td style="padding:8px;border:1px solid #eee">${esc(bron)}</td></tr>` : ''}
+            ${req.body.taal === 'nl' ? `<tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Language</td><td style="padding:8px;border:1px solid #eee">Dutch${klantRapport.vertaling_mislukt ? ' (translation failed, client got the English report)' : ''}</td></tr>` : ''}
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Goal</td><td style="padding:8px;border:1px solid #eee">${esc(context.doel)}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Audience</td><td style="padding:8px;border:1px solid #eee">${esc(context.publiek)}</td></tr>
             <tr><td style="padding:8px;border:1px solid #eee;font-weight:bold">Marketing done by</td><td style="padding:8px;border:1px solid #eee">${esc(context.wie)}</td></tr>
@@ -453,7 +459,7 @@ Call the submit_scan_report tool. Follow the field descriptions exactly.`;
       opvolging: opvolgingVoorSheet(volg) }));
     await Promise.allSettled([...mails, sheetRapport]);
 
-    res.json({ success: true, rapport, bedrijf, naam, functie });
+    res.json({ success: true, rapport: klantRapport, bedrijf, naam, functie });
 
   } catch (err) {
     console.error(err);

@@ -31,7 +31,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20">
+  <link rel="stylesheet" href="../style.css?v=22">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
     <nav class="menu">
       <a href="/nl/what-we-do" style="color:var(--pink);">Wat We Doen</a>
       <span>✚</span>
-      <a href="/scan">Gratis Scan (EN)</a>
+      <a href="/nl/scan">Gratis Scan</a>
       <span>✚</span>
       <a href="/nl/blog">Blog</a>
       <span>✚</span>
@@ -67,12 +67,14 @@
     </div>
     <a href="/nl/" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
     <a href="/nl/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">Wat We Doen</a>
-    <a href="/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
+    <a href="/nl/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
     <a href="/nl/blog" onclick="document.getElementById('mobileMenu').classList.remove('open')">Blog</a>
     <a href="/nl/faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
     <a href="/nl/contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
     <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta mobile-book" data-book>Plan je gratis sessie <span>✚</span></a>
   </div>
+
+  <div class="wave-divider golf-boven" style="background:var(--cream);margin-bottom:-2px" aria-hidden="true"><svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,46 C260,10 520,20 780,48 C1040,66 1260,16 1440,26 L1440,64 L0,64 Z" fill="#3a251b"/></svg></div>
 
   <div class="page-hero page-hero--split blok-bruin">
     <div>
@@ -86,7 +88,7 @@
       </div>
     </div>
     <div class="page-hero-visual page-hero-visual--ai">
-      <img width="1040" height="693" src="../ai-marketing-curacao-lifestyle.webp" alt="Werken aan AI-marketing met uitzicht op de kleurrijke gevels van Willemstad, Curaçao" loading="eager">
+      <img width="1040" height="693" src="../ai-marketing-curacao-lifestyle.webp" alt="Werken aan AI-marketing met uitzicht op de kleurrijke gevels van Willemstad, Curaçao" loading="eager" fetchpriority="high">
     </div>
   </div>
 
@@ -154,12 +156,20 @@
         <span class="card-cta">Praat mee over tools <span>→</span></span>
       </a>
 
-      <a href="/nl/contact" class="service-detail-card">
+      <a href="/nl/ai-training-curacao" class="service-detail-card">
         <div class="icon-circle">🎓</div>
         <div class="service-label">TRAINING</div>
         <h3>AI Training</h3>
         <p>We laten jou en je team zien hoe je AI met vertrouwen inzet in de dagelijkse marketingpraktijk. Praktisch, relevant en gebaseerd op het werk dat je daadwerkelijk doet.</p>
-        <span class="card-cta">Praat mee over training <span>→</span></span>
+        <span class="card-cta">Bekijk de AI-training <span>→</span></span>
+      </a>
+
+      <a href="/nl/ai-visibility-curacao" class="service-detail-card">
+        <div class="icon-circle">🔎</div>
+        <div class="service-label">ZICHTBAARHEID</div>
+        <h3>AI-zichtbaarheid &amp;&nbsp;GEO</h3>
+        <p>Mensen vragen ChatGPT waar ze moeten eten, slapen en shoppen. Wij kijken wat het over jou zegt en helpen je om erbij te staan.</p>
+        <span class="card-cta">Bekijk AI-zichtbaarheid <span>→</span></span>
       </a>
 
     </div>
@@ -170,7 +180,7 @@
   <section class="seo-section seo-section--right blok-bruin">
     <h2>Waarom vraagt AI op Curaçao<br><span class="script-word">om lokale&nbsp;kennis?</span></h2>
     <p>Omdat marketing op Curaçao z'n eigen mix heeft van doelgroepen, talen, sectoren en kansen. Hier zitten maakt verschil. FUNkiness! combineert lokale marktkennis met AI en moderne marketingstrategie, zodat de technologie past bij het bedrijf, en niet andersom.</p>
-    <p>We werken met bedrijven door heel Curaçao, waaronder hospitality, toerisme, makelaardij, restaurants, vakantieverhuur, professionele dienstverlening en ambitieuze lokale merken.</p>
+    <p>We zijn er voor bedrijven door heel Curaçao, waaronder hospitality, toerisme, makelaardij, restaurants, vakantieverhuur, professionele dienstverlening en ambitieuze lokale merken.</p>
     <p>Niet op Curaçao? We werken ook met bedrijven op Aruba en Bonaire.</p>
   </section>
 
@@ -303,9 +313,10 @@
       <nav class="footer-nav">
         <a href="/nl/">Home</a>
         <a href="/nl/what-we-do">Wat We Doen</a>
-        <a href="/scan">Gratis Scan</a>
+        <a href="/nl/scan">Gratis Scan</a>
         <a href="/nl/blog">Blog</a>
         <a href="/nl/faq">FAQ</a>
+        <a href="/nl/about">Over Daisy</a>
         <a href="/nl/contact">Contact</a>
         <a href="/nl/#newsletter">FUNky Letter</a>
         <a href="/nl/playlist">Feel Good Funk 🎵</a>
@@ -335,20 +346,19 @@
     "@type": "Service",
     "name": "AI Marketing & Integration",
     "provider": {
-      "@id": "https://www.funkiness.ai/#organization"
+      "@type": "LocalBusiness",
+      "@id": "https://www.funkiness.ai/#organization",
+      "name": "FUNkiness!",
+      "url": "https://www.funkiness.ai/"
     },
     "serviceType": [
       "AI Marketingstrategie",
       "AI Content & Creatie",
       "AI Workflows & Automatisering",
       "AI Tools & Implementatie",
-      "AI Training"
+      "AI Training",
+      "AI Visibility & GEO"
     ],
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "Curaçao Chamber of Commerce",
-      "value": "176072"
-    },
     "areaServed": [
       {
         "@type": "Place",
@@ -366,9 +376,10 @@
         "sameAs": "https://en.wikipedia.org/wiki/Bonaire"
       }
     ],
-    "description": "FUNkiness! combineert marketingstrategie met praktische AI, waaronder AI-marketingstrategie, AI-ondersteunde content en creatie, workflow-automatisering, tool-implementatie en AI-training, voor bedrijven op Curaçao."
+    "description": "FUNkiness! combineert marketingstrategie met praktische AI, waaronder AI-marketingstrategie, AI-ondersteunde content en creatie, workflow-automatisering, tool-implementatie en AI-training, voor bedrijven op Curaçao.",
+    "url": "https://www.funkiness.ai/nl/ai-marketing-curacao"
   },
-  "dateModified": "2026-11-20"
+  "dateModified": "2026-12-29"
 }
   </script>
 

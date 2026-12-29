@@ -31,7 +31,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=21">
+  <link rel="stylesheet" href="../style.css?v=22">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
     <nav class="menu">
       <a href="/nl/what-we-do" style="color:var(--pink);">Wat We Doen</a>
       <span>✚</span>
-      <a href="/scan">Gratis Scan (EN)</a>
+      <a href="/nl/scan">Gratis Scan</a>
       <span>✚</span>
       <a href="/nl/blog">Blog</a>
       <span>✚</span>
@@ -67,7 +67,7 @@
     </div>
     <a href="/nl/" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
     <a href="/nl/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">Wat We Doen</a>
-    <a href="/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
+    <a href="/nl/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
     <a href="/nl/blog" onclick="document.getElementById('mobileMenu').classList.remove('open')">Blog</a>
     <a href="/nl/faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
     <a href="/nl/contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
@@ -86,7 +86,7 @@
       </div>
     </div>
     <div class="page-hero-visual page-hero-visual--social">
-      <img width="1024" height="1536" src="../social-media-marketing-curacao-lifestyle.webp" alt="Instagram checken op het strand op Curaçao" loading="eager">
+      <img width="1024" height="1536" src="../social-media-marketing-curacao-lifestyle.webp" alt="Instagram checken op het strand op Curaçao" loading="eager" fetchpriority="high">
     </div>
   </div>
 
@@ -185,7 +185,7 @@
     <p>Zelden met maar één groep. Curaçao is niet één doelgroep.</p>
     <p>Je bedrijf spreekt misschien mensen aan die hier wonen, Nederlandse bezoekers die een reis plannen, internationale reizigers, huiseigenaren, andere bedrijven, of meerdere tegelijk. Dat raakt alles, van taal en timing tot kanalen, content en context.</p>
     <p>FUNkiness! is gevestigd op Curaçao. We begrijpen de markt waarvoor we maken, en als er lokaal iets moet gebeuren, zijn we er al.</p>
-    <p>We werken met bedrijven door heel Curaçao, waaronder hospitality, toerisme, restaurants, makelaardij, vakantieverhuur, professionele dienstverlening en lokale merken.</p>
+    <p>We zijn er voor bedrijven door heel Curaçao, waaronder hospitality, toerisme, restaurants, makelaardij, vakantieverhuur, professionele dienstverlening en lokale merken.</p>
     <p>Ook bedrijven op Aruba en Bonaire werken met ons.</p>
   </section>
 
@@ -388,9 +388,10 @@
       <nav class="footer-nav">
         <a href="/nl/">Home</a>
         <a href="/nl/what-we-do">Wat We Doen</a>
-        <a href="/scan">Gratis Scan</a>
+        <a href="/nl/scan">Gratis Scan</a>
         <a href="/nl/blog">Blog</a>
         <a href="/nl/faq">FAQ</a>
+        <a href="/nl/about">Over Daisy</a>
         <a href="/nl/contact">Contact</a>
         <a href="/nl/#newsletter">FUNky Letter</a>
         <a href="/nl/playlist">Feel Good Funk 🎵</a>
@@ -420,7 +421,10 @@
     "@type": "Service",
     "name": "Social Media Marketing",
     "provider": {
-      "@id": "https://www.funkiness.ai/#organization"
+      "@type": "LocalBusiness",
+      "@id": "https://www.funkiness.ai/#organization",
+      "name": "FUNkiness!",
+      "url": "https://www.funkiness.ai/"
     },
     "serviceType": [
       "Social Media Strategie",
@@ -429,11 +433,6 @@
       "Creatieve Concepten",
       "Social Campagnes"
     ],
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "Curaçao Chamber of Commerce",
-      "value": "176072"
-    },
     "areaServed": [
       {
         "@type": "Place",
@@ -451,9 +450,10 @@
         "sameAs": "https://en.wikipedia.org/wiki/Bonaire"
       }
     ],
-    "description": "FUNkiness! verzorgt social media strategie, beheer, contentplanning, creatieve concepten en social campagnes voor bedrijven op Curaçao."
+    "description": "FUNkiness! verzorgt social media strategie, beheer, contentplanning, creatieve concepten en social campagnes voor bedrijven op Curaçao.",
+    "url": "https://www.funkiness.ai/nl/social-media-marketing-curacao"
   },
-  "dateModified": "2026-11-20"
+  "dateModified": "2026-12-29"
 }
   </script>
 

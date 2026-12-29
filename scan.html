@@ -7,20 +7,23 @@
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Free Marketing Scan Curaçao | FUNkiness!</title>
-  <meta name="description" content="Free Social Media Scan or Marketing Strategy Scan for businesses on Curaçao. Your personal AI report in 5 minutes.">
+  <meta name="description" content="Free Social Media Scan or Marketing Strategy Scan for businesses on Curaçao, Aruba and Bonaire. Your personal AI report in 5 minutes.">
   <meta name="keywords" content="free marketing scan Curaçao, social media scan Curaçao, marketing strategy scan Curaçao, AI marketing report, FUNkiness, marketing advice Curaçao">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.funkiness.ai/scan">
+  <link rel="alternate" hreflang="en" href="https://www.funkiness.ai/scan">
+  <link rel="alternate" hreflang="nl" href="https://www.funkiness.ai/nl/scan">
+  <link rel="alternate" hreflang="x-default" href="https://www.funkiness.ai/scan">
 
   <meta property="og:title" content="Free Marketing Scan Curaçao | FUNkiness!">
-  <meta property="og:description" content="Social Media Scan or Marketing Strategy Scan. 5 minutes, personalized AI report, zero fluff. Free for businesses on Curaçao.">
+  <meta property="og:description" content="Social Media Scan or Marketing Strategy Scan. 5 minutes, personalized AI report, zero fluff. Free for businesses on Curaçao, Aruba and Bonaire.">
   <meta property="og:image" content="https://www.funkiness.ai/og/scan.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Marketing Scan Curaçao | FUNkiness!">
-  <meta name="twitter:description" content="Social Media Scan or Marketing Strategy Scan. 5 minutes, personalized AI report, zero fluff. Free for businesses on Curaçao.">
+  <meta name="twitter:description" content="Social Media Scan or Marketing Strategy Scan. 5 minutes, personalized AI report, zero fluff. Free for businesses on Curaçao, Aruba and Bonaire.">
   <meta name="twitter:image" content="https://www.funkiness.ai/og/scan.jpg">
   <meta property="og:url" content="https://www.funkiness.ai/scan">
   <meta property="og:type" content="website">
@@ -28,7 +31,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 
@@ -879,6 +882,10 @@
       <a href="/faq">FAQ</a>
       <span>✚</span>
       <a href="/contact">Contact</a>
+      <div class="lang-switch">
+        <a href="/scan" class="lang-active" aria-label="English" hreflang="en">🇬🇧</a>
+        <a href="/nl/scan" aria-label="Nederlands" hreflang="nl">🇳🇱</a>
+      </div>
       <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta" data-book>Book free session <span>✚</span></a>
     </nav>
     <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta-mobile" data-book>Free session</a>
@@ -889,6 +896,10 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+    <div class="lang-switch">
+      <a href="/scan" class="lang-active" aria-label="English" hreflang="en">🇬🇧</a>
+      <a href="/nl/scan" aria-label="Nederlands" hreflang="nl">🇳🇱</a>
+    </div>
     <a href="/" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
     <a href="/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">What We Do</a>
     <a href="/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Free Scan</a>
@@ -912,8 +923,8 @@
       <div class="scan-intro-grid">
         <div class="scan-intro-copy">
           <span class="scan-eyebrow">Free Scan</span>
-          <h1 class="scan-h1">Free AI &amp; Marketing Scan for businesses&nbsp;on&nbsp;<span class="scan-pink">Curaçao.</span></h1>
-          <p class="scan-sub">Two free scans for businesses on Curaçao. Pick the one you need and get your personalized report in minutes.</p>
+          <h1 class="scan-h1">Free AI &amp; Marketing Scan for businesses&nbsp;on <span class="scan-pink">Curaçao, Aruba and&nbsp;Bonaire.</span></h1>
+          <p class="scan-sub">Two free scans for businesses on Curaçao, Aruba and Bonaire. Pick the one you need and get your personalized report in minutes.</p>
           <ul class="scan-perks">
             <li>Takes 5 minutes</li>
             <li>Personal AI report</li>
@@ -921,7 +932,7 @@
           </ul>
         </div>
         <div class="scan-intro-visual">
-          <img width="900" height="600" src="ai-marketing-scan-lifestyle.webp" alt="The FUNkiness! AI &amp; Marketing Scan on a phone" loading="eager" decoding="async">
+          <img width="900" height="600" src="ai-marketing-scan-lifestyle.webp" alt="The FUNkiness! AI &amp; Marketing Scan on a phone" loading="eager" fetchpriority="high" decoding="async">
         </div>
       </div>
 
@@ -951,6 +962,14 @@
         <div class="scan-form-group">
           <label>Business name</label>
           <input type="text" id="bedrijf" placeholder="e.g. Blue Bay Resort" />
+        </div>
+        <div class="scan-form-group">
+          <label>Your island</label>
+          <div class="scan-options-grid" data-field="locatie">
+            <button class="scan-option-btn" data-value="curacao">Curaçao</button>
+            <button class="scan-option-btn" data-value="aruba">Aruba</button>
+            <button class="scan-option-btn" data-value="bonaire">Bonaire</button>
+          </div>
         </div>
         <div class="scan-form-group">
           <label>Your website <span class="scan-hint">(if you have one, we'll take a look)</span></label>
@@ -1031,7 +1050,8 @@
           <label>Your phone number <span class="scan-hint">(WhatsApp works best)</span></label>
           <div class="scan-phone-row">
             <select id="landcode" class="scan-phone-prefix" aria-label="Country code">
-              <option value="+599" selected>🇨🇼 +599</option>
+              <option value="+599" selected>🇨🇼 🇧🇶 +599</option>
+              <option value="+297">🇦🇼 +297</option>
               <option value="+31">🇳🇱 +31</option>
             </select>
             <input type="tel" id="telefoon" inputmode="tel" autocomplete="tel-national" placeholder="9 123 4567" aria-label="Phone number" required />
@@ -1567,6 +1587,7 @@
         <a href="/scan">Free Scan</a>
         <a href="/blog">Blog</a>
         <a href="/faq">FAQ</a>
+        <a href="/about">About Daisy</a>
         <a href="/contact">Contact</a>
         <a href="/#newsletter">FUNky Letter</a>
         <a href="/playlist">Feel Good Funk 🎵</a>
@@ -1582,7 +1603,7 @@
     <p>Boring was never the plan.</p>
   </div>
 
-  <script src="scan-script.js?v=20261222b"></script>
+  <script src="scan-script.js?v=20261231"></script>
 <script src="/effects.js"></script>
 <script src="/book.js"></script>
 <script src="cookie-consent.js"></script>

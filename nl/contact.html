@@ -24,13 +24,13 @@
   <meta name="twitter:title" content="Contact | FUNkiness!">
   <meta name="twitter:description" content="Neem contact op. Wij komen naar jou toe. Jij kiest de plek.">
   <meta name="twitter:image" content="https://www.funkiness.ai/og/funkiness.jpg">
-  <meta property="og:url" content="https://www.funkiness.ai/nl/contact.html">
+  <meta property="og:url" content="https://www.funkiness.ai/nl/contact">
   <meta property="og:type" content="website">
 
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20">
+  <link rel="stylesheet" href="../style.css?v=22">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
     <nav class="menu">
       <a href="/nl/what-we-do">Wat We Doen</a>
       <span>✚</span>
-      <a href="/scan">Gratis Scan (EN)</a>
+      <a href="/nl/scan">Gratis Scan</a>
       <span>✚</span>
       <a href="/nl/blog">Blog</a>
       <span>✚</span>
@@ -64,7 +64,7 @@
     </div>
     <a href="/nl/" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
     <a href="/nl/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">Wat We Doen</a>
-    <a href="/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan (EN)</a>
+    <a href="/nl/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
     <a href="/nl/blog" onclick="document.getElementById('mobileMenu').classList.remove('open')">Blog</a>
     <a href="/nl/faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
     <a href="/nl/contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
@@ -94,7 +94,7 @@
       <div class="contact-facts">
         <div class="contact-fact"><span class="contact-fact-label">Locatie</span><span class="contact-fact-text">Curaçao, Nederlandse Caraïben</span></div>
         <div class="contact-fact"><span class="contact-fact-label">Wij komen naar jou toe</span><span class="contact-fact-text">Jij kiest de plek: beach bar, hotellobby, jouw kantoor. Wij zitten op het eiland.</span></div>
-        <div class="contact-fact contact-fact--wide"><span class="contact-fact-label">Niet op Curaçao?</span><span class="contact-fact-text">Aruba of Bonaire: we werken online samen, en voor grotere projecten komen we langs.</span></div>
+        <div class="contact-fact contact-fact--wide"><span class="contact-fact-label">Niet op Curaçao?</span><span class="contact-fact-text">Aruba of Bonaire: we doen alles samen online.</span></div>
       </div>
 
     </div>
@@ -103,6 +103,7 @@
       <div id="formContent">
         <label for="name">Jouw naam</label>
         <form action="https://formspree.io/f/mdajpopd" method="POST" onsubmit="handleContactSubmit(event)">
+          <input type="hidden" id="quote" name="quote_request" value="">
           <input type="text" id="name" name="name" placeholder="Je naam" required>
           <label for="email">E-mailadres</label>
           <input type="email" id="email" name="email" placeholder="jij@jouwbedrijf.com" required>
@@ -144,9 +145,10 @@
       <nav class="footer-nav">
         <a href="/nl/">Home</a>
         <a href="/nl/what-we-do">Wat We Doen</a>
-        <a href="/scan">Gratis Scan (EN)</a>
+        <a href="/nl/scan">Gratis Scan</a>
         <a href="/nl/blog">Blog</a>
         <a href="/nl/faq">FAQ</a>
+        <a href="/nl/about">Over Daisy</a>
         <a href="/nl/contact">Contact</a>
         <a href="/nl/#newsletter">FUNky Letter</a>
         <a href="/nl/playlist">Feel Good Funk 🎵</a>
@@ -163,6 +165,15 @@
   </div>
 
   <script>
+    // Offerteaanvraag vanaf een dienstpagina: /contact?quote=ai-training zet het bericht alvast klaar
+    (() => {
+      const diensten = { 'ai-visibility': 'AI-zichtbaarheid en GEO', 'ai-training': 'een AI-training', 'marketing': 'marketing', 'scan': 'marketing, na mijn gratis scan' };
+      const dienst = diensten[new URLSearchParams(location.search).get('quote')];
+      if (!dienst) return;
+      document.getElementById('quote').value = dienst;
+      document.getElementById('message').value = `Hoi! Ik wil graag een offerte voor ${dienst}.\n\nMijn eiland: \nWat ik zoek: `;
+    })();
+
     async function handleContactSubmit(e) {
       e.preventDefault();
       const form = e.target;
@@ -176,6 +187,8 @@
         if (response.ok) {
           document.getElementById('formContent').style.display = 'none';
           document.getElementById('formSuccess').style.display = 'block';
+        } else {
+          throw new Error('form');
         }
       } catch {
         alert('Er ging iets mis. Mail ons op sayhello@funkiness.ai');
@@ -194,7 +207,7 @@
   "publisher": {
     "@id": "https://www.funkiness.ai/#organization"
   },
-  "dateModified": "2026-11-20"
+  "dateModified": "2026-12-29"
 }
   </script>
 <script src="/effects.js"></script>

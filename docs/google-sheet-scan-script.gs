@@ -229,13 +229,18 @@ function stuurBezoekuitnodiging() {
   const tijd = Utilities.formatDate(start, Session.getScriptTimeZone(), "EEEE d MMMM yyyy 'at' HH:mm");
   if (ui.alert('Uitnodiging sturen naar ' + email + ' voor ' + tijd + ' op ' + adres + '?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
 
-  const titel = 'FUNkiness! visit: ' + bedrijf;
-  const omschrijving = 'Daisy from FUNkiness! comes by to walk you through your Marketing Scan. Questions? WhatsApp +599 9 675 1737.';
+  // Nederlandse scan (de opvolging begint dan met 'Hoi'): uitnodiging ook in het Nederlands
+  const nl = /^Hoi/.test(String(veld('Opvolging WhatsApp') || ''));
+  const tijdNl = Utilities.formatDate(start, Session.getScriptTimeZone(), "d-M-yyyy 'om' HH:mm");
+  const titel = (nl ? 'FUNkiness! komt langs: ' : 'FUNkiness! visit: ') + bedrijf;
+  const omschrijving = nl ? 'Daisy van FUNkiness! komt langs om je Marketing Scan met je door te lopen. Vragen? WhatsApp +599 9 675 1737.' : 'Daisy from FUNkiness! comes by to walk you through your Marketing Scan. Questions? WhatsApp +599 9 675 1737.';
   const ics = maakIcs({ uid: (veld('ID') || Utilities.getUuid()) + '@funkiness.ai', start, eind, titel, omschrijving, adres, email, naam });
-  const tekst = (naam ? 'Hi ' + naam : 'Hi there') + ',\n\nLooking forward to it! I\'ll come by ' + bedrijf + ' on ' + tijd + ', at ' + adres
+  const tekst = nl ? (naam ? 'Hoi ' + naam : 'Hoi') + ',\n\nLeuk, ik heb er zin in! Ik kom langs bij ' + bedrijf + ' op ' + tijdNl + ', op ' + adres
+    + '. De uitnodiging zit erbij, dus hij staat zo in je agenda.\n\nVerandert er iets? Beantwoord deze mail of app me.\n\nDaisy\nFUNkiness! AI, Social Media & Marketing, Curaçao\nWhatsApp: +599 9 675 1737'
+    : (naam ? 'Hi ' + naam : 'Hi there') + ',\n\nLooking forward to it! I\'ll come by ' + bedrijf + ' on ' + tijd + ', at ' + adres
     + '. The invite is attached, so it lands right in your calendar.\n\nAnything changes? Just reply or WhatsApp me.\n\nDaisy\nFUNkiness! AI, Social Media & Marketing, Curaçao\nWhatsApp: +599 9 675 1737';
 
-  GmailApp.sendEmail(email, titel + ', ' + tijd, tekst, {
+  GmailApp.sendEmail(email, titel + ', ' + (nl ? tijdNl : tijd), tekst, {
     from: VAN, name: VAN_NAAM, bcc: VAN,
     attachments: [Utilities.newBlob(ics, 'text/calendar; charset=UTF-8; method=REQUEST', 'invite.ics')]
   });

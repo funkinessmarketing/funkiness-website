@@ -31,7 +31,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20">
+  <link rel="stylesheet" href="../style.css?v=22">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
     <nav class="menu">
       <a href="/nl/what-we-do" style="color:var(--pink);">Wat We Doen</a>
       <span>✚</span>
-      <a href="/scan">Gratis Scan (EN)</a>
+      <a href="/nl/scan">Gratis Scan</a>
       <span>✚</span>
       <a href="/nl/blog">Blog</a>
       <span>✚</span>
@@ -67,12 +67,14 @@
     </div>
     <a href="/nl/" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
     <a href="/nl/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">Wat We Doen</a>
-    <a href="/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
+    <a href="/nl/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis Scan</a>
     <a href="/nl/blog" onclick="document.getElementById('mobileMenu').classList.remove('open')">Blog</a>
     <a href="/nl/faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
     <a href="/nl/contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
     <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta mobile-book" data-book>Plan je gratis sessie <span>✚</span></a>
   </div>
+
+  <div class="wave-divider golf-boven" style="background:var(--cream);margin-bottom:-2px" aria-hidden="true"><svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,50 C200,40 440,2 720,22 C1020,44 1240,64 1440,34 L1440,64 L0,64 Z" fill="#3a251b"/></svg></div>
 
   <div class="page-hero page-hero--split page-hero--reverse blok-bruin">
     <div>
@@ -85,7 +87,7 @@
       </div>
     </div>
     <div class="page-hero-visual page-hero-visual--content">
-      <img width="1040" height="693" src="../content-creation-curacao-lifestyle.webp" alt="De FUNkiness! Jeep op locatie op Curaçao" loading="eager">
+      <img width="1040" height="693" src="../content-creation-curacao-lifestyle.webp" alt="De FUNkiness! Jeep op locatie op Curaçao" loading="eager" fetchpriority="high">
     </div>
   </div>
 
@@ -292,9 +294,10 @@
       <nav class="footer-nav">
         <a href="/nl/">Home</a>
         <a href="/nl/what-we-do">Wat We Doen</a>
-        <a href="/scan">Gratis Scan</a>
+        <a href="/nl/scan">Gratis Scan</a>
         <a href="/nl/blog">Blog</a>
         <a href="/nl/faq">FAQ</a>
+        <a href="/nl/about">Over Daisy</a>
         <a href="/nl/contact">Contact</a>
         <a href="/nl/#newsletter">FUNky Letter</a>
         <a href="/nl/playlist">Feel Good Funk 🎵</a>
@@ -324,7 +327,10 @@
     "@type": "Service",
     "name": "Content Creation",
     "provider": {
-      "@id": "https://www.funkiness.ai/#organization"
+      "@type": "LocalBusiness",
+      "@id": "https://www.funkiness.ai/#organization",
+      "name": "FUNkiness!",
+      "url": "https://www.funkiness.ai/"
     },
     "serviceType": [
       "Reels & Short-form Video",
@@ -332,11 +338,6 @@
       "Creatieve Concepten",
       "Campagne-content"
     ],
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "Curaçao Chamber of Commerce",
-      "value": "176072"
-    },
     "areaServed": [
       {
         "@type": "Place",
@@ -354,7 +355,8 @@
         "sameAs": "https://en.wikipedia.org/wiki/Bonaire"
       }
     ],
-    "description": "FUNkiness! maakt social media content, Reels, short-form video, creatieve concepten en campagne-content voor bedrijven op Curaçao."
+    "description": "FUNkiness! maakt social media content, Reels, short-form video, creatieve concepten en campagne-content voor bedrijven op Curaçao.",
+    "url": "https://www.funkiness.ai/nl/content-creation-curacao"
   },
   "dateModified": "2026-11-20"
 }

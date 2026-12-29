@@ -24,13 +24,13 @@
   <meta name="twitter:title" content="Contact | FUNkiness!">
   <meta name="twitter:description" content="Get in touch. We come to you. You pick the spot.">
   <meta name="twitter:image" content="https://www.funkiness.ai/og/funkiness.jpg">
-  <meta property="og:url" content="https://www.funkiness.ai/contact.html">
+  <meta property="og:url" content="https://www.funkiness.ai/contact">
   <meta property="og:type" content="website">
 
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -94,7 +94,7 @@
       <div class="contact-facts">
         <div class="contact-fact"><span class="contact-fact-label">Location</span><span class="contact-fact-text">Curaçao, Dutch Caribbean</span></div>
         <div class="contact-fact"><span class="contact-fact-label">We come to you</span><span class="contact-fact-text">You pick the spot: beach bar, hotel lobby, your office. We're on the island.</span></div>
-        <div class="contact-fact contact-fact--wide"><span class="contact-fact-label">Not on Curaçao?</span><span class="contact-fact-text">Aruba or Bonaire: we work together online, and for bigger projects we come over.</span></div>
+        <div class="contact-fact contact-fact--wide"><span class="contact-fact-label">Not on Curaçao?</span><span class="contact-fact-text">Aruba or Bonaire: we do everything together online.</span></div>
       </div>
 
     </div>
@@ -103,6 +103,7 @@
       <div id="formContent">
         <label for="name">Your name</label>
         <form action="https://formspree.io/f/mdajpopd" method="POST" onsubmit="handleContactSubmit(event)">
+          <input type="hidden" id="quote" name="quote_request" value="">
           <input type="text" id="name" name="name" placeholder="Your name" required>
           <label for="email">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" required>
@@ -147,6 +148,7 @@
         <a href="/scan">Free Scan</a>
         <a href="/blog">Blog</a>
         <a href="/faq">FAQ</a>
+        <a href="/about">About Daisy</a>
         <a href="/contact">Contact</a>
         <a href="/#newsletter">FUNky Letter</a>
         <a href="/playlist">Feel Good Funk 🎵</a>
@@ -163,6 +165,15 @@
   </div>
 
   <script>
+    // Offerteaanvraag vanaf een dienstpagina: /contact?quote=ai-training zet het bericht alvast klaar
+    (() => {
+      const diensten = { 'ai-visibility': 'AI visibility & GEO', 'ai-training': 'AI training', 'marketing': 'marketing', 'scan': 'marketing, after my free scan' };
+      const dienst = diensten[new URLSearchParams(location.search).get('quote')];
+      if (!dienst) return;
+      document.getElementById('quote').value = dienst;
+      document.getElementById('message').value = `Hi! I'd like a quote for ${dienst}.\n\nMy island: \nWhat I'm looking for: `;
+    })();
+
     async function handleContactSubmit(e) {
       e.preventDefault();
       const form = e.target;
@@ -176,6 +187,8 @@
         if (response.ok) {
           document.getElementById('formContent').style.display = 'none';
           document.getElementById('formSuccess').style.display = 'block';
+        } else {
+          throw new Error('form');
         }
       } catch {
         alert('Something went wrong. Please email us at sayhello@funkiness.ai');
@@ -193,7 +206,7 @@
   "publisher": {
     "@id": "https://www.funkiness.ai/#organization"
   },
-  "dateModified": "2026-11-20"
+  "dateModified": "2026-12-29"
 }
   </script>
 <script src="/effects.js"></script>

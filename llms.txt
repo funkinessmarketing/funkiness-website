@@ -12,6 +12,8 @@
 ## Services
 
 - [AI Marketing & Integration](https://www.funkiness.ai/ai-marketing-curacao): AI put to work in the business: faster content, quicker answers to customers, smarter workflows
+- [AI Visibility & GEO](https://www.funkiness.ai/ai-visibility-curacao): checking what ChatGPT, Perplexity and Google say about a business, and improving it; for Curaçao, Aruba and Bonaire
+- [AI Training](https://www.funkiness.ai/ai-training-curacao): practical AI training on a team's own work, on location on Curaçao, online for Aruba and Bonaire
 - [Social Media Marketing](https://www.funkiness.ai/social-media-marketing-curacao): social media made, posted and managed
 - [Content Creation](https://www.funkiness.ai/content-creation-curacao): photo, video and copy created on Curaçao
 - [Branding & Campaigns](https://www.funkiness.ai/branding-campaigns-curacao): brands and campaigns with an idea behind them
@@ -19,8 +21,9 @@
 
 ## Start here
 
-- [Free AI & Marketing Scan](https://www.funkiness.ai/scan): free Social Media Scan or Marketing Strategy Scan with a personal AI report in 5 minutes
+- [Free AI & Marketing Scan](https://www.funkiness.ai/scan): free Social Media Scan or Marketing Strategy Scan for businesses on Curaçao, Aruba and Bonaire, about 5 minutes to fill in, personal AI report right after. Dutch version: https://www.funkiness.ai/nl/scan
 - [What we do](https://www.funkiness.ai/what-we-do)
+- [About](https://www.funkiness.ai/about): Daisy, founder of FUNkiness!, based on Curaçao
 - [FAQ](https://www.funkiness.ai/faq)
 - [Contact](https://www.funkiness.ai/contact)
 

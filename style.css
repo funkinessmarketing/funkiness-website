@@ -4507,3 +4507,39 @@ p, li { text-wrap: pretty; }
   .insta-feed { padding: 8px 7vw 88px; }
   .insta-feed-grid { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; margin: 48px 0 0; padding: 0; gap: 16px; }
 }
+
+/* ============================================================
+   ABOUT, AI VISIBILITY EN AI TRAINING (sinds 2026-12-29)
+   Eigen blobvorm per pagina, foto's in hero en roze blok
+   ============================================================ */
+.page-hero-visual--about, .feature-split-visual--about { border-radius: 46% 54% 38% 62% / 38% 56% 44% 62%; transform: rotate(2deg); }
+.page-hero-visual--about img { object-position: 22% 50%; }
+.page-hero-visual--vis, .feature-split-visual--vis { border-radius: 64% 36% 52% 48% / 42% 60% 40% 58%; transform: rotate(-3deg); }
+.page-hero-visual--tr, .feature-split-visual--tr { border-radius: 38% 62% 58% 42% / 58% 40% 60% 42%; transform: rotate(2deg); }
+.about-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.about-list li { position: relative; padding-left: 30px; font-size: 17px; line-height: 1.5; font-weight: 700; }
+.about-list li::before { content: "✚"; position: absolute; left: 0; color: var(--pink); }
+.about-list a { color: inherit; text-decoration-color: var(--pink); text-underline-offset: 4px; }
+
+/* Scan ingevuld voor Aruba of Bonaire: geen afspraak plannen, dus geen boekknop in het menu */
+.geen-bezoek .navbar [data-book], .geen-bezoek .mobile-menu [data-book] { display: none; }
+
+/* ============================================================
+   TITELS: samengehouden woorden (sinds 2026-12-29)
+   .nowrap houdt woorden bij elkaar maar krijgt de kleur van de titel (stond roze op roze),
+   en loopt op een smal scherm door op de volgende regel in plaats van buiten beeld.
+   ============================================================ */
+h1 .nowrap:not(.script-word), h2 .nowrap:not(.script-word), h3 .nowrap:not(.script-word) { color: inherit !important; }
+h1 .nowrap, h2 .nowrap, h3 .nowrap { display: inline-block; max-width: 100%; white-space: normal; }
+@media (min-width: 600px) {
+  h1 .nowrap, h2 .nowrap, h3 .nowrap { display: inline; white-space: nowrap; }
+}
+
+/* Smalle telefoons (onder 390px): logo iets kleiner, zodat boekknop en menu in beeld blijven */
+.navbar .logo-img { max-width: calc(100vw - 230px); height: auto; }
+@media (min-width: 390px) {
+  .navbar .logo-img { max-width: none; height: 100px; }
+}
+@media (min-width: 1100px) {
+  .navbar .logo-img { height: 120px; }
+}

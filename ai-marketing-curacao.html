@@ -31,7 +31,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -74,6 +74,8 @@
     <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta mobile-book" data-book>Book your free session <span>✚</span></a>
   </div>
 
+  <div class="wave-divider golf-boven" style="background:var(--cream);margin-bottom:-2px" aria-hidden="true"><svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,46 C260,10 520,20 780,48 C1040,66 1260,16 1440,26 L1440,64 L0,64 Z" fill="#3a251b"/></svg></div>
+
   <div class="page-hero page-hero--split blok-bruin">
     <div>
       <span class="kicker" style="display:block;">AI MARKETING · CURAÇAO</span>
@@ -86,7 +88,7 @@
       </div>
     </div>
     <div class="page-hero-visual page-hero-visual--ai">
-      <img width="1040" height="693" src="ai-marketing-curacao-lifestyle.webp" alt="Working on AI marketing with a view of the colourful waterfront in Willemstad, Curaçao" loading="eager">
+      <img width="1040" height="693" src="ai-marketing-curacao-lifestyle.webp" alt="Working on AI marketing with a view of the colourful waterfront in Willemstad, Curaçao" loading="eager" fetchpriority="high">
     </div>
   </div>
 
@@ -154,12 +156,20 @@
         <span class="card-cta">Let's talk tools <span>→</span></span>
       </a>
 
-      <a href="/contact" class="service-detail-card">
+      <a href="/ai-training-curacao" class="service-detail-card">
         <div class="icon-circle">🎓</div>
         <div class="service-label">TRAINING</div>
         <h3>AI Training</h3>
         <p>We show you and your team how to use AI confidently in everyday marketing. Practical, relevant and based on the work you actually do.</p>
-        <span class="card-cta">Let's talk training <span>→</span></span>
+        <span class="card-cta">See AI Training <span>→</span></span>
+      </a>
+
+      <a href="/ai-visibility-curacao" class="service-detail-card">
+        <div class="icon-circle">🔎</div>
+        <div class="service-label">VISIBILITY</div>
+        <h3>AI Visibility &amp;&nbsp;GEO</h3>
+        <p>People ask ChatGPT where to eat, stay and shop. We check what it says about you and help you show up.</p>
+        <span class="card-cta">See AI Visibility <span>→</span></span>
       </a>
 
     </div>
@@ -170,7 +180,7 @@
   <section class="seo-section seo-section--right blok-bruin">
     <h2>Why does AI on Curaçao<br><span class="script-word">need local&nbsp;knowledge?</span></h2>
     <p>Because marketing in Curaçao comes with its own mix of audiences, languages, industries and opportunities. Being here matters. FUNkiness! combines local market knowledge with AI and modern marketing strategy, so the technology fits the business instead of the other way around.</p>
-    <p>We work with businesses across Curaçao, including hospitality, tourism, real estate, restaurants, vacation rentals, professional services and ambitious local brands.</p>
+    <p>We're here for businesses across Curaçao, including hospitality, tourism, real estate, restaurants, vacation rentals, professional services and ambitious local brands.</p>
     <p>Not on Curaçao? We also work with businesses on Aruba and Bonaire.</p>
   </section>
 
@@ -306,6 +316,7 @@
         <a href="/scan">Free Scan</a>
         <a href="/blog">Blog</a>
         <a href="/faq">FAQ</a>
+        <a href="/about">About Daisy</a>
         <a href="/contact">Contact</a>
         <a href="/#newsletter">FUNky Letter</a>
         <a href="/playlist">Feel Good Funk 🎵</a>
@@ -335,20 +346,19 @@
     "@type": "Service",
     "name": "AI Marketing & Integration",
     "provider": {
-      "@id": "https://www.funkiness.ai/#organization"
+      "@type": "LocalBusiness",
+      "@id": "https://www.funkiness.ai/#organization",
+      "name": "FUNkiness!",
+      "url": "https://www.funkiness.ai/"
     },
     "serviceType": [
       "AI Marketing Strategy",
       "AI Content & Creative",
       "AI Workflows & Automation",
       "AI Tools & Implementation",
-      "AI Training"
+      "AI Training",
+      "AI Visibility & GEO"
     ],
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "Curaçao Chamber of Commerce",
-      "value": "176072"
-    },
     "areaServed": [
       {
         "@type": "Place",
@@ -366,9 +376,10 @@
         "sameAs": "https://en.wikipedia.org/wiki/Bonaire"
       }
     ],
-    "description": "FUNkiness! combines marketing strategy with practical AI, including AI marketing strategy, AI-assisted content and creative, workflow automation, tool implementation and AI training, for businesses on Curaçao."
+    "description": "FUNkiness! combines marketing strategy with practical AI, including AI marketing strategy, AI-assisted content and creative, workflow automation, tool implementation and AI training, for businesses on Curaçao.",
+    "url": "https://www.funkiness.ai/ai-marketing-curacao"
   },
-  "dateModified": "2026-11-20"
+  "dateModified": "2026-12-29"
 }
   </script>
 
