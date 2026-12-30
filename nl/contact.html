@@ -30,7 +30,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=24">
+  <link rel="stylesheet" href="../style.css?v=25">
 </head>
 <body>
 
@@ -42,6 +42,8 @@
       <a href="/nl/scan">Gratis scan</a>
       <span>✚</span>
       <a href="/nl/blog">Blog</a>
+      <span>✚</span>
+      <a href="/nl/films">Films</a>
       <span>✚</span>
       <a href="/nl/contact" style="color:var(--pink);">Contact</a>
       <div class="lang-switch">
@@ -66,6 +68,7 @@
     <a href="/nl/what-we-do" onclick="document.getElementById('mobileMenu').classList.remove('open')">Wat we doen</a>
     <a href="/nl/scan" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gratis scan</a>
     <a href="/nl/blog" onclick="document.getElementById('mobileMenu').classList.remove('open')">Blog</a>
+    <a href="/nl/films" onclick="document.getElementById('mobileMenu').classList.remove('open')">Films</a>
     <a href="/nl/faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
     <a href="/nl/contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
     <a href="https://cal.com/funkiness/marketing-strategy-session" class="book-cta mobile-book" data-book>Plan je gratis sessie <span>✚</span></a>
@@ -97,6 +100,7 @@
         <div class="contact-fact contact-fact--wide"><span class="contact-fact-label">Niet op Curaçao?</span><span class="contact-fact-text">Aruba of Bonaire: we doen alles samen online.</span></div>
       </div>
 
+      <img class="contact-foto" width="900" height="815" src="../jeep-blauwe-muur-curacao.webp" alt="Achterkant van de FUNkiness! Jeep in panterprint voor een felblauwe muur op Curaçao" loading="lazy">
     </div>
 
     <div class="contact-form-col">
@@ -147,6 +151,7 @@
         <a href="/nl/what-we-do">Wat we doen</a>
         <a href="/nl/scan">Gratis scan</a>
         <a href="/nl/blog">Blog</a>
+        <a href="/nl/films">FUNky Films</a>
         <a href="/nl/faq">FAQ</a>
         <a href="/nl/about">Over Daisy</a>
         <a href="/nl/contact">Contact</a>
@@ -167,7 +172,7 @@
   <script>
     // Offerteaanvraag vanaf een dienstpagina: /contact?quote=ai-training zet het bericht alvast klaar
     (() => {
-      const diensten = { 'ai-visibility': 'AI-zichtbaarheid en GEO', 'ai-training': 'een AI-training', 'marketing': 'marketing', 'aruba': 'marketing voor mijn bedrijf op Aruba', 'bonaire': 'marketing voor mijn bedrijf op Bonaire', 'hospitality': 'marketing voor mijn hotel, restaurant of tours', 'vacation-rental': 'marketing voor mijn vakantiewoning', 'scan': 'marketing, na mijn gratis scan' };
+      const diensten = { 'ai-visibility': 'AI-zichtbaarheid en GEO', 'ai-training': 'een AI-training', 'marketing': 'marketing', 'aruba': 'marketing voor mijn bedrijf op Aruba', 'bonaire': 'marketing voor mijn bedrijf op Bonaire', 'hospitality': 'marketing voor mijn hotel, restaurant of tours', 'video': 'een video', 'vacation-rental': 'marketing voor mijn vakantiewoning', 'scan': 'marketing, na mijn gratis scan' };
       const dienst = diensten[new URLSearchParams(location.search).get('quote')];
       if (!dienst) return;
       document.getElementById('quote').value = dienst;

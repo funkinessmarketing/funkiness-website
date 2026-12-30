@@ -84,7 +84,7 @@ const TEKST = {
   'English': 'English', 'Nederlands': 'Nederlands'
 };
 // Zelfde in beide talen
-const GELIJK = /^(FUNkiness!|FUNky Letter|Feel Good Funk 🎵|sayhello@funkiness\.ai\.?|WhatsApp|(WhatsApp )?\+599 9 675 1737|© 2026 FUNkiness! Curaçao ·|Boring was never the plan\.|🇨🇼 🇧🇶 \+599|🇦🇼 \+297|🇳🇱 \+31|9 123 4567|🇬🇧|🇳🇱|[^\p{L}]*)$/u;
+const GELIJK = /^(FUNkiness!|Films|FUNky Films|FUNky Letter|Feel Good Funk 🎵|sayhello@funkiness\.ai\.?|WhatsApp|(WhatsApp )?\+599 9 675 1737|© 2026 FUNkiness! Curaçao ·|Boring was never the plan\.|🇨🇼 🇧🇶 \+599|🇦🇼 \+297|🇳🇱 \+31|9 123 4567|🇬🇧|🇳🇱|[^\p{L}]*)$/u;
 
 const KOP = {
   title: 'Gratis Marketing Scan Curaçao | FUNkiness!',
@@ -93,7 +93,7 @@ const KOP = {
   social: 'Social Media Scan of Marketing Strategy Scan. 5 minuten invullen, meteen je persoonlijke AI-rapport. Gratis voor bedrijven op Curaçao, Aruba en Bonaire.'
 };
 // Pagina's met een Nederlandse tegenhanger
-const NL_PAD = ['what-we-do', 'scan', 'blog', 'faq', 'about', 'contact', 'playlist', 'privacy-policy', 'cookie-policy'];
+const NL_PAD = ['what-we-do', 'scan', 'blog', 'films', 'faq', 'about', 'contact', 'playlist', 'privacy-policy', 'cookie-policy'];
 
 const ontcijfer = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const codeer = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

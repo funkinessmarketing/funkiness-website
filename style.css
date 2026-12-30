@@ -4563,3 +4563,36 @@ h1 .nowrap, h2 .nowrap, h3 .nowrap { display: inline-block; max-width: 100%; whi
   .hero-content { padding-right: 24px; }
   .hero-visual .jeep { left: auto; right: -5vw; width: calc(100% + 4vw); }
 }
+
+/* ============================================================
+   FUNKY FILMS (sinds 2026-12-30): eigen vormen per film, staand 9:16
+   ============================================================ */
+video.film { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; background: var(--black); border-radius: 46px 30px 52px 34px; }
+.film-kaart { margin: 0; }
+.film-kaart figcaption { margin-top: 18px; font-size: 17px; line-height: 1.5; }
+.film-kaart figcaption strong { display: block; margin-bottom: 6px; font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.film-kaart:nth-child(even) video.film { border-radius: 32px 54px 30px 48px; }
+.film-raster { display: grid; grid-template-columns: 1fr; gap: 44px; max-width: 400px; margin: 48px auto 0; }
+.page-hero--film .film-kaart, .film-houder { width: 100%; max-width: 320px; margin: 0 auto; }
+.page-hero--film .film-kaart figcaption { color: var(--cream); }
+.film-los { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding: 24px 5vw 88px; }
+.film-los h2 { font-size: var(--fs-title); line-height: 1; }
+.film-los p { margin: 22px 0 30px; font-size: 17px; line-height: 1.6; max-width: 460px; }
+.film-los video.film { max-width: 300px; margin: 0 auto; }
+.contact-foto { display: block; width: 100%; max-width: 460px; height: auto; margin-top: 36px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
+@media (min-width: 600px) { .film-raster { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+@media (min-width: 900px) {
+  .film-raster { grid-template-columns: repeat(3, 1fr); gap: 56px 36px; max-width: 1080px; }
+  .film-los { grid-template-columns: 1fr 1fr; padding: 40px 7vw 110px; }
+  .film-los video.film { order: -1; }
+}
+
+/* Menu met Films erbij: op smallere laptops iets kleiner, zodat alles op één regel blijft */
+.menu a { white-space: nowrap; }
+@media (min-width: 1100px) { .menu { gap: 9px; font-size: 15px; } .menu > span { font-size: 16px; } .menu .book-cta { padding: 11px 14px; font-size: 13px; } }
+@media (min-width: 1280px) { .menu { gap: 13px; font-size: 16px; } .menu > span { font-size: 19px; } .menu .book-cta { padding: 12px 18px; font-size: 14px; } }
+@media (min-width: 1400px) { .menu { gap: 18px; font-size: 17px; } .menu > span { font-size: 21px; } .menu .book-cta { padding: 16px 24px; font-size: 16px; } }
+.scan-section ~ .film-los { --blok-bg: var(--cream-light); background-color: var(--cream-light); }
+@media (min-width: 900px) { .feature-split--film .film-houder { order: -1; } }
+/* Lucht tussen de titel en de vragen op telefoons */
+.faq-category > h2 { margin-bottom: 22px; }

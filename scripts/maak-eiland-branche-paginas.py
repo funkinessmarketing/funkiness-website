@@ -42,7 +42,7 @@ P['marketing-aruba'] = dict(vorm='aru', quote='aruba', boeken=False, areas=['Aru
   f=[dict(kleur='roze', kicker='WHO COMES TO ARUBA?', h=('Seven in ten visitors come from', 'North&nbsp;America.'),
    p=['In July 2026, 160,858 visitors stayed the night on Aruba. 72.1% of them came from North America and 21.6% from South America. The Netherlands? 3,626 people.',
       'So do you have a restaurant, a tour or a place to stay? Then start in English, and Spanish comes right after. Do your customers live on Aruba? Then it\'s a different story: you want to sound like someone from the island. That\'s why we go through the Papiamento with you before it goes online.'],
-   bron=[('Aruba Tourism Authority, July 2026', ATA)], img=('jeep-coastal-spare.webp', 1000, 666, 'The FUNkiness! Jeep in leopard print on the coast of Curaçao'))],
+   bron=[('Aruba Tourism Authority, July 2026', ATA)], img=('jeep-handelskade-curacao.webp', 0, 0, 'The FUNkiness! Jeep in leopard print with the Handelskade in Willemstad, Curaçao, in the background'))],
   faqh='Questions from&nbsp;Aruba', faq=[
    ('Is FUNkiness! based on Aruba?', 'No, we\'re on Curaçao. For businesses on Aruba we do everything online: we call, we WhatsApp and you see everything before it goes live.'),
    ('How do you make videos for my business if you\'re not on Aruba?', 'You film with your phone, and we tell you exactly what to film. Then we do the editing, the texts and the posting. You\'ll be surprised how little you need to film.'),
@@ -67,7 +67,7 @@ P['marketing-aruba'] = dict(vorm='aru', quote='aruba', boeken=False, areas=['Aru
   f=[dict(kleur='roze', kicker='WIE KOMT ER NAAR ARUBA?', h=('Zeven van de tien bezoekers komen uit', 'Noord-Amerika.'),
    p=['In juli 2026 bleven 160.858 bezoekers op Aruba slapen. 72,1% kwam uit Noord-Amerika en 21,6% uit Zuid-Amerika. En uit Nederland? 3.626 mensen.',
       'Heb je dus een restaurant, tours of een plek om te slapen? Begin dan met Engels, en daarna Spaans. Wonen je klanten op Aruba zelf? Dan is het een ander verhaal: dan wil je klinken als iemand van het eiland. Daarom lopen we het Papiaments samen met jou door voordat het online gaat.'],
-   bron=[('Aruba Tourism Authority, juli 2026', ATA)], img=('jeep-coastal-spare.webp', 1000, 666, 'De Jeep in panterprint van FUNkiness! aan de kust van Curaçao'))],
+   bron=[('Aruba Tourism Authority, juli 2026', ATA)], img=('jeep-handelskade-curacao.webp', 0, 0, 'De Jeep in panterprint van FUNkiness! met de Handelskade in Willemstad, Curaçao, op de achtergrond'))],
   faqh='Vragen vanaf&nbsp;Aruba', faq=[
    ('Zit FUNkiness! op Aruba?', 'Nee, wij zitten op Curaçao. Voor bedrijven op Aruba doen we alles online: we bellen, we appen en je ziet alles voordat het live gaat.'),
    ('Hoe maken jullie video\'s voor mijn bedrijf als jullie niet op Aruba zijn?', 'Jij filmt met je telefoon en wij vertellen precies wat je moet filmen. Daarna doen wij de montage, de teksten en het plaatsen. Je hoeft er echt minder voor te filmen dan je denkt.'),
