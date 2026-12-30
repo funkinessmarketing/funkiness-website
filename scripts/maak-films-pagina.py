@@ -12,8 +12,6 @@ FILMS = [
   'De kerstman doet een marketingscan', 'De kerstman scant alles wat er op straat staat op Curaçao. De snackbar van de geit heeft geen plan en krijgt een nul. En dan komt hij bij onze Jeep, met de panter op het dak.'),
  ('sleigh-the-ride-elan', 54, '2026-12-30', 'Sleigh the Ride, for Elan Gym &amp; Wellness', 'Rudolph is out of shape, and Christmas is in a couple of days. So he has to get on the spinning bike.',
   'Sleigh the Ride, voor Elan Gym &amp; Wellness', 'Rudolph heeft geen conditie en het is bijna kerst. Dus moet hij op de spinningfiets.'),
- ('panthers-brand-kitchen', 28, '2026-12-30', 'The panther\'s brand kitchen', 'Today\'s recipe: one boring business. Add chili, lime and a splash of Blue Curaçao, and turn up the heat.',
-  'De panter kookt een merk', 'Het recept van vandaag: één saai bedrijf. Doe er peper, limoen en een scheut Blue Curaçao bij en zet het vuur hoog.'),
  ('nobody-falls-in-love-with-a-logo', 27, '2026-12-30', 'Nobody falls in love with a logo', 'So give your business a face. Camera shy? Hire a sidekick, just like Daisy did. This one has no sound.',
   'Niemand wordt verliefd op een logo', 'Dus geef je bedrijf een gezicht. Durf je niet voor de camera? Neem een hulpje, net als Daisy. Deze is zonder geluid.'),
  ('stalking-my-competitor', 23, '2026-12-30', '11 PM, stalking my competitor', 'Go read the questions people ask under their posts. Every question is an idea for a post of your own.',
@@ -27,7 +25,7 @@ FILMS = [
 ]
 F = {f[0]: f for f in FILMS}
 T = {
- 'en': dict(title='Videos & Reels Made on Curaçao | FUNkiness!', desc='Watch the videos and Reels FUNkiness! makes on Curaçao: a panther who cooks, a reindeer on a spinning bike and the Jeep on the Juliana Bridge.',
+ 'en': dict(title='Videos & Reels Made on Curaçao | FUNkiness!', desc='Watch the videos and Reels FUNkiness! makes on Curaçao: a panther on a Jeep, a reindeer on a spinning bike and a drive over the Juliana Bridge.',
   kicker='FUNKY FILMS · CURAÇAO', h1='Videos and Reels made on&nbsp;Curaçao', h2=('Grab some', 'popcorn.'),
   tag='These are the films we make. For ourselves and for others, all on Curaçao. With a panther, a goat, a reindeer and one very patient Jeep. Click one and it starts to play.',
   cta1='I want one too', cta2='See all films', gh=('Which one do you', 'watch&nbsp;first?'), gp='They\'re all short, so you can watch more than one.',
@@ -35,11 +33,11 @@ T = {
   ep=['Elan Gym &amp; Wellness on Curaçao had a Christmas spinning class on December 23, 2026. You can put that on a poster. Or you can put a reindeer on a bike.', 'We filmed at the gym and came up with the story, the reindeer and the jokes. Rudolph was made with AI. The instructor, the bikes and the sweat are real.'],
   fh='Questions about video on&nbsp;Curaçao', faq=[
    ('Can FUNkiness! make a video for my business on Curaçao?', 'Yes. We come up with the idea, film at your place on Curaçao and do the editing. On Aruba and Bonaire you film with your phone, and we do the rest online.'),
-   ('Do you use AI in your videos?', 'Yes, often. Try filming a panther who cooks or a reindeer on a spinning bike. But if the video is about your business, we film your people and your place for real.'),
+   ('Do you use AI in your videos?', 'Yes, often. Try filming a panther on the roof of a Jeep or a reindeer on a spinning bike. But if the video is about your business, we film your people and your place for real.'),
    ('Do I have to be on camera?', 'No. We can also film your work, your place or your product. But people like to see who they\'re buying from, so we\'ll probably ask you anyway.'),
    ('What does a video cost?', 'That depends on the idea and how much we have to film. Tell us what you\'d like to spend, and you\'ll get a quote before we start.')],
   ch=('What\'s your', 'film&nbsp;about?'), cp='You don\'t need to have an idea yet. Tell us what you do, and we\'ll come up with one.', q='Get a quote', book='Book your free session', meer='Watch all our films'),
- 'nl': dict(title='Video\'s en Reels, gemaakt op Curaçao | FUNkiness!', desc='Bekijk de video\'s en Reels die FUNkiness! op Curaçao maakt: een panter die kookt, een rendier op de spinningfiets en de Jeep op de Julianabrug.',
+ 'nl': dict(title='Video\'s en Reels, gemaakt op Curaçao | FUNkiness!', desc='Bekijk de video\'s en Reels die FUNkiness! op Curaçao maakt: een panter op een Jeep, een rendier op de spinningfiets en een rit over de Julianabrug.',
   kicker='FUNKY FILMS · CURAÇAO', h1='Video\'s en Reels, gemaakt op&nbsp;Curaçao', h2=('Pak er wat', 'popcorn&nbsp;bij.'),
   tag='Dit zijn de films die we maken. Voor onszelf en voor anderen, allemaal op Curaçao. Met een panter, een geit, een rendier en een Jeep met heel veel geduld. Klik erop en hij begint.',
   cta1='Zo\'n film wil ik ook', cta2='Bekijk alle films', gh=('Welke kijk je', 'als&nbsp;eerste?'), gp='Ze zijn allemaal kort, dus je kunt er best een paar kijken. Ze zijn in het Engels.',
@@ -47,7 +45,7 @@ T = {
   ep=['Elan Gym &amp; Wellness op Curaçao had op 23 december 2026 een spinningles voor kerst. Dat kun je op een poster zetten. Of je zet een rendier op een fiets.', 'We filmden in de sportschool en bedachten het verhaal, het rendier en de grappen. Rudolph is met AI gemaakt. De instructeur, de fietsen en het zweet zijn echt.'],
   fh='Vragen over video op&nbsp;Curaçao', faq=[
    ('Kan FUNkiness! een video maken voor mijn bedrijf op Curaçao?', 'Ja. We bedenken het idee, filmen bij jou op Curaçao en doen de montage. Op Aruba en Bonaire film je met je telefoon en doen wij de rest online.'),
-   ('Gebruiken jullie AI in je video\'s?', 'Ja, vaak. Probeer maar eens een panter te filmen die kookt, of een rendier op een spinningfiets. Maar gaat de video over jouw bedrijf, dan filmen we jouw mensen en jouw zaak in het echt.'),
+   ('Gebruiken jullie AI in je video\'s?', 'Ja, vaak. Probeer maar eens een panter op het dak van een Jeep te filmen, of een rendier op een spinningfiets. Maar gaat de video over jouw bedrijf, dan filmen we jouw mensen en jouw zaak in het echt.'),
    ('Moet ik zelf in beeld?', 'Nee. We kunnen ook je werk, je zaak of je product filmen. Maar mensen vinden het leuk om te zien van wie ze iets kopen, dus we gaan het je waarschijnlijk toch vragen.'),
    ('Wat kost een video?', 'Dat hangt af van het idee en van hoeveel we moeten filmen. Vertel wat je wilt uitgeven, dan krijg je een offerte voordat we beginnen.')],
   ch=('Waar gaat jouw', 'film&nbsp;over?'), cp='Je hoeft nog geen idee te hebben. Vertel wat je doet, dan bedenken wij er een.', q='Vraag een offerte aan', book='Plan je gratis sessie', meer='Bekijk al onze films'),
@@ -182,8 +180,8 @@ def pagina(taal):
 
 if __name__ == '__main__':
     pagina('en'); pagina('nl')
-    LOS = {'index.html': ('panthers-brand-kitchen', 'en', ('Our panther', 'can&nbsp;cook.'), 'One boring business in the pan, and look what comes out. We make films like this on Curaçao, and we\'d love to make one for you.'),
-      'nl/index.html': ('panthers-brand-kitchen', 'nl', ('Onze panter', 'kan&nbsp;koken.'), 'Eén saai bedrijf in de pan, en kijk wat eruit komt. Zulke films maken we op Curaçao, en we maken er graag een voor jou.'),
+    LOS = {'index.html': ('wheres-the-panther', 'en', ('Where\'s the', 'panther&nbsp;today?'), 'Drive through town with us and guess the street. We make films like this on Curaçao, and we\'d love to make one for you.'),
+      'nl/index.html': ('wheres-the-panther', 'nl', ('Waar is de', 'panter&nbsp;vandaag?'), 'Rijd met ons mee door de stad en raad de straat. Zulke films maken we op Curaçao, en we maken er graag een voor jou.'),
       'content-creation-curacao.html': ('juliana-bridge', 'en', ('Come along', 'for the&nbsp;ride.'), 'One Jeep, one phone and the highest bridge on Curaçao. You don\'t always need more than that for a good Reel.'),
       'nl/content-creation-curacao.html': ('juliana-bridge', 'nl', ('Rijd even', 'met ons&nbsp;mee.'), 'Eén Jeep, één telefoon en de hoogste brug van Curaçao. Meer heb je niet altijd nodig voor een goede Reel.')}
     for p, args in LOS.items():

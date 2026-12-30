@@ -4580,9 +4580,9 @@ video.film { display: block; width: 100%; height: auto; aspect-ratio: 9/16; obje
 .film-los p { margin: 22px 0 30px; font-size: 17px; line-height: 1.6; max-width: 460px; }
 .film-los video.film { max-width: 300px; margin: 0 auto; }
 .contact-foto { display: block; width: 100%; max-width: 460px; height: auto; margin-top: 36px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
-@media (min-width: 600px) { .film-raster { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+@media (min-width: 600px) { .film-raster { display: flex; flex-wrap: wrap; justify-content: center; max-width: 760px; } .film-raster > * { flex: 0 0 calc((100% - 44px) / 2); } }
 @media (min-width: 900px) {
-  .film-raster { grid-template-columns: repeat(3, 1fr); gap: 56px 36px; max-width: 1080px; }
+  .film-raster { gap: 56px 36px; max-width: 1080px; } .film-raster > * { flex-basis: calc((100% - 72px) / 3); }
   .film-los { grid-template-columns: 1fr 1fr; padding: 40px 7vw 110px; }
   .film-los video.film { order: -1; }
 }
