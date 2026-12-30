@@ -4543,3 +4543,10 @@ h1 .nowrap, h2 .nowrap, h3 .nowrap { display: inline-block; max-width: 100%; whi
 @media (min-width: 1100px) {
   .navbar .logo-img { height: 120px; }
 }
+
+/* Homepage-hero op laptop en desktop: Jeep blijft binnen zijn eigen kolom, zodat de introtekst altijd leesbaar is */
+@media (min-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
+  .hero-content { padding-right: 24px; }
+  .hero-visual .jeep { left: auto; right: -5vw; width: calc(100% + 4vw); }
+}

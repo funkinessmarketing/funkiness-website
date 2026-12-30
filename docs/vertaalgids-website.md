@@ -6,7 +6,7 @@ overal identiek zijn.
 
 | Engels | Nederlands (vast) |
 |---|---|
-| What We Do | Wat We Doen |
+| What We Do | Wat we doen |
 | Free Scan | Gratis Scan |
 | Free Quiz | Gratis Quiz |
 | Blog | Blog |

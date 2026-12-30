@@ -8,7 +8,7 @@ import { ANTWOORD_NL } from '../api/_scan-nl.js';
 const TEKST = {
   ...ANTWOORD_NL,
   // Menu en footer
-  'What We Do': 'Wat We Doen', 'Free Scan': 'Gratis Scan', 'Blog': 'Blog', 'FAQ': 'FAQ', 'About Daisy': 'Over Daisy', 'Contact': 'Contact', 'Home': 'Home',
+  'What We Do': 'Wat we doen', 'Free Scan': 'Gratis scan', 'Blog': 'Blog', 'FAQ': 'FAQ', 'About Daisy': 'Over Daisy', 'Contact': 'Contact', 'Home': 'Home',
   'Book free session': 'Plan gratis sessie', 'Free session': 'Gratis sessie', 'Book your free session': 'Plan je gratis sessie',
   'AI, social media & marketing. Based on Curaçao.': 'AI, social media & marketing. Gevestigd op Curaçao.',
   'Navigation': 'Navigatie', 'Privacy Policy': 'Privacybeleid', 'Cookie Policy': 'Cookiebeleid',
@@ -62,7 +62,7 @@ const TEKST = {
   'How often do you actively work on your marketing?': 'Hoe vaak ben je echt met je marketing bezig?', 'How do you use AI in your marketing?': 'Hoe gebruik je AI in je marketing?', '(like ChatGPT, Claude or Canva AI)': '(zoals ChatGPT, Claude of Canva AI)',
   // Afronden
   'Your report is round one.': 'Je rapport is ronde één.', 'Yes, keep the tips coming with the FUNky Letter': 'Ja, stuur me ook de FUNky Letter vol tips',
-  'The marketing and AI news that matters for businesses on Curaçao, Aruba and Bonaire, with one tip you can use the same day. No boring allowed. Unsubscribe anytime with one reply.': 'Het marketing- en AI-nieuws dat telt voor bedrijven op Curaçao, Aruba en Bonaire, met één tip die je dezelfde dag gebruikt. Saai is verboden. Afmelden kan altijd, met één antwoord.',
+  'The marketing and AI news that matters for businesses on Curaçao, Aruba and Bonaire, with one tip you can use the same day. No boring allowed. You can unsubscribe anytime.': 'Het marketing- en AI-nieuws dat telt voor bedrijven op Curaçao, Aruba en Bonaire, met één tip die je dezelfde dag gebruikt. En het is nog leuk ook. Afmelden kan altijd.',
   'Get my scan report': 'Geef mij mijn rapport',
   "Your report is ready in about 20 seconds. No strings attached, it's yours either way. Questions first?": 'Je rapport verschijnt meteen hierna op je scherm. Je zit nergens aan vast, het is hoe dan ook van jou. Eerst een vraag?',
   'WhatsApp us ↗': 'App ons ↗',
