@@ -155,6 +155,7 @@
 :root {
   --pink: #f21b7a;
   --black: #3a251b;
+  --zand: #fbdfb4;
   --cream: #f7efe7;
   --cream-light: #fbf6f1;
   --soft-pink: #f6b4a6;
@@ -3931,15 +3932,18 @@ details[open] .faq-icon {
 /* ============================
    BLOKKLEUREN (sinds 2026-10-19)
    Elke pagina volgt het ritme van de homepage: vanaf de crème footer omhoog
-   bruin, crème, roze, crème, bruin... Elk blok krijgt .blok-creme, .blok-roze
-   of .blok-bruin; de achtergrond loopt altijd over de volle breedte, ook als
+   bruin, crème, roze, crème, zand, crème, roze... Sinds 30-12-2026 is bruin
+   alleen nog het korte slotblok (.cta-band); alle andere bruine vlakken zijn
+   zand. Elk blok krijgt .blok-creme, .blok-roze, .blok-zand of .blok-bruin; de achtergrond loopt altijd over de volle breedte, ook als
    het blok zelf smal is.
    ============================ */
 .blok-creme { --blok-bg: var(--cream); }
 .blok-roze { --blok-bg: var(--pink); }
 .blok-bruin { --blok-bg: var(--black); }
+.blok-zand { --blok-bg: var(--zand); }
 .blok-creme,
 .blok-roze,
+.blok-zand,
 .blok-bruin {
   background: var(--blok-bg) !important;
   box-shadow: 0 0 0 100vmax var(--blok-bg);
@@ -3947,14 +3951,15 @@ details[open] .faq-icon {
 }
 
 /* Tekst direct in het blok (niet in kaarten, FAQ-items of formulieren) */
-.blok-creme :is(h1, h2, h3, li):not(:where([class*="card"] *, details *, form *, .stat-panel *)) { color: var(--black) !important; }
-.blok-creme p:not(:where([class*="card"] *, details *, form *, .stat-panel *, .section-kicker, .kicker, .section-label)) { color: rgba(58,37,27,0.78) !important; }
+:is(.blok-creme, .blok-zand) :is(h1, h2, h3, li):not(:where([class*="card"] *, details *, form *, .stat-panel *)) { color: var(--black) !important; }
+:is(.blok-creme, .blok-zand) p:not(:where([class*="card"] *, details *, form *, .stat-panel *, .section-kicker, .kicker, .section-label)) { color: rgba(58,37,27,0.78) !important; }
 .blok-roze :is(h1, h2, h3, li, p):not(:where([class*="card"] *, details *, form *, .stat-panel *, .section-label)),
 .blok-bruin :is(h1, h2, h3, li):not(:where([class*="card"] *, details *, form *, .stat-panel *)) { color: white !important; }
 .blok-bruin p:not(:where([class*="card"] *, details *, form *, .stat-panel *, .section-kicker, .kicker, .section-label)) { color: rgba(255,255,255,0.8) !important; }
 
 /* Roze accenten: op roze worden ze bruin of wit, anders blijven ze roze */
 .blok-creme .script-word,
+.blok-zand .script-word,
 .blok-bruin .script-word,
 .blok-creme .cta-band h2 span,
 .blok-bruin h2 span { color: var(--pink) !important; }
@@ -3965,7 +3970,7 @@ details[open] .faq-icon {
 .blok-roze li::before { color: white !important; }
 .blok-roze a:not([class*="button"]):not([data-book]):not([class*="card"]):not(:where([class*="card"] *, details *)) { color: white !important; }
 .blok-roze .pink-button { background: var(--black) !important; }
-.blok-bruin .black-button { background: var(--pink) !important; }
+:is(.blok-bruin, .blok-zand) .black-button { background: var(--pink) !important; }
 .blok-creme .why-card,
 .blok-roze .why-card { background: var(--black); border-color: transparent; }
 .blok-roze .why-split-visual,
@@ -3980,11 +3985,13 @@ details[open] .faq-icon {
   .funky-ladies-section--reverse .funky-ladies-image-wrap { order: -1; }
 }
 .blok-bruin .service-detail-card,
+.blok-zand .service-detail-card,
 .blok-roze .service-detail-card { background: var(--cream-light); border-color: transparent; }
 
 /* Het ronde citaatpaneel houdt zijn lichte blob-vorm; de blokkleur vult de ruimte eromheen, ook de marges */
 .stat-panel.blok-creme,
 .stat-panel.blok-roze,
+.stat-panel.blok-zand,
 .stat-panel.blok-bruin {
   background: var(--cream-light) !important;
   clip-path: inset(-9px -100vmax -57px);
@@ -3993,6 +4000,7 @@ details[open] .faq-icon {
 @media (min-width: 900px) {
   .stat-panel.blok-creme,
   .stat-panel.blok-roze,
+  .stat-panel.blok-zand,
   .stat-panel.blok-bruin { clip-path: inset(-17px -100vmax -73px); }
 }
 
@@ -4596,3 +4604,49 @@ video.film { display: block; width: 100%; height: auto; aspect-ratio: 9/16; obje
 @media (min-width: 900px) { .feature-split--film .film-houder { order: -1; } }
 /* Lucht tussen de titel en de vragen op telefoons */
 .faq-category > h2 { margin-bottom: 22px; }
+
+/* ============================
+   ZAND (sinds 30-12-2026)
+   Zand en roze dragen de site, bruin is inkt: tekst, knoppen, labels, linten
+   en één kort slotblok per pagina. Kleine roze tekst is op zand te licht: bruin.
+   ============================ */
+.blok-zand :is(.kicker, .section-kicker, .section-label):not(:where([class*="card"] *, .stat-panel *, form *)) { color: var(--black) !important; }
+.page-hero--film.blok-zand .film-kaart figcaption { color: var(--black); }
+
+/* Kaarten: licht op roze, zand op crème */
+.why-card h3 { color: var(--black); }
+.why-card p { color: rgba(58,37,27,0.78); }
+.blok-roze .why-card, .why-us--pink .why-card,
+.blok-roze .why-card:hover, .why-us--pink .why-card:hover { background: var(--cream-light); border-color: transparent; }
+.blok-creme .why-card, .blok-creme .why-card:hover { background: var(--zand); border-color: transparent; }
+.blok-creme .why-card .why-icon { background: var(--cream-light); }
+.blog-callout { background: var(--zand); }
+.blog-callout p { color: var(--black) !important; }
+
+/* Mobile Office */
+.mobile-office { background: var(--zand); }
+.mo-kicker, .mo-headline { color: var(--black); }
+.mo-sub { color: rgba(58,37,27,0.82); }
+.mo-note { color: var(--black); }
+.mo-booking-note { color: rgba(58,37,27,0.78); }
+.mo-booking { background: var(--cream-light); border-color: transparent; }
+.mo-toggle:focus-visible { outline-color: var(--black); }
+
+/* Playlist */
+.playlist-section { background: var(--zand); }
+.pl-inner { background: var(--cream-light); }
+.pl-kicker, .pl-headline, .pl-open { color: var(--black); }
+.pl-sub, .pl-note { color: rgba(58,37,27,0.78); }
+.pl-toggle:focus-visible, .pl-record:focus-visible { outline-color: var(--black); }
+
+/* Contactpagina op zand */
+.contact-action { background: var(--cream-light); border-color: var(--cream-light); color: var(--black); }
+.contact-action:hover { border-color: var(--black); }
+.contact-action--wa, .contact-action--wa:hover { background: var(--pink); border-color: var(--pink); color: white; }
+.contact-fact { background: var(--cream-light); }
+.contact-fact-text { color: rgba(58,37,27,0.82); }
+
+/* Pijltjes op roze knoppen wit, tekstlinks op zand bruin */
+:is(.blok-zand, .blok-bruin) .black-button span { color: white; }
+.blok-zand p a:not([class]) { color: var(--black) !important; text-decoration: underline; text-underline-offset: 3px; }
+.contact-action:not(.contact-action--wa) .contact-action-value { font-size: 16px; }

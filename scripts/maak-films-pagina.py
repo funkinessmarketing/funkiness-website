@@ -60,7 +60,7 @@ def kop(t, tag='h2'):
     return f'<{tag}>{t[0]}<br><span class="script-word">{t[1]}</span></{tag}>'
 
 def golf(d, a, b, x=''):
-    k = {'c': '#f7efe7', 'r': '#f21b7a', 'b': '#3a251b'}
+    k = {'c': '#f7efe7', 'r': '#f21b7a', 'b': '#3a251b', 'z': '#fbdfb4'}
     return f'\n  <div class="wave-divider{x}" style="background:{k[a]};margin-bottom:-2px" aria-hidden="true"><svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="{d} L1440,64 L0,64 Z" fill="{k[b]}"/></svg></div>\n'
 
 def blok(n, taal, kopje, tekst):
@@ -81,9 +81,9 @@ def pagina(taal):
     t, pre = T[taal], '' if taal == 'en' else '/nl'
     i = 3 if taal == 'en' else 5
     q = f'{pre}/contact?quote=video#formContent'
-    s = golf('M0,28 C220,56 440,62 700,34 C960,6 1220,18 1440,46', 'c', 'b', ' golf-boven')
+    s = golf('M0,28 C220,56 440,62 700,34 C960,6 1220,18 1440,46', 'c', 'z', ' golf-boven')
     s += f'''
-  <div class="page-hero page-hero--split page-hero--film blok-bruin">
+  <div class="page-hero page-hero--split page-hero--film blok-zand">
     <div>
       <span class="kicker" style="display:block;">{t['kicker']}</span>
       <h1>{t['h1']}</h1>
@@ -100,7 +100,7 @@ def pagina(taal):
     </figure>
   </div>
 '''
-    s += golf('M0,44 C260,12 480,30 740,50 C1000,70 1240,22 1440,14', 'b', 'c')
+    s += golf('M0,44 C260,12 480,30 740,50 C1000,70 1240,22 1440,14', 'z', 'c')
     kaarten = ''.join(f'''
       <figure class="film-kaart">
         {video(f[0], taal)}

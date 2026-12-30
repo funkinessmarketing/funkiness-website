@@ -8,7 +8,7 @@ import datetime, html, itertools, json, re
 B = 'https://www.funkiness.ai'
 CAL = 'https://cal.com/funkiness/marketing-strategy-session'
 WA = 'https://wa.me/59996751737'
-KLEUR = {'creme': '#f7efe7', 'roze': '#f21b7a', 'bruin': '#3a251b'}
+KLEUR = {'creme': '#f7efe7', 'roze': '#f21b7a', 'bruin': '#3a251b', 'zand': '#fbdfb4'}
 
 ATA = 'https://www.gobierno.aw/en/aruba-tourism-authority-ata-shares-results-for-july-2026'
 CBS_EN = 'https://www.cbs.nl/en-gb/news/2026/50/80-percent-of-people-living-on-bonaire-speak-more-than-one-language'
@@ -156,7 +156,7 @@ P['hospitality-marketing-curacao'] = dict(vorm='hos', quote='hospitality', boeke
    ('🔎', 'AI VISIBILITY', 'What does ChatGPT&nbsp;recommend?', 'We ask it what your guests ask: "Where can we eat with kids in Jan Thiel?" Then we work on your website, so it has something to say about you.'),
    ('💬', 'GUEST QUESTIONS', 'The same question, forty&nbsp;times', 'Is there parking? Do you have vegan food? Can we come with ten people? We put the answers on your website and set up AI to help you answer your messages.')],
   quote=('A resort or a snack&nbsp;truck?', 'We like both. Tell us what you have and what you want to spend, and we\'ll send you a quote.'),
-  f=[dict(kleur='bruin', kicker='WHO\'S AT YOUR TABLE?', h=('Dutch guests stay almost twice as', 'long as&nbsp;Americans.'),
+  f=[dict(kleur='zand', kicker='WHO\'S AT YOUR TABLE?', h=('Dutch guests stay almost twice as', 'long as&nbsp;Americans.'),
    p=['In November 2026, Dutch visitors stayed on Curaçao for an average of 11.7 nights. Visitors from the United States stayed for 5.9.',
       'You can do something with that. Someone who\'s here for twelve days can come back to you. So give them a reason on the first visit: "Come back on Thursday, that\'s when we have live music." Someone who\'s here for six days wants to know where to go tonight. So they need to see your menu, your hours and a booking button right away.'],
    bron=[('Curaçao Tourist Board, November 2026', CTB)], img=('leopard-pumps-curacao.webp', 480, 600, 'Leopard print shoes on a sunny terrace on Curaçao')),
@@ -192,7 +192,7 @@ P['hospitality-marketing-curacao'] = dict(vorm='hos', quote='hospitality', boeke
    ('🔎', 'AI-ZICHTBAARHEID', 'Wat raadt ChatGPT&nbsp;aan?', 'We vragen wat jouw gasten ook vragen: "Waar kunnen we met kinderen eten in Jan Thiel?" Daarna gaan we met je website aan de slag, zodat ChatGPT ook iets over jou te vertellen heeft.'),
    ('💬', 'VRAGEN VAN GASTEN', 'Veertig keer dezelfde&nbsp;vraag', 'Kun je er parkeren? Is er iets veganistisch? Kunnen we met tien man komen? We zetten de antwoorden op je website en regelen AI die je helpt met je berichten.')],
   quote=('Een resort of een&nbsp;truk\'i pan?', 'Wij vinden het allebei leuk. Vertel wat je hebt en wat je wilt uitgeven, dan sturen we je een offerte.'),
-  f=[dict(kleur='bruin', kicker='WIE ZIT ER BIJ JOU AAN TAFEL?', h=('Nederlanders blijven bijna twee keer zo lang', 'als&nbsp;Amerikanen.'),
+  f=[dict(kleur='zand', kicker='WIE ZIT ER BIJ JOU AAN TAFEL?', h=('Nederlanders blijven bijna twee keer zo lang', 'als&nbsp;Amerikanen.'),
    p=['In november 2026 bleven Nederlandse bezoekers gemiddeld 11,7 nachten op Curaçao. Bezoekers uit de Verenigde Staten bleven er 5,9.',
       'Daar kun je wat mee. Iemand die er twaalf dagen is, kan nog een keer bij je komen eten. Geef diegene daar bij het eerste bezoek al een reden voor: "Kom donderdag terug, dan is er livemuziek." Iemand die er zes dagen is, wil weten waar het vanavond leuk is. Die moet meteen je menukaart, je openingstijden en een reserveerknop zien.'],
    bron=[('Curaçao Tourist Board, november 2026', CTB)], img=('leopard-pumps-curacao.webp', 480, 600, 'Schoenen met panterprint op een zonnig terras op Curaçao')),
@@ -236,7 +236,7 @@ P['vacation-rental-marketing-curacao'] = dict(vorm='ren', quote='vacation-rental
    ('🏠', 'DIRECT BOOKINGS', 'Your own front&nbsp;door', 'A page of your own where guests can see your home and book it. And a reason to come back to you next time.'),
    ('💬', 'GUEST MESSAGES', 'What was the Wi-Fi password&nbsp;again?', 'We set up AI to help you write your answers, in your guest\'s language. You read it, press send and go back to the beach.')],
   quote=('One home or&nbsp;thirty?', 'Tell us what you rent out, on which island and what you want to spend. We\'ll send you a quote.'),
-  f=[dict(kleur='bruin', kicker='DO THE MATH', h=('What does a booking', 'cost&nbsp;you?'),
+  f=[dict(kleur='zand', kicker='DO THE MATH', h=('What does a booking', 'cost&nbsp;you?'),
    p=['Most hosts on Airbnb pay a 15.5% service fee. If a guest books a week for $1,500, that\'s $232.50.',
       'Should you quit Airbnb? No. It brings you people who\'ve never heard of you, and that\'s worth something. But the guest who already slept in your home and loved it doesn\'t have to find you there again. If they book their next stay with you directly, you don\'t pay that fee.',
       'For that you need three things: a page of your own, an easy way to book and a nice message after they leave, in a way the platform allows. We set that up for you.'],
@@ -272,7 +272,7 @@ P['vacation-rental-marketing-curacao'] = dict(vorm='ren', quote='vacation-rental
    ('🏠', 'DIRECTE BOEKINGEN', 'Je eigen&nbsp;voordeur', 'Een eigen pagina waar gasten je huis zien en het kunnen boeken. En een reden om de volgende keer weer bij jou te komen.'),
    ('💬', 'BERICHTEN VAN GASTEN', 'Wat was het wifi-wachtwoord ook&nbsp;alweer?', 'We regelen AI die je helpt met je antwoorden, in de taal van je gast. Jij leest het na, drukt op verzenden en gaat weer naar het strand.')],
   quote=('Eén woning of&nbsp;dertig?', 'Vertel wat je verhuurt, op welk eiland en wat je wilt uitgeven. Dan sturen we je een offerte.'),
-  f=[dict(kleur='bruin', kicker='EVEN REKENEN', h=('Wat kost een boeking', 'jou&nbsp;eigenlijk?'),
+  f=[dict(kleur='zand', kicker='EVEN REKENEN', h=('Wat kost een boeking', 'jou&nbsp;eigenlijk?'),
    p=['De meeste verhuurders op Airbnb betalen 15,5% servicekosten. Boekt een gast een week voor $1.500, dan is dat $232,50.',
       'Moet je dan stoppen met Airbnb? Nee. Je krijgt er mensen die nog nooit van je gehoord hebben, en dat is ook wat waard. Maar een gast die al bij je geslapen heeft en het heerlijk vond, hoeft je daar niet opnieuw te zoeken. Boekt die het volgende verblijf rechtstreeks bij jou, dan betaal je die kosten niet.',
       'Daar heb je drie dingen voor nodig: een eigen pagina, een makkelijke manier om te boeken en een leuk berichtje na afloop, op een manier die van het platform mag. Dat regelen wij voor je.'],
@@ -326,7 +326,7 @@ def pagina(slug, d, taal):
   <div class="wave-divider{extra}" style="background:{KLEUR[van]};margin-bottom:-2px" aria-hidden="true"><svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="{next(golven)} L1440,64 L0,64 Z" fill="{KLEUR[naar]}"/></svg></div>
 '''
     offerte = f"{u['pre']}/contact?quote={d['quote']}#formContent"
-    held = 'roze' if 'demo' in t else 'bruin'
+    held = 'roze' if 'demo' in t else 'zand'
     def img(i, cls, alt, extra):
         w, h = afmeting(*i[:3])
         return f'''<div class="{cls} {cls}--{d['vorm']}">
