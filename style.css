@@ -4521,6 +4521,19 @@ p, li { text-wrap: pretty; }
 .about-list li::before { content: "✚"; position: absolute; left: 0; color: var(--pink); }
 .about-list a { color: inherit; text-decoration-color: var(--pink); text-underline-offset: 4px; }
 
+/* Aruba, Bonaire, hospitality en vakantieverhuur (sinds 2026-12-30): eigen blobvorm per pagina */
+.page-hero-visual--aru, .feature-split-visual--aru { border-radius: 72% 28% 44% 56% / 36% 64% 36% 64%; transform: rotate(3deg); }
+.page-hero-visual--bon, .feature-split-visual--bon { border-radius: 42% 58% 68% 32% / 62% 34% 66% 38%; transform: rotate(-2deg); }
+.page-hero-visual--hos, .feature-split-visual--hos { border-radius: 56% 44% 30% 70% / 32% 52% 48% 68%; transform: rotate(2deg); }
+.page-hero-visual--ren, .feature-split-visual--ren { border-radius: 30% 70% 56% 44% / 50% 66% 34% 50%; transform: rotate(-3deg); }
+@media (min-width: 900px) { .services-detail-grid--drie { grid-template-columns: repeat(3, 1fr); } }
+.meer-links { margin: 40px 0 0; font-size: 17px; line-height: 1.9; }
+.meer-links a { color: inherit; font-weight: 800; text-decoration-color: var(--pink); text-underline-offset: 4px; }
+.meer-links b { color: var(--pink); margin: 0 8px; }
+.services-text a, .pain-fix a { color: inherit; text-decoration-color: var(--pink); text-underline-offset: 4px; }
+.feature-bron { font-size: 14px !important; opacity: .85; }
+.read-next .feature-bron { margin-top: 20px; }
+
 /* Scan ingevuld voor Aruba of Bonaire: geen afspraak plannen, dus geen boekknop in het menu */
 .geen-bezoek .navbar [data-book], .geen-bezoek .mobile-menu [data-book] { display: none; }
 

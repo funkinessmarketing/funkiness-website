@@ -30,7 +30,7 @@
   <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/poppins-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -167,7 +167,7 @@
   <script>
     // Offerteaanvraag vanaf een dienstpagina: /contact?quote=ai-training zet het bericht alvast klaar
     (() => {
-      const diensten = { 'ai-visibility': 'AI visibility & GEO', 'ai-training': 'AI training', 'marketing': 'marketing', 'scan': 'marketing, after my free scan' };
+      const diensten = { 'ai-visibility': 'AI visibility & GEO', 'ai-training': 'AI training', 'marketing': 'marketing', 'aruba': 'marketing for my business on Aruba', 'bonaire': 'marketing for my business on Bonaire', 'hospitality': 'hospitality marketing', 'vacation-rental': 'vacation rental marketing', 'scan': 'marketing, after my free scan' };
       const dienst = diensten[new URLSearchParams(location.search).get('quote')];
       if (!dienst) return;
       document.getElementById('quote').value = dienst;
